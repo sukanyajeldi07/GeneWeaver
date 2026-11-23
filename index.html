@@ -1,1308 +1,1552 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GeneWeaver | Genomic Research Workbench</title>
+<title>GENEWEAVER | Genomic Intelligence Platform</title>
 
 <style>
 :root{
-  --bg:#080d14;
-  --surface:#101923;
-  --surface2:#15222e;
-  --surface3:#0b141e;
-  --line:#263744;
-  --cyan:#55e6e0;
-  --green:#7be6ad;
-  --blue:#79aaff;
-  --orange:#f5bd78;
-  --red:#ff7d8c;
-  --text:#edf5f6;
-  --muted:#91a5b1;
+  --bg:#07101c;
+  --sidebar:#091522;
+  --panel:#0d1b2a;
+  --panel2:#112337;
+  --panel3:#152b40;
+  --line:#20384e;
+  --text:#eaf4ff;
+  --muted:#829bb3;
+  --cyan:#42d6ed;
+  --green:#42e6b0;
+  --violet:#a88aff;
+  --amber:#ffbd69;
+  --red:#ff7188;
+  --radius:15px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:25px}
 body{
-  margin:0;
-  color:var(--text);
   background:
-    radial-gradient(ellipse at 50% -15%,#17404a 0,transparent 38%),
+    radial-gradient(circle at 75% 0%,#12304a55,transparent 32%),
     var(--bg);
-  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color:var(--text);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
-button,input,textarea{font:inherit}
-header{
-  height:72px;
-  padding:0 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#080d14ed;
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(16px);
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app{min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:250px;
+  padding:24px 17px;
+  background:linear-gradient(180deg,#0b1928,#08131f);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+  z-index:30;overflow-y:auto;
 }
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{
-  width:40px;height:40px;
+.brand{display:flex;align-items:center;gap:12px;padding:3px 7px 28px}
+.brand-icon{
+  width:45px;height:45px;border-radius:14px;
   display:grid;place-items:center;
-  border:1px solid #397d7c;
-  border-radius:12px;
-  background:#102a30;
-  color:var(--cyan);
-  font-size:22px;
-  font-weight:900;
+  color:#04161c;font-size:25px;font-weight:900;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  box-shadow:0 0 28px #42e6b044;
 }
-.brand-name{font-size:19px;font-weight:900;letter-spacing:2px}
-.brand-name span{color:var(--cyan)}
-.brand-sub{
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:4px;
+.brand-name{font-size:17px;font-weight:850;letter-spacing:2px}
+.brand-name span{color:var(--green)}
+.brand-caption{font-size:8px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.nav-label{
+  margin:20px 10px 9px;color:#617d98;
+  font-size:9px;letter-spacing:2px;font-weight:750;
 }
-.header-right{display:flex;align-items:center;gap:24px}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{
-  text-decoration:none;
-  color:var(--muted);
-  font-size:12px;
-  transition:.2s;
+.nav a{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 12px;margin:3px 0;
+  color:#91a9c0;text-decoration:none;
+  font-size:11px;border-radius:9px;
+  border:1px solid transparent;transition:.2s;
 }
-nav a:hover{color:var(--cyan)}
-.connection{
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.7px;
-  color:var(--orange);
-  padding:9px 12px;
-  border:1px solid #6a5435;
-  border-radius:30px;
-  background:#292116;
+.nav a:hover,.nav a.active{
+  color:var(--green);background:#15312f;
+  border-color:#28534c;
 }
-main{max-width:1500px;margin:auto;padding:32px 5% 55px}
+.nav-icon{width:19px;text-align:center;font-size:15px}
+.sidebar-bottom{
+  margin-top:auto;padding:14px;
+  background:#102234;border:1px solid var(--line);
+  border-radius:12px;color:var(--muted);
+  font-size:10px;line-height:1.8;
+}
+.live-dot{
+  display:inline-block;width:7px;height:7px;
+  border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);margin-right:7px;
+}
+
+/* MAIN */
+.main{margin-left:250px;padding:25px 32px 45px;max-width:1900px}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;margin-bottom:22px;
+}
+.breadcrumb{font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:8px}
+.topbar h1{font-size:23px;font-weight:700;letter-spacing:-.5px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.top-pill{
+  border:1px solid var(--line);background:#102033;
+  color:#b9cce0;border-radius:30px;padding:9px 13px;
+  font-size:9px;letter-spacing:.8px;
+}
+.clock{font-variant-numeric:tabular-nums}
+
+/* HERO */
 .hero{
-  display:grid;
-  grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);
-  align-items:center;
-  gap:25px;
-  padding:38px;
-  border:1px solid #29464e;
-  border-radius:18px;
+  min-height:230px;position:relative;overflow:hidden;
+  border:1px solid #28546a;border-radius:19px;
+  padding:30px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
   background:
-    radial-gradient(circle at 80% 50%,#1a626044,transparent 30%),
-    linear-gradient(120deg,#132c36,#101b2b 70%);
-  overflow:hidden;
-  position:relative;
+    radial-gradient(circle at 83% 50%,#31d8b52a,transparent 24%),
+    radial-gradient(circle at 70% 10%,#3984d52c,transparent 35%),
+    linear-gradient(115deg,#102d3c,#102038 65%,#142b43);
 }
-.eyebrow{
-  color:var(--cyan);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2.5px;
+.hero:before,.hero:after{
+  content:"";position:absolute;border:1px solid #42e6b026;
+  border-radius:50%;pointer-events:none;
 }
-.hero h1{
-  font-size:clamp(30px,4vw,47px);
-  letter-spacing:-1.5px;
-  margin:15px 0 12px;
-  line-height:1.12;
-}
-.hero h1 span{color:var(--cyan)}
-.hero p{
-  max-width:650px;
-  color:#a9bec8;
-  font-size:13px;
-  line-height:1.9;
-}
-.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
+.hero:before{width:270px;height:270px;right:55px;top:-115px;box-shadow:0 0 0 25px #42e6b00a,0 0 0 55px #42e6b008}
+.hero:after{width:175px;height:175px;right:103px;top:-68px}
+.hero-copy{position:relative;z-index:2;max-width:700px}
+.eyebrow{font-size:9px;color:var(--green);letter-spacing:2.5px;margin-bottom:13px}
+.hero h2{font-size:clamp(29px,3.5vw,43px);line-height:1.12;letter-spacing:-1.3px;margin-bottom:13px}
+.hero h2 em{font-style:normal;color:var(--green)}
+.hero p{font-size:11px;line-height:1.9;color:#adc2d5;max-width:650px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
 .tag{
-  padding:7px 10px;
-  border:1px solid #36525e;
-  border-radius:5px;
-  color:#c7d9df;
-  background:#0b1a24;
-  font-size:9px;
-  letter-spacing:.7px;
+  border:1px solid #ffffff22;background:#ffffff0b;
+  border-radius:30px;padding:7px 10px;
+  font-size:8px;letter-spacing:1px;color:#d0e2ef;
 }
 .helix{
-  min-height:205px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  position:relative;
+  width:190px;height:160px;flex:none;position:relative;
+  display:grid;place-items:center;
+  color:var(--green);font-size:105px;
+  text-shadow:0 0 35px #42e6b0aa;
+  animation:float 4s ease-in-out infinite;
 }
-.helix svg{width:100%;max-width:300px;height:220px;overflow:visible}
-.section-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:32px 0 14px;
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* SECTIONS AND CARDS */
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin:27px 0 13px;
 }
-.section-heading h2{
-  margin:0;
-  font-size:13px;
-  letter-spacing:1.3px;
+.section-head h2{font-size:14px;font-weight:700}
+.section-head span{font-size:9px;color:var(--muted);letter-spacing:1.2px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric{
+  position:relative;overflow:hidden;min-width:0;
+  padding:17px;background:linear-gradient(145deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:13px;transition:.2s;
 }
-.section-heading span{
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:1px;
+.metric:hover{transform:translateY(-3px);border-color:#3b6c78}
+.metric:after{
+  content:"";position:absolute;width:80px;height:80px;
+  border:1px solid #42d6ed14;border-radius:50%;
+  right:-34px;bottom:-40px;
 }
-.workspace-grid{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 290px;
-  gap:18px;
-  align-items:start;
-}
+.metric-top{display:flex;justify-content:space-between;align-items:center}
+.metric-label{font-size:8px;color:var(--muted);letter-spacing:1.4px}
+.metric-icon{font-size:17px;color:var(--green)}
+.metric-value{font-size:26px;font-weight:750;margin:13px 0 6px;overflow-wrap:anywhere}
+.metric-foot{font-size:9px;color:var(--green)}
+.metric-blue .metric-icon{color:var(--cyan)}
+.metric-purple .metric-icon{color:var(--violet)}
+.metric-amber .metric-icon{color:var(--amber)}
+.columns{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
 .panel{
-  min-width:0;
-  background:linear-gradient(145deg,#14212c,#0e1721);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:21px;
-  margin-bottom:16px;
-  box-shadow:0 12px 35px #0002;
+  min-width:0;padding:19px;
+  background:linear-gradient(145deg,#102135,#0b1928);
+  border:1px solid var(--line);border-radius:var(--radius);
 }
-.panel-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
+.panel-title{font-size:13px;font-weight:700;margin-bottom:6px}
+.panel-sub{font-size:10px;color:var(--muted);line-height:1.7;margin-bottom:15px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mini-label{font-size:8px;color:var(--muted);letter-spacing:1.2px}
+
+/* INPUTS AND BUTTONS */
+.field-label{display:block;margin:13px 0 7px;color:#a6bdd1;font-size:9px;letter-spacing:1.2px}
+textarea,input,select{
+  width:100%;padding:11px 12px;
+  border:1px solid #2a455d;border-radius:8px;
+  background:#071522;color:var(--text);outline:none;font-size:11px;
 }
-.panel-title{display:flex;align-items:center;gap:11px}
-.panel-icon{
-  width:35px;height:35px;
-  display:grid;place-items:center;
-  border-radius:9px;
-  color:var(--cyan);
-  background:#17323b;
-  border:1px solid #31555b;
-  font-size:12px;
-  font-weight:900;
+textarea{
+  min-height:110px;resize:vertical;
+  font-family:Consolas,monospace;line-height:1.8;
 }
-.panel h3{margin:0;font-size:14px}
-.panel-code{
-  color:var(--cyan);
-  font-size:9px;
-  letter-spacing:1.2px;
-  font-weight:800;
+textarea:focus,input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42d6ed12}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 14px;margin:10px 5px 0 0;
+  border:0;border-radius:7px;
+  background:var(--green);color:#061b20;
+  font-size:9px;font-weight:850;letter-spacing:.5px;transition:.2s;
 }
-.description{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-  margin:0 0 17px;
-}
-label{
-  display:block;
-  color:#b9cbd2;
-  font-size:11px;
-  margin:14px 0 8px;
-}
-textarea,input{
-  width:100%;
-  padding:13px;
-  border-radius:8px;
-  border:1px solid #30424f;
-  outline:none;
-  background:#09121b;
-  color:var(--text);
-  font-family:Consolas,monospace;
-  font-size:12px;
-}
-textarea{min-height:115px;resize:vertical;line-height:1.8}
-input:focus,textarea:focus{
-  border-color:var(--cyan);
-  box-shadow:0 0 0 3px #55e6e01a;
-}
-input[type=file]{font-family:Arial,sans-serif}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-button{
-  border:0;
-  border-radius:7px;
-  padding:11px 15px;
-  background:linear-gradient(110deg,var(--cyan),#91e9c9);
-  color:#071519;
-  font-size:11px;
-  font-weight:800;
-  cursor:pointer;
-  transition:.2s;
-}
-button:hover{filter:brightness(1.1);transform:translateY(-1px)}
-button:disabled{opacity:.5;cursor:wait;transform:none}
-button.secondary{
-  color:#d8e6e9;
-  background:#1a2a37;
-  border:1px solid #3a505e;
-}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn-cyan{background:var(--cyan);color:#04171e}
+.btn-violet{background:var(--violet);color:#170d29}
+.btn-dark{background:#1a344c;color:#dceafa;border:1px solid #34516c}
+.btn-danger{background:#542636;color:#ffdbe2;border:1px solid #824256}
+
+/* RESULTS */
 .result{
-  min-height:55px;
-  margin-top:13px;
-  padding:14px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  background:#09121b;
-  border:1px solid #263a47;
-  border-radius:8px;
-  color:#c6d8df;
-  font:11px/1.85 Consolas,monospace;
+  margin-top:13px;padding:13px;min-height:48px;
+  background:#071522;border:1px solid var(--line);
+  border-radius:9px;color:#bfd1e2;
+  font-size:10px;line-height:1.9;overflow-wrap:anywhere;
 }
-.result.good{border-color:#28644b;color:var(--green)}
-.result.bad{border-color:#713e49;color:var(--red)}
-.sequence-visual{
-  display:flex;
-  flex-wrap:wrap;
-  gap:4px;
-  min-height:35px;
-  margin-top:12px;
+.result strong{color:var(--green)}
+.result.bad{color:var(--red);border-color:#633747}
+.result.good{border-color:#285c4c}
+.sequence{
+  margin-top:12px;padding:12px;
+  background:#071522;border:1px solid var(--line);
+  border-radius:9px;overflow-wrap:anywhere;
+  font:10px/1.9 Consolas,monospace;color:#bcd1e3;
 }
-.base{
-  width:25px;height:28px;
-  display:grid;place-items:center;
-  border-radius:4px;
-  font: bold 12px Consolas,monospace;
+.base{display:inline-block;padding:1px 2px;border-radius:3px}
+.base-A{color:#42e6b0}.base-T{color:#53aaff}
+.base-G{color:#b18aff}.base-C{color:#ffbd69}
+
+/* BASE COMPOSITION */
+.bars{margin-top:18px}
+.bar-row{display:grid;grid-template-columns:20px 1fr 35px;gap:9px;align-items:center;margin:14px 0;font-size:10px}
+.track{height:8px;background:#1d3348;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:20px;transition:width .6s}
+.fill-a{background:#42e6b0}.fill-t{background:#53aaff}
+.fill-g{background:#b18aff}.fill-c{background:#ffbd69}
+.stat-line{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--line);font-size:10px;
 }
-.base-A{background:#183b35;color:#7be6ad}
-.base-T{background:#392c24;color:#f5bd78}
-.base-G{background:#20334c;color:#83b5ff}
-.base-C{background:#402b3d;color:#f09bd0}
-.side-panel{position:sticky;top:90px}
-.status-row{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px 0;
-  border-bottom:1px solid #263744;
-  font-size:11px;
+.stat-line:last-child{border-bottom:0}
+.stat-value{color:var(--green);text-align:right;overflow-wrap:anywhere}
+.upload{
+  padding:24px;text-align:center;
+  border:1px dashed #42617d;border-radius:11px;
+  background:#091827;color:var(--muted);font-size:10px;
 }
-.status-row:last-child{border:0}
-.status-row span:first-child{color:var(--muted)}
-.status-row span:last-child{text-align:right;font-weight:700;overflow-wrap:anywhere}
-.good-text{color:var(--green)!important}
-.bad-text{color:var(--red)!important}
-.progress{
-  height:7px;
-  margin-top:12px;
-  background:#263744;
-  border-radius:20px;
-  overflow:hidden;
+.upload-icon{font-size:27px;color:var(--cyan);margin-bottom:9px}
+.upload input{margin-top:13px}
+
+/* CRISPR */
+.pam{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px;margin:7px 0;
+  border:1px solid #285b4d;border-radius:8px;
+  background:#102b29;font-size:10px;
 }
-.progress-fill{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--cyan),var(--green));
-  transition:width .3s;
+.pam strong{color:var(--green);font-size:12px}
+.pam-list{max-height:260px;overflow:auto}
+
+/* BENCHMARK */
+.chart{
+  height:185px;display:flex;align-items:end;gap:13px;
+  padding:15px 8px 0;border-bottom:1px solid var(--line);
 }
-.progress-caption{
-  color:var(--muted);
-  font-size:10px;
-  margin-top:9px;
-  line-height:1.6;
+.chart-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+.chart-bar{
+  width:65%;min-width:12px;min-height:3px;
+  border-radius:5px 5px 0 0;
+  background:linear-gradient(0deg,#168d86,var(--cyan));
 }
-.info-block{
-  padding:12px 0;
-  border-bottom:1px solid #263744;
+.chart-col small{font-size:8px;color:var(--muted)}
+.chart-col b{font-size:8px;color:#c3d5e5}
+.chart-note{font-size:9px;color:var(--muted);margin-top:10px}
+
+/* TABLE AND ACTIVITY */
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:580px;margin-top:10px;font-size:9px}
+th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;letter-spacing:.7px}
+td{color:#d2e1ee}
+.log{
+  max-height:205px;overflow:auto;padding:12px;
+  background:#06131f;border:1px solid var(--line);
+  border-radius:9px;color:#9bb2c8;
+  font:9px/2 Consolas,monospace;
 }
-.info-block:last-child{border:0}
-.info-block strong{display:block;font-size:11px;margin-bottom:5px}
-.info-block small{color:var(--muted);font-size:10px;line-height:1.6}
-.base-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.base-legend span{font-size:10px;color:var(--muted)}
-.dot{
-  display:inline-block;
-  width:8px;height:8px;
-  border-radius:2px;
-  margin-right:5px;
+.good{color:var(--green)}.bad{color:var(--red)}
+.footer{
+  padding:32px 0 0;text-align:center;
+  color:#607991;font-size:8px;line-height:2;letter-spacing:1px;
 }
-.alignment-pair{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.divider{height:1px;background:var(--line);margin:18px 0}
-.benchmark-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-  margin:16px 0;
-}
-.metric-card{
-  background:#0b1721;
-  border:1px solid #2a414e;
-  border-radius:9px;
-  padding:15px;
-}
-.metric-card small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-.metric-card strong{
-  display:block;
-  color:var(--cyan);
-  font-size:19px;
-  margin-top:10px;
-  overflow-wrap:anywhere;
-}
-.metric-card p{margin:6px 0 0;color:var(--muted);font-size:9px}
-.benchmark-chart{display:flex;flex-direction:column;gap:14px;margin-top:12px}
-.chart-group{
-  background:#09131d;
-  border:1px solid #263744;
-  border-radius:8px;
-  padding:14px;
-}
-.chart-title{font-size:11px;color:var(--cyan);font-weight:800;margin-bottom:12px}
-.bar-label{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:10px;
-  margin:8px 0 5px;
-}
-.bar-track{height:10px;background:#253644;border-radius:20px;overflow:hidden}
-.bar-fill{height:100%;border-radius:20px;min-width:2px}
-.cpu-bar{background:var(--green)}
-.gpu-bar{background:var(--blue)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:12px 0}
-.table-wrap{overflow-x:auto;margin-top:18px}
-table{width:100%;min-width:900px;border-collapse:collapse;font-size:10px}
-th,td{
-  padding:12px 9px;
-  text-align:left;
-  border-bottom:1px solid #263744;
-  white-space:nowrap;
-}
-th{background:#172735;color:var(--cyan)}
-.note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:15px}
-footer{
-  padding:25px 5%;
-  border-top:1px solid var(--line);
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  line-height:2;
-}
-@media(max-width:1050px){
-  .workspace-grid{grid-template-columns:1fr}
-  .side-panel{position:static}
+.hidden{display:none!important}
+
+/* RESPONSIVE */
+@media(max-width:1150px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .columns{grid-template-columns:1fr}
 }
 @media(max-width:760px){
-  header{height:auto;min-height:70px;padding:14px 4%;flex-wrap:wrap}
-  .header-right{width:100%;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  nav{gap:13px}
-  main{padding:22px 4%}
-  .hero{grid-template-columns:1fr;padding:25px}
-  .helix{min-height:130px}
-  .helix svg{height:140px}
-  .benchmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sidebar{position:relative;width:100%;height:auto;padding:15px}
+  .brand{padding-bottom:12px}
+  .nav{display:flex;flex-wrap:wrap;gap:3px}
+  .nav-label{width:100%;margin:12px 7px 4px}
+  .nav a{padding:8px 10px;font-size:10px}
+  .sidebar-bottom{display:none}
+  .main{margin:0;padding:18px 13px 35px}
+  .topbar{align-items:flex-start;flex-direction:column}
+  .hero{padding:22px}.helix{display:none}
 }
-@media(max-width:480px){
-  nav{width:100%;justify-content:space-between}
-  .alignment-pair{grid-template-columns:1fr}
-  .benchmark-grid{grid-template-columns:1fr 1fr}
-  .panel{padding:16px}
-  .actions button{flex:1}
+@media(max-width:430px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric{padding:13px}.metric-value{font-size:21px}
+  .panel{padding:14px}
+  .hero h2{font-size:29px}
+  .section-head{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
+<aside class="sidebar">
   <div class="brand">
-    <div class="brand-mark">G</div>
+    <div class="brand-icon">G</div>
     <div>
       <div class="brand-name">GENE<span>WEAVER</span></div>
-      <div class="brand-sub">GENOMIC RESEARCH WORKBENCH</div>
+      <div class="brand-caption">GENOMIC RESEARCH WORKBENCH</div>
     </div>
   </div>
 
-  <div class="header-right">
-    <nav>
-      <a href="#overview">Research</a>
-      <a href="#analyzer">Sequence Lab</a>
-      <a href="#alignment">Alignment</a>
-      <a href="#crispr">CRISPR</a>
-      <a href="#performance">Performance</a>
-    </nav>
-    <div class="connection" id="headerStatus">● CONNECTING...</div>
+  <nav class="nav">
+    <div class="nav-label">RESEARCH WORKSPACE</div>
+    <a class="active" href="#overview"><span class="nav-icon">◈</span>Research overview</a>
+    <a href="#analyzer"><span class="nav-icon">⌬</span>DNA sequence lab</a>
+    <a href="#fasta"><span class="nav-icon">▤</span>FASTA explorer</a>
+    <a href="#alignment"><span class="nav-icon">⇄</span>Alignment engine</a>
+    <a href="#crispr"><span class="nav-icon">⌖</span>CRISPR investigation</a>
+    <div class="nav-label">COMPUTE & ANALYTICS</div>
+    <a href="#benchmark"><span class="nav-icon">▥</span>Performance lab</a>
+    <a href="#monitor"><span class="nav-icon">◉</span>System monitor</a>
+    <a href="#registry"><span class="nav-icon">▦</span>Research registry</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div><span class="live-dot"></span><strong style="color:var(--green)">WORKSPACE READY</strong></div>
+    <div>Computational genomics environment</div>
+    <div>Python Flask · CPU / GPU integration</div>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar" id="overview">
+  <div>
+    <div class="breadcrumb">GENEWEAVER / RESEARCH / CONTROL CENTER</div>
+    <h1>Genomic Intelligence Dashboard</h1>
+  </div>
+  <div class="top-actions">
+    <div class="top-pill"><span class="live-dot"></span>INTERFACE ONLINE</div>
+    <div class="top-pill">RESEARCH MODE</div>
+    <div class="top-pill clock" id="liveClock">--:--:--</div>
   </div>
 </header>
 
-<main>
-
-<section class="hero" id="overview">
-  <div>
-    <div class="eyebrow">BIOINFORMATICS / COMPUTATIONAL GENOMICS</div>
-    <h1>Explore the language<br>of <span>life itself.</span></h1>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">GENOMIC RESEARCH WORKBENCH · COMPUTATIONAL BIOLOGY</div>
+    <h2>Decode the <em>Language of Life.</em></h2>
     <p>
-      GeneWeaver is a genomic research workbench for DNA composition analysis,
-      FASTA genome processing, sequence alignment and CRISPR target-site
-      investigation — powered by a Python analysis engine.
+      An integrated research environment for DNA sequence intelligence,
+      FASTA processing, global sequence alignment, CRISPR target-site
+      investigation and computational performance analysis.
     </p>
     <div class="hero-tags">
-      <span class="tag">PYTHON COMPUTING</span>
+      <span class="tag">DNA ANALYSIS</span>
+      <span class="tag">FASTA PROCESSING</span>
       <span class="tag">NEEDLEMAN–WUNSCH</span>
-      <span class="tag">OPENCL INTEGRATION</span>
-      <span class="tag">SPCAS9 / NGG</span>
+      <span class="tag">CRISPR / CAS9</span>
+      <span class="tag">OPENCL GPU</span>
     </div>
   </div>
+  <div class="helix">⌬</div>
+</section>
 
-  <div class="helix">
-    <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M65 10 C245 55 55 165 235 210" stroke="#55e6e0" stroke-width="4" stroke-linecap="round"/>
-      <path d="M235 10 C55 55 245 165 65 210" stroke="#79aaff" stroke-width="4" stroke-linecap="round"/>
-      <g stroke="#668d9b" stroke-width="2" opacity=".8">
-        <path d="M92 25 L208 25"/>
-        <path d="M125 48 L175 48"/>
-        <path d="M153 75 L147 75"/>
-        <path d="M172 105 L128 105"/>
-        <path d="M151 133 L149 133"/>
-        <path d="M118 162 L182 162"/>
-        <path d="M85 190 L215 190"/>
-      </g>
-      <g fill="#55e6e0">
-        <circle cx="92" cy="25" r="5"/><circle cx="153" cy="75" r="5"/>
-        <circle cx="172" cy="105" r="5"/><circle cx="151" cy="133" r="5"/>
-      </g>
-      <g fill="#79aaff">
-        <circle cx="208" cy="25" r="5"/><circle cx="147" cy="75" r="5"/>
-        <circle cx="128" cy="105" r="5"/><circle cx="149" cy="133" r="5"/>
-      </g>
-      <g fill="#7be6ad">
-        <circle cx="125" cy="48" r="4"/><circle cx="175" cy="48" r="4"/>
-        <circle cx="118" cy="162" r="4"/><circle cx="182" cy="162" r="4"/>
-      </g>
-    </svg>
+<div class="section-head">
+  <h2>Research Intelligence</h2>
+  <span>SESSION METRICS · UPDATED AFTER ANALYSIS</span>
+</div>
+
+<section class="metrics">
+  <div class="metric">
+    <div class="metric-top"><span class="metric-label">SEQUENCE LENGTH</span><span class="metric-icon">⌬</span></div>
+    <div class="metric-value" id="metricLength">--</div>
+    <div class="metric-foot">Nucleotide bases</div>
+  </div>
+  <div class="metric metric-blue">
+    <div class="metric-top"><span class="metric-label">GC CONTENT</span><span class="metric-icon">◉</span></div>
+    <div class="metric-value" id="metricGC">--</div>
+    <div class="metric-foot">Sequence composition</div>
+  </div>
+  <div class="metric metric-purple">
+    <div class="metric-top"><span class="metric-label">PAM TARGETS</span><span class="metric-icon">⌖</span></div>
+    <div class="metric-value" id="metricPAM">--</div>
+    <div class="metric-foot">NGG motif candidates</div>
+  </div>
+  <div class="metric metric-amber">
+    <div class="metric-top"><span class="metric-label">ENGINE MODE</span><span class="metric-icon">⚡</span></div>
+    <div class="metric-value" id="metricEngine">READY</div>
+    <div class="metric-foot">Computational engine</div>
   </div>
 </section>
 
-<div class="section-heading">
-  <h2>RESEARCH ENVIRONMENT</h2>
-  <span>GENEWEAVER / WORKSPACE 01</span>
-</div>
-
-<div class="workspace-grid">
-
-<div>
-
-  <section class="panel" id="analyzer">
-    <div class="panel-head">
-      <div class="panel-title">
-        <div class="panel-icon">01</div>
-        <h3>Sequence Composition Laboratory</h3>
+<!-- DNA ANALYZER -->
+<section id="analyzer">
+  <div class="section-head"><h2>01 / DNA Sequence Intelligence</h2><span>SEQUENCE ANALYSIS</span></div>
+  <div class="columns">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">DNA Sequence Analyzer</div>
+        <span class="mini-label">A · T · G · C</span>
       </div>
-      <span class="panel-code">DNA ANALYSIS</span>
+      <div class="panel-sub">Analyze nucleotide composition, GC content and CRISPR NGG motifs using the Python backend.</div>
+
+      <label class="field-label" for="dnaSequence">INPUT DNA SEQUENCE</label>
+      <textarea id="dnaSequence" placeholder="Paste DNA sequence here, e.g. ATGCGGATCCGGTTAGG"></textarea>
+
+      <button class="btn" id="analyzeBtn" onclick="analyzeDNA()">RUN SEQUENCE ANALYSIS →</button>
+      <button class="btn btn-dark" onclick="loadSample()">LOAD SAMPLE</button>
+      <button class="btn btn-dark" onclick="clearSequence()">CLEAR</button>
+      <button class="btn btn-cyan" onclick="exportAnalysis()">EXPORT CSV</button>
+
+      <div class="result" id="analysisResult">Awaiting sequence input. Enter a DNA sequence and run analysis.</div>
+      <div class="sequence" id="sequencePreview">Sequence visualization will appear here.</div>
     </div>
 
-    <p class="description">
-      Submit a nucleotide sequence to validate its bases, calculate nucleotide
-      distribution and GC composition, and identify SpCas9 PAM motifs.
-    </p>
-
-    <label for="sequence">DNA INPUT SEQUENCE</label>
-    <textarea id="sequence" spellcheck="false" placeholder="ATGCGTACGGATGCGT"></textarea>
-
-    <div class="actions">
-      <button onclick="analyzeDNA()">Analyze Sequence</button>
-      <button class="secondary" onclick="clearResults()">Clear Workspace</button>
-    </div>
-
-    <div class="base-legend">
-      <span><i class="dot" style="background:#7be6ad"></i>Adenine (A)</span>
-      <span><i class="dot" style="background:#f5bd78"></i>Thymine (T)</span>
-      <span><i class="dot" style="background:#79aaff"></i>Guanine (G)</span>
-      <span><i class="dot" style="background:#f09bd0"></i>Cytosine (C)</span>
-    </div>
-
-    <div id="sequenceVisual" class="sequence-visual"></div>
-    <div class="result" id="dnaResult">Sequence analysis results will appear here.</div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div class="panel-title">
-        <div class="panel-icon">02</div>
-        <h3>Genome File Explorer</h3>
+    <div class="panel">
+      <div class="panel-title">Nucleotide Distribution</div>
+      <div class="panel-sub">Base composition returned by the sequence analysis.</div>
+      <div class="bars">
+        <div class="bar-row"><b>A</b><div class="track"><div class="fill fill-a" id="barA"></div></div><span id="countA">0</span></div>
+        <div class="bar-row"><b>T</b><div class="track"><div class="fill fill-t" id="barT"></div></div><span id="countT">0</span></div>
+        <div class="bar-row"><b>G</b><div class="track"><div class="fill fill-g" id="barG"></div></div><span id="countG">0</span></div>
+        <div class="bar-row"><b>C</b><div class="track"><div class="fill fill-c" id="barC"></div></div><span id="countC">0</span></div>
       </div>
-      <span class="panel-code">FASTA PROCESSING</span>
+      <div class="result" id="compositionInfo">Composition data will appear after analysis.</div>
+      <div class="stat-line"><span>Validation status</span><span class="stat-value" id="validationStatus">Waiting</span></div>
+      <div class="stat-line"><span>Sequence length</span><span class="stat-value" id="sequenceLengthDetail">--</span></div>
+      <div class="stat-line"><span>GC percentage</span><span class="stat-value" id="gcDetail">--</span></div>
     </div>
-
-    <p class="description">
-      Import FASTA files and inspect sequence records, total base count,
-      record lengths and GC composition through the Python parser.
-    </p>
-
-    <label for="fastaFile">SELECT GENOME FILE</label>
-    <input type="file" id="fastaFile" accept=".fasta,.fa,.fna,.txt">
-
-    <div class="actions">
-      <button onclick="loadFASTA()">Parse FASTA File</button>
-    </div>
-
-    <div class="result" id="fastaResult">Waiting for a FASTA file.</div>
-  </section>
-
-  <section class="panel" id="alignment">
-    <div class="panel-head">
-      <div class="panel-title">
-        <div class="panel-icon">03</div>
-        <h3>Sequence Alignment Laboratory</h3>
-      </div>
-      <span class="panel-code">NEEDLEMAN–WUNSCH</span>
-    </div>
-
-    <p class="description">
-      Compare two DNA sequences using global alignment. Execute the Python
-      CPU implementation or test the OpenCL GPU request path.
-    </p>
-
-    <div class="alignment-pair">
-      <div>
-        <label for="seq1">REFERENCE SEQUENCE</label>
-        <input id="seq1" placeholder="ATGCGTAC" spellcheck="false">
-      </div>
-      <div>
-        <label for="seq2">QUERY SEQUENCE</label>
-        <input id="seq2" placeholder="ATGCTAC" spellcheck="false">
-      </div>
-    </div>
-
-    <div class="actions">
-      <button onclick="runAlignment()">Run CPU Alignment</button>
-      <button class="secondary" onclick="runGPUAlignment()">Request GPU Alignment</button>
-    </div>
-
-    <div class="divider"></div>
-    <label>CPU ALIGNMENT OUTPUT</label>
-    <div class="result" id="cpuAlignmentResult">Awaiting CPU alignment.</div>
-
-    <label>GPU ALIGNMENT OUTPUT</label>
-    <div class="result" id="gpuAlignmentResult">Awaiting GPU request.</div>
-  </section>
-
-  <section class="panel" id="crispr">
-    <div class="panel-head">
-      <div class="panel-title">
-        <div class="panel-icon">04</div>
-        <h3>CRISPR Target-Site Investigation</h3>
-      </div>
-      <span class="panel-code">SPCAS9 / NGG</span>
-    </div>
-
-    <p class="description">
-      Inspect the PAM motifs detected during DNA analysis. The NGG motif is
-      associated with the commonly used SpCas9 nuclease.
-    </p>
-    <div class="result" id="pamResult">Waiting for DNA analysis.</div>
-  </section>
-
-</div>
-
-<aside class="side-panel">
-
-  <section class="panel">
-    <div class="panel-head">
-      <div class="panel-title">
-        <div class="panel-icon">SYS</div>
-        <h3>Engine Monitor</h3>
-      </div>
-      <span class="panel-code">STATUS</span>
-    </div>
-
-    <div class="status-row"><span>Web Interface</span><span class="good-text">ONLINE</span></div>
-    <div class="status-row"><span>DNA Validation</span><span id="validationStatus">Waiting</span></div>
-    <div class="status-row"><span>Compute Engine</span><span id="alignmentEngine">Python CPU</span></div>
-    <div class="status-row"><span>GPU Availability</span><span id="gpuDevice">Checking...</span></div>
-    <div class="status-row"><span>Last Execution</span><span id="processingTime">--</span></div>
-
-    <div class="divider"></div>
-    <div class="status-row"><span>Operation Progress</span><strong id="progressPercent">0%</strong></div>
-    <div class="progress"><div class="progress-fill" id="progressBar"></div></div>
-    <div class="progress-caption" id="progressText">Waiting for analysis operation.</div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div class="panel-title">
-        <div class="panel-icon">ARC</div>
-        <h3>Computational Pipeline</h3>
-      </div>
-    </div>
-
-    <div class="info-block">
-      <strong>01 / Sequence Input</strong>
-      <small>DNA sequence submission and nucleotide validation</small>
-    </div>
-    <div class="info-block">
-      <strong>02 / Data Processing</strong>
-      <small>Python-based sequence parsing and composition analysis</small>
-    </div>
-    <div class="info-block">
-      <strong>03 / Alignment Engine</strong>
-      <small>Needleman–Wunsch global sequence alignment</small>
-    </div>
-    <div class="info-block">
-      <strong>04 / Target Investigation</strong>
-      <small>SpCas9 NGG PAM motif detection</small>
-    </div>
-    <div class="info-block">
-      <strong>05 / Performance Evaluation</strong>
-      <small>CPU and available GPU benchmark reporting</small>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div class="panel-title">
-        <div class="panel-icon">INF</div>
-        <h3>Platform Information</h3>
-      </div>
-    </div>
-    <div class="status-row"><span>Research Domain</span><strong>Bioinformatics</strong></div>
-    <div class="status-row"><span>Backend</span><strong>Python / Flask</strong></div>
-    <div class="status-row"><span>Input Format</span><strong>FASTA / DNA</strong></div>
-    <div class="status-row"><span>Alignment</span><strong>Global</strong></div>
-    <div class="status-row"><span>GPU Framework</span><strong>OpenCL</strong></div>
-    <div class="status-row"><span>CRISPR Motif</span><strong>NGG</strong></div>
-  </section>
-
-</aside>
-</div>
-
-<section class="panel" id="performance">
-  <div class="panel-head">
-    <div class="panel-title">
-      <div class="panel-icon">05</div>
-      <h3>Computational Performance Laboratory</h3>
-    </div>
-    <span class="panel-code">BENCHMARK ANALYSIS</span>
-  </div>
-
-  <p class="description">
-    Evaluate Needleman–Wunsch execution time across different sequence sizes.
-    GPU measurements are displayed only when a compatible OpenCL device is detected.
-  </p>
-
-  <button id="benchmarkButton" onclick="runBenchmark()">Execute Benchmark</button>
-
-  <div class="benchmark-grid">
-    <div class="metric-card">
-      <small>Successful Tests</small>
-      <strong id="benchmarkPassed">--</strong>
-      <p>Backend-reported results</p>
-    </div>
-    <div class="metric-card">
-      <small>GPU Initialization</small>
-      <strong id="gpuInitTime">--</strong>
-      <p>Initialization duration</p>
-    </div>
-    <div class="metric-card">
-      <small>GPU Device</small>
-      <strong id="benchmarkDevice" style="font-size:12px">--</strong>
-      <p>Detected hardware</p>
-    </div>
-    <div class="metric-card">
-      <small>Benchmark State</small>
-      <strong id="benchmarkStatus" style="font-size:12px">WAITING</strong>
-      <p>Execution status</p>
-    </div>
-  </div>
-
-  <div class="result">
-    <strong>EXECUTION TIME COMPARISON</strong>
-    <div class="legend">
-      <span><i class="dot" style="background:#7be6ad"></i>CPU median</span>
-      <span><i class="dot" style="background:#79aaff"></i>GPU median</span>
-    </div>
-    <div id="benchmarkChart" class="benchmark-chart">
-      Execute the benchmark to display results.
-    </div>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>DNA Length</th>
-          <th>CPU Average</th>
-          <th>CPU Median</th>
-          <th>CPU Min</th>
-          <th>CPU Max</th>
-          <th>GPU Average</th>
-          <th>GPU Median</th>
-          <th>GPU Min</th>
-          <th>GPU Max</th>
-          <th>Speedup</th>
-          <th>Validation</th>
-        </tr>
-      </thead>
-      <tbody id="benchmarkRows">
-        <tr><td colspan="11">No benchmark results loaded.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="note" id="benchmarkConclusion">
-    Benchmark results have not been loaded.
   </div>
 </section>
 
-</main>
+<!-- SEQUENCE UTILITIES -->
+<section id="sequence-tools">
+  <div class="section-head"><h2>Sequence Utility Workbench</h2><span>LOCAL SEQUENCE TOOLS</span></div>
+  <div class="columns">
+    <div class="panel">
+      <div class="panel-title">Reverse Complement</div>
+      <div class="panel-sub">Generate the complementary strand in reverse orientation from the sequence entered above.</div>
+      <button class="btn btn-cyan" onclick="generateReverseComplement()">GENERATE REVERSE COMPLEMENT</button>
+      <div class="result" id="reverseComplementResult">Run DNA analysis or enter a sequence to use this utility.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Motif Search</div>
+      <div class="panel-sub">Search for a short nucleotide pattern inside the current DNA sequence.</div>
+      <label class="field-label" for="motifInput">SEARCH MOTIF</label>
+      <input id="motifInput" maxlength="30" placeholder="Example: ATG">
+      <button class="btn btn-violet" onclick="searchMotif()">FIND MOTIF</button>
+      <div class="result" id="motifResult">Enter a motif and analyze a sequence first.</div>
+    </div>
+  </div>
+</section>
 
-<footer>
-  <strong>GENEWEAVER — GENOMIC RESEARCH WORKBENCH</strong><br>
-  Computational Genomics • Python Flask • Needleman–Wunsch • OpenCL Integration<br>
-  GPU measurements are reported only when supported hardware is available.
+<!-- FASTA -->
+<section id="fasta">
+  <div class="section-head"><h2>02 / FASTA Genome Explorer</h2><span>GENOMIC FILE PROCESSING</span></div>
+  <div class="panel">
+    <div class="panel-title">FASTA Sequence Import</div>
+    <div class="panel-sub">Upload a FASTA file and submit it to the existing Python FASTA processing endpoint.</div>
+    <div class="upload">
+      <div class="upload-icon">⇧</div>
+      <strong>SELECT GENOMIC SEQUENCE FILE</strong>
+      <div style="margin-top:7px">Supported formats: .fasta · .fa · .fna · .txt</div>
+      <input type="file" id="fastaFile" accept=".fasta,.fa,.fna,.txt">
+    </div>
+    <button class="btn" onclick="processFASTA()">PROCESS FASTA FILE →</button>
+    <div class="result" id="fastaResult">No FASTA file selected.</div>
+  </div>
+</section>
+
+<!-- ALIGNMENT -->
+<section id="alignment">
+  <div class="section-head"><h2>03 / Computational Alignment Engine</h2><span>GLOBAL SEQUENCE ALIGNMENT</span></div>
+  <div class="columns">
+    <div class="panel">
+      <div class="panel-title">Needleman–Wunsch Alignment</div>
+      <div class="panel-sub">Compare reference and query sequences using the configured Python alignment engine.</div>
+
+      <label class="field-label" for="sequence1">REFERENCE SEQUENCE</label>
+      <textarea id="sequence1" placeholder="Enter reference sequence"></textarea>
+
+      <label class="field-label" for="sequence2">QUERY SEQUENCE</label>
+      <textarea id="sequence2" placeholder="Enter query sequence"></textarea>
+
+      <label class="field-label" for="alignmentMethod">PROCESSING MODE</label>
+      <select id="alignmentMethod">
+        <option value="cpu">CPU ALIGNMENT</option>
+        <option value="gpu">GPU ALIGNMENT</option>
+      </select>
+
+      <button class="btn btn-cyan" onclick="runAlignment()">EXECUTE ALIGNMENT →</button>
+      <div class="result" id="alignmentResult">Alignment engine ready for input.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Engine Configuration</div>
+      <div class="panel-sub">Computational modules and current availability.</div>
+      <div class="stat-line"><span>Algorithm</span><span class="stat-value">Needleman–Wunsch</span></div>
+      <div class="stat-line"><span>Alignment type</span><span class="stat-value">Global</span></div>
+      <div class="stat-line"><span>CPU engine</span><span class="stat-value">Configured</span></div>
+      <div class="stat-line"><span>GPU engine</span><span class="stat-value" id="gpuAlignmentStatus">Checking...</span></div>
+      <div class="stat-line"><span>GPU framework</span><span class="stat-value">OpenCL</span></div>
+      <div class="result">GPU availability depends on installed hardware, drivers and backend configuration.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CRISPR -->
+<section id="crispr">
+  <div class="section-head"><h2>04 / CRISPR Target-Site Investigation</h2><span>SPCAS9 · NGG</span></div>
+  <div class="columns">
+    <div class="panel">
+      <div class="panel-title">CRISPR Investigation Parameters</div>
+      <div class="panel-sub">Inspect protospacer-adjacent motifs detected in the analyzed DNA sequence.</div>
+      <div class="stat-line"><span>Nuclease</span><span class="stat-value">SpCas9</span></div>
+      <div class="stat-line"><span>PAM pattern</span><span class="stat-value">NGG</span></div>
+      <div class="stat-line"><span>Motif rule</span><span class="stat-value">[ATGC]GG</span></div>
+      <div class="stat-line"><span>Investigation status</span><span class="stat-value" id="pamStatus">Waiting for analysis</span></div>
+      <div class="result">PAM detection identifies candidate NGG motifs. It does not establish editing efficiency or biological safety.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Detected PAM Sites</div>
+      <div class="panel-sub">Motif positions returned by the DNA analysis backend.</div>
+      <div class="pam-list" id="pamResults">Analyze a sequence to view NGG motifs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENCHMARK -->
+<section id="benchmark">
+  <div class="section-head"><h2>05 / Performance Intelligence</h2><span>BENCHMARK ANALYTICS</span></div>
+  <div class="panel">
+    <div class="panel-title">Computational Benchmark Lab</div>
+    <div class="panel-sub">Execute the backend benchmark and display the actual measurements returned by the API.</div>
+    <button class="btn btn-violet" onclick="runBenchmark()">EXECUTE BENCHMARK →</button>
+
+    <div class="metrics" style="margin-top:18px">
+      <div class="metric"><div class="metric-label">THROUGHPUT</div><div class="metric-value" id="benchThroughput">--</div><div class="metric-foot">Orders / second</div></div>
+      <div class="metric metric-blue"><div class="metric-label">LATENCY</div><div class="metric-value" id="benchLatency">--</div><div class="metric-foot">Backend measurement</div></div>
+      <div class="metric metric-purple"><div class="metric-label">EXECUTION TIME</div><div class="metric-value" id="benchTime">--</div><div class="metric-foot">Benchmark duration</div></div>
+      <div class="metric metric-amber"><div class="metric-label">RUN STATUS</div><div class="metric-value" id="benchStatus">READY</div><div class="metric-foot">Execution state</div></div>
+    </div>
+
+    <div class="result" id="benchmarkResult">Benchmark results will appear here.</div>
+
+    <div class="section-head">
+      <h2>Benchmark History</h2>
+      <span>REAL RETURNED RUNS ONLY</span>
+    </div>
+    <div class="chart" id="benchmarkChart">
+      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 1</small></div>
+      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 2</small></div>
+      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 3</small></div>
+      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 4</small></div>
+      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 5</small></div>
+    </div>
+    <div class="chart-note">Chart bars will update from actual benchmark throughput values. No simulated benchmark measurements are displayed.</div>
+  </div>
+</section>
+
+<!-- SYSTEM MONITOR -->
+<section id="monitor">
+  <div class="section-head"><h2>06 / System Intelligence Monitor</h2><span>BACKEND HEALTH</span></div>
+  <div class="columns">
+    <div class="panel">
+      <div class="panel-title">System Health</div>
+      <div class="panel-sub">Connection status of the GeneWeaver application components.</div>
+      <div class="stat-line"><span>Flask backend</span><span class="stat-value" id="backendStatus">Checking...</span></div>
+      <div class="stat-line"><span>API connection</span><span class="stat-value" id="apiStatus">Checking...</span></div>
+      <div class="stat-line"><span>GPU status</span><span class="stat-value" id="gpuStatus">Checking...</span></div>
+      <div class="stat-line"><span>Frontend</span><span class="stat-value">Online</span></div>
+      <button class="btn btn-dark" onclick="checkSystem()">REFRESH SYSTEM STATUS</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Research Activity Stream</div>
+      <div class="panel-sub">Recent application and backend activity.</div>
+      <div class="log" id="activityLog">
+        <div class="good">[SYSTEM] GeneWeaver interface initialized.</div>
+        <div>[SYSTEM] Waiting for backend connection...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRY -->
+<section id="registry">
+  <div class="section-head"><h2>Research Output Registry</h2><span>SESSION RESULTS</span></div>
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>MODULE</th><th>OPERATION</th><th>STATUS</th><th>DETAIL</th></tr>
+        </thead>
+        <tbody id="registryRows">
+          <tr><td>DNA Analyzer</td><td>Sequence analysis</td><td>Waiting</td><td>Not executed</td></tr>
+          <tr><td>CRISPR Lab</td><td>NGG detection</td><td>Waiting</td><td>Not executed</td></tr>
+          <tr><td>Alignment</td><td>Global alignment</td><td>Waiting</td><td>Not executed</td></tr>
+          <tr><td>Benchmark</td><td>Performance test</td><td>Waiting</td><td>Not executed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  GENEWEAVER · GENOMIC INTELLIGENCE PLATFORM · COMPUTATIONAL BIOLOGY
+  <br>Python Flask Backend · DNA Sequence Analysis · CRISPR Investigation · OpenCL Integration
+  <br>Research and educational interface. Results require appropriate scientific validation.
 </footer>
 
+</main>
+</div>
 <script>
 const API = "http://127.0.0.1:5000";
 
-function setProgress(value,message){
-  document.getElementById("progressBar").style.width=value+"%";
-  document.getElementById("progressPercent").textContent=value+"%";
-  document.getElementById("progressText").textContent=message;
+let lastSequence = "";
+let lastAnalysis = null;
+let benchmarkHistory = [];
+
+/* =========================================
+   COMMON UTILITIES
+========================================= */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-async function apiRequest(endpoint,options={}){
-  const response=await fetch(API+endpoint,options);
+function cleanDNA(value) {
+  return String(value || "").replace(/\s/g, "").toUpperCase();
+}
+
+function validateDNA(value) {
+  if (!value) {
+    throw new Error("Please enter a DNA sequence.");
+  }
+
+  if (!/^[ATGC]+$/.test(value)) {
+    throw new Error("Invalid DNA sequence. Use only A, T, G and C.");
+  }
+
+  return value;
+}
+
+async function apiRequest(path, options = {}) {
+  let response;
+
+  try {
+    response = await fetch(API + path, options);
+  } catch (error) {
+    throw new Error(
+      "Cannot connect to the Python backend. Start it using: python app.py"
+    );
+  }
+
   let data;
 
-  try{
-    data=await response.json();
-  }catch{
+  try {
+    data = await response.json();
+  } catch {
     throw new Error("Backend returned an invalid response.");
   }
 
-  if(!response.ok||data.success===false){
-    throw new Error(data.error||data.message||"Backend request failed.");
+  if (!response.ok || data.success === false) {
+    throw new Error(
+      data.error || data.message || ("Backend request failed: " + response.status)
+    );
   }
+
   return data;
 }
 
-function showError(element,message){
-  element.textContent=message;
-  element.className="result bad";
+function setText(id, value) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = value;
 }
 
-function showResult(element,message){
-  element.textContent=message;
-  element.className="result";
+function showResult(element, message, type = "") {
+  element.textContent = message;
+  element.className = "result " + type;
 }
 
-function updateProcessingTime(data){
-  if(data.processing_time_ms!==undefined){
-    document.getElementById("processingTime").textContent=
-      Number(data.processing_time_ms).toFixed(3)+" ms";
-  }else if(data.execution_time_ms!==undefined){
-    document.getElementById("processingTime").textContent=
-      Number(data.execution_time_ms).toFixed(3)+" ms";
+function logActivity(message, type = "normal") {
+  const log = document.getElementById("activityLog");
+  const line = document.createElement("div");
+
+  line.className =
+    type === "good" ? "good" :
+    type === "bad" ? "bad" : "";
+
+  line.textContent =
+    "[" + new Date().toLocaleTimeString() + "] " + message;
+
+  log.prepend(line);
+
+  while (log.children.length > 60) {
+    log.removeChild(log.lastChild);
   }
 }
 
-function displaySequence(sequence){
-  const visual=document.getElementById("sequenceVisual");
-  visual.innerHTML="";
+function updateRegistry(module, operation, status, detail) {
+  const body = document.getElementById("registryRows");
+  const row = document.createElement("tr");
 
-  sequence.slice(0,180).split("").forEach(base=>{
-    const item=document.createElement("span");
-    item.className="base base-"+base;
-    item.textContent=base;
-    visual.appendChild(item);
+  [module, operation, status, detail].forEach(value => {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
   });
 
-  if(sequence.length>180){
-    const more=document.createElement("span");
-    more.className="muted";
-    more.textContent=" ... "+(sequence.length-180)+" more bases";
-    visual.appendChild(more);
+  body.prepend(row);
+
+  while (body.children.length > 30) {
+    body.removeChild(body.lastChild);
   }
 }
 
-// 01 DNA ANALYSIS
-async function analyzeDNA(){
-  const sequence=document.getElementById("sequence").value.trim().toUpperCase();
-  const output=document.getElementById("dnaResult");
-  const pam=document.getElementById("pamResult");
+/* =========================================
+   LIVE CLOCK
+========================================= */
 
-  if(!sequence){
-    showError(output,"Please enter a DNA sequence.");
-    return;
+function updateClock() {
+  setText("liveClock", new Date().toLocaleTimeString());
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+/* =========================================
+   SAMPLE AND CLEAR
+========================================= */
+
+function loadSample() {
+  document.getElementById("dnaSequence").value =
+    "ATGCGGATCCGGTTAGG";
+
+  logActivity("Sample DNA sequence loaded.");
+}
+
+function clearSequence() {
+  document.getElementById("dnaSequence").value = "";
+
+  setText("analysisResult", "Awaiting sequence input.");
+  setText("sequencePreview", "Sequence visualization will appear here.");
+  setText("compositionInfo", "Composition data will appear after analysis.");
+  setText("pamResults", "Analyze a sequence to view NGG motifs.");
+  setText("pamStatus", "Waiting for analysis");
+  setText("validationStatus", "Waiting");
+  setText("sequenceLengthDetail", "--");
+  setText("gcDetail", "--");
+  setText("reverseComplementResult", "Run DNA analysis or enter a sequence.");
+  setText("motifResult", "Enter a motif and analyze a sequence first.");
+
+  ["A", "T", "G", "C"].forEach(base => {
+    document.getElementById("bar" + base).style.width = "0%";
+    setText("count" + base, "0");
+  });
+
+  ["metricLength", "metricGC", "metricPAM"].forEach(id => {
+    setText(id, "--");
+  });
+
+  lastSequence = "";
+  lastAnalysis = null;
+
+  logActivity("Sequence input and analysis display cleared.");
+}
+
+/* =========================================
+   SEQUENCE VISUALIZATION
+========================================= */
+
+function displaySequence(sequence) {
+  const preview = document.getElementById("sequencePreview");
+  preview.innerHTML = "";
+
+  const visible = sequence.slice(0, 300);
+
+  visible.split("").forEach(base => {
+    const span = document.createElement("span");
+    span.className = "base base-" + base;
+    span.textContent = base;
+    preview.appendChild(span);
+  });
+
+  if (sequence.length > 300) {
+    const more = document.createElement("span");
+    more.style.color = "var(--muted)";
+    more.textContent =
+      " ... " + (sequence.length - 300) + " additional bases";
+    preview.appendChild(more);
   }
+}
 
-  try{
-    setProgress(20,"Submitting DNA sequence to Python backend...");
-    document.getElementById("validationStatus").textContent="Processing";
+/* =========================================
+   01 - DNA SEQUENCE ANALYSIS
+========================================= */
 
-    const data=await apiRequest("/api/analyze",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({sequence})
+async function analyzeDNA() {
+  const button = document.getElementById("analyzeBtn");
+  const output = document.getElementById("analysisResult");
+
+  try {
+    const sequence = validateDNA(
+      cleanDNA(document.getElementById("dnaSequence").value)
+    );
+
+    button.disabled = true;
+    button.textContent = "ANALYZING...";
+
+    showResult(output, "Submitting DNA sequence to Python backend...");
+
+    setText("validationStatus", "PROCESSING");
+
+    const data = await apiRequest("/api/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ sequence })
     });
 
-    const pamSites=Array.isArray(data.pam_sites)?data.pam_sites:[];
-    const total=sequence.length;
-    const counts={
-      A:(sequence.match(/A/g)||[]).length,
-      T:(sequence.match(/T/g)||[]).length,
-      G:(sequence.match(/G/g)||[]).length,
-      C:(sequence.match(/C/g)||[]).length
+    if (data.success === false) {
+      throw new Error(data.error || "DNA analysis failed.");
+    }
+
+    const length = Number(data.length ?? sequence.length);
+
+    const composition = data.base_composition || {
+      A: (sequence.match(/A/g) || []).length,
+      T: (sequence.match(/T/g) || []).length,
+      G: (sequence.match(/G/g) || []).length,
+      C: (sequence.match(/C/g) || []).length
     };
 
-    const gcContent=total?((counts.G+counts.C)/total)*100:0;
+    const counts = {
+      A: Number(composition.A || 0),
+      T: Number(composition.T || 0),
+      G: Number(composition.G || 0),
+      C: Number(composition.C || 0)
+    };
 
-    const baseReport=["A","T","G","C"].map(base=>
-      base+": "+counts[base]+" ("+
-      ((counts[base]/total)*100).toFixed(2)+"%)"
-    ).join("\n");
+    const gc = Number(
+      data.gc_content ??
+      ((counts.G + counts.C) / Math.max(length, 1)) * 100
+    );
 
-    const report=
-      "SEQUENCE VALIDATION PASSED\n\n"+
-      "Sequence Length: "+(data.length??total)+" base pairs\n\n"+
-      "NUCLEOTIDE DISTRIBUTION\n"+baseReport+"\n\n"+
-      "GC CONTENT: "+gcContent.toFixed(2)+"%\n"+
-      "PAM SITES DETECTED: "+pamSites.length;
+    const at = length ? ((counts.A + counts.T) / length) * 100 : 0;
 
-    showResult(output,report);
+    const sites = Array.isArray(data.pam_sites)
+      ? data.pam_sites
+      : [];
+
+    lastSequence = sequence;
+    lastAnalysis = {
+      sequence,
+      length,
+      gc,
+      at,
+      counts,
+      sites
+    };
+
+    /* Main metrics */
+    setText("metricLength", length.toLocaleString());
+    setText("metricGC", gc.toFixed(2) + "%");
+    setText("metricPAM", String(sites.length));
+
+    setText("sequenceLengthDetail", length.toLocaleString() + " bp");
+    setText("gcDetail", gc.toFixed(2) + "%");
+
+    /* Base distribution */
+    ["A", "T", "G", "C"].forEach(base => {
+      const count = counts[base];
+
+      setText("count" + base, count.toLocaleString());
+
+      document.getElementById("bar" + base).style.width =
+        (length ? (count / length) * 100 : 0) + "%";
+    });
+
+    const compositionReport = [
+      "A: " + counts.A + " (" + (length ? (counts.A / length * 100).toFixed(2) : "0.00") + "%)",
+      "T: " + counts.T + " (" + (length ? (counts.T / length * 100).toFixed(2) : "0.00") + "%)",
+      "G: " + counts.G + " (" + (length ? (counts.G / length * 100).toFixed(2) : "0.00") + "%)",
+      "C: " + counts.C + " (" + (length ? (counts.C / length * 100).toFixed(2) : "0.00") + "%)"
+    ].join("\n");
+
+    setText("compositionInfo", compositionReport);
+
+    /* Analysis report */
+    output.innerHTML = `
+      <strong>SEQUENCE ANALYSIS COMPLETED</strong><br>
+      Sequence length: ${escapeHTML(length)} bases<br>
+      GC content: ${escapeHTML(gc.toFixed(2))}%<br>
+      AT content: ${escapeHTML(at.toFixed(2))}%<br>
+      PAM sites detected: ${sites.length}<br>
+      Validation: PASSED
+    `;
+
+    output.className = "result good";
+
     displaySequence(sequence);
+    renderPAM(sites);
 
-    if(pamSites.length){
-      showResult(pam,pamSites.length+" PAM sites detected\n"+
-        pamSites.map(site=>
-          "Position "+site.position+": "+site.pam
-        ).join("\n"));
-    }else{
-      showResult(pam,"No NGG PAM sites found.");
-    }
+    setText("validationStatus", "PASSED");
+    setText("metricEngine", "READY");
 
-    document.getElementById("validationStatus").textContent="PASSED";
-    document.getElementById("validationStatus").className="good-text";
+    logActivity("DNA sequence analysis completed successfully.", "good");
 
-    updateProcessingTime(data);
-    setProgress(100,"DNA sequence analysis completed successfully.");
-
-  }catch(error){
-    showError(output,error.message);
-    document.getElementById("validationStatus").textContent="FAILED";
-    document.getElementById("validationStatus").className="bad-text";
-    setProgress(0,"DNA analysis failed.");
-  }
-}
-
-// 02 FASTA PARSER
-async function loadFASTA(){
-  const file=document.getElementById("fastaFile").files[0];
-  const output=document.getElementById("fastaResult");
-
-  if(!file){
-    showError(output,"Please select a FASTA file.");
-    return;
-  }
-
-  const formData=new FormData();
-  formData.append("file",file);
-
-  try{
-    setProgress(20,"Uploading genome file...");
-    const data=await apiRequest("/api/fasta",{
-      method:"POST",
-      body:formData
-    });
-
-    const records=Array.isArray(data.records)?data.records:[];
-    const totalBases=records.reduce((sum,r)=>
-      sum+(r.sequence||"").length,0
+    updateRegistry(
+      "DNA Analyzer",
+      "Sequence analysis",
+      "Completed",
+      length + " bases"
     );
 
-    const totalGC=records.reduce((sum,r)=>
-      sum+((r.sequence||"").match(/[GC]/gi)||[]).length,0
+    updateRegistry(
+      "CRISPR Lab",
+      "NGG detection",
+      "Completed",
+      sites.length + " PAM sites"
     );
 
-    const gc=totalBases?(totalGC/totalBases)*100:0;
+    document.getElementById("reverseComplementResult").textContent =
+      "Click Generate Reverse Complement to calculate the complementary strand.";
 
-    let report=
-      "FASTA PROCESSING COMPLETED\n"+
-      "File: "+file.name+"\n"+
-      "Records: "+(data.record_count??records.length)+"\n"+
-      "Total bases: "+totalBases+"\n"+
-      "Overall GC: "+gc.toFixed(2)+"%\n\n";
+    document.getElementById("motifResult").textContent =
+      "Sequence ready for motif searching.";
 
-    records.forEach((record,index)=>{
-      const sequence=(record.sequence||"").toUpperCase();
-      const length=sequence.length;
-      const gcCount=(sequence.match(/[GC]/g)||[]).length;
-      const recordGC=length?(gcCount/length)*100:0;
+  } catch (error) {
+    showResult(output, "Error: " + error.message, "bad");
 
-      report+="RECORD "+(index+1)+"\n"+
-        "Header: "+record.header+"\n"+
-        "Length: "+length+" base pairs\n"+
-        "GC percentage: "+recordGC.toFixed(2)+"%\n\n";
-    });
+    setText("validationStatus", "FAILED");
 
-    showResult(output,report);
-    updateProcessingTime(data);
-    setProgress(100,"FASTA genome parsing completed.");
-
-  }catch(error){
-    showError(output,error.message);
-    setProgress(0,"FASTA processing failed.");
+    logActivity(error.message, "bad");
+  } finally {
+    button.disabled = false;
+    button.textContent = "RUN SEQUENCE ANALYSIS →";
   }
 }
 
-// 03 CPU ALIGNMENT
-async function runAlignment(){
-  const a=document.getElementById("seq1").value.trim().toUpperCase();
-  const b=document.getElementById("seq2").value.trim().toUpperCase();
-  const output=document.getElementById("cpuAlignmentResult");
+/* =========================================
+   02 - CRISPR PAM RENDERER
+========================================= */
 
-  if(!a||!b){
-    showError(output,"Enter both DNA sequences.");
+function renderPAM(sites) {
+  const box = document.getElementById("pamResults");
+
+  setText("pamStatus", sites.length + " site(s) detected");
+
+  if (!sites.length) {
+    box.textContent = "No NGG PAM sites found in this sequence.";
+    setText("metricPAM", "0");
     return;
   }
 
-  try{
-    setProgress(20,"Executing Needleman–Wunsch CPU alignment...");
-    document.getElementById("alignmentEngine").textContent="Python CPU";
+  box.innerHTML = "";
 
-    const data=await apiRequest("/api/align",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({sequence1:a,sequence2:b})
-    });
+  sites.forEach((site, index) => {
+    const card = document.createElement("div");
+    card.className = "pam";
 
-    const result=data.result;
+    const position = document.createElement("span");
+    position.textContent =
+      "Target " + (index + 1) +
+      " · Position " + String(site.position ?? "N/A");
 
-    if(!Array.isArray(result)||result.length<3){
-      throw new Error("Invalid CPU alignment response.");
-    }
+    const motif = document.createElement("strong");
+    motif.textContent = String(site.pam ?? "NGG");
 
-    const report=
-      "GLOBAL SEQUENCE ALIGNMENT\n\n"+
-      "REFERENCE: "+result[0]+"\n"+
-      "QUERY: "+result[1]+"\n"+
-      "ALIGNMENT SCORE: "+result[2]+"\n"+
-      "EXECUTION TIME: "+data.execution_time_ms+" ms\n"+
-      "ALGORITHM: "+(data.algorithm||"Python CPU");
+    card.append(position, motif);
+    box.appendChild(card);
+  });
+}
 
-    showResult(output,report);
-    updateProcessingTime(data);
-    setProgress(100,"CPU sequence alignment completed.");
+/* =========================================
+   03 - REVERSE COMPLEMENT
+========================================= */
 
-  }catch(error){
-    showError(output,error.message);
-    setProgress(0,"CPU alignment failed.");
+function generateReverseComplement() {
+  try {
+    const input = cleanDNA(
+      document.getElementById("dnaSequence").value
+    );
+
+    const sequence = validateDNA(input);
+
+    const complement = {
+      A: "T",
+      T: "A",
+      G: "C",
+      C: "G"
+    };
+
+    const result = sequence
+      .split("")
+      .reverse()
+      .map(base => complement[base])
+      .join("");
+
+    const output = document.getElementById("reverseComplementResult");
+
+    output.textContent =
+      "REVERSE COMPLEMENT\n" +
+      "Original length: " + sequence.length + " bases\n\n" +
+      result;
+
+    logActivity("Reverse complement generated.", "good");
+
+  } catch (error) {
+    showResult(
+      document.getElementById("reverseComplementResult"),
+      error.message,
+      "bad"
+    );
   }
 }
 
-// GPU STATUS
-async function checkGPUStatus(){
-  try{
-    const data=await apiRequest("/api/gpu-status");
+/* =========================================
+   04 - MOTIF SEARCH
+========================================= */
 
-    const header=document.getElementById("headerStatus");
-    const gpuDevice=document.getElementById("gpuDevice");
+function searchMotif() {
+  try {
+    const sequence = validateDNA(
+      cleanDNA(document.getElementById("dnaSequence").value)
+    );
 
-    header.textContent="● PYTHON BACKEND ONLINE";
-    header.style.color="var(--green)";
-    header.style.borderColor="#28644b";
-    header.style.background="#10271e";
+    const motif = cleanDNA(
+      document.getElementById("motifInput").value
+    );
 
-    if(data.available===true){
-      const deviceNames=Array.isArray(data.devices)
-        ?data.devices.map(device=>device.name||device).join(", ")
-        :(data.device||"GPU detected");
-
-      gpuDevice.textContent=deviceNames;
-      gpuDevice.className="good-text";
-      setProgress(0,"OpenCL device detected. GPU request path is available.");
-
-    }else{
-      gpuDevice.textContent="Unavailable — CPU fallback";
-      gpuDevice.className="bad-text";
-      setProgress(0,data.device||"OpenCL unavailable. CPU processing is active.");
+    if (!motif) {
+      throw new Error("Enter a motif to search for.");
     }
 
-  }catch(error){
-    document.getElementById("headerStatus").textContent=
-      "● BACKEND CONNECTION FAILED";
-    document.getElementById("headerStatus").style.color="var(--red)";
-    document.getElementById("gpuDevice").textContent="Connection failed";
-    document.getElementById("progressText").textContent=error.message;
+    if (!/^[ATGC]+$/.test(motif)) {
+      throw new Error("Motif must contain only A, T, G and C.");
+    }
+
+    const positions = [];
+    let start = 0;
+
+    while (true) {
+      const index = sequence.indexOf(motif, start);
+
+      if (index === -1) break;
+
+      positions.push(index + 1);
+      start = index + 1;
+    }
+
+    const output = document.getElementById("motifResult");
+
+    if (positions.length === 0) {
+      output.textContent =
+        "Motif " + motif + " was not found in the sequence.";
+    } else {
+      output.textContent =
+        "MOTIF SEARCH COMPLETED\n" +
+        "Motif: " + motif + "\n" +
+        "Occurrences: " + positions.length + "\n" +
+        "Positions (1-based): " + positions.join(", ");
+    }
+
+    logActivity(
+      "Motif search completed: " + motif +
+      " (" + positions.length + " matches).",
+      "good"
+    );
+
+  } catch (error) {
+    showResult(
+      document.getElementById("motifResult"),
+      error.message,
+      "bad"
+    );
   }
 }
 
-// GPU ALIGNMENT
-async function runGPUAlignment(){
-  const a=document.getElementById("seq1").value.trim().toUpperCase();
-  const b=document.getElementById("seq2").value.trim().toUpperCase();
-  const output=document.getElementById("gpuAlignmentResult");
+/* =========================================
+   05 - EXPORT ANALYSIS CSV
+========================================= */
 
-  if(!a||!b){
-    showError(output,"Enter both DNA sequences.");
+function exportAnalysis() {
+  if (!lastAnalysis) {
+    alert("Please run DNA analysis before exporting.");
     return;
   }
 
-  try{
-    setProgress(20,"Requesting OpenCL GPU alignment...");
-    document.getElementById("alignmentEngine").textContent="OpenCL GPU requested";
+  const result = lastAnalysis;
 
-    const data=await apiRequest("/api/gpu-align",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({sequence1:a,sequence2:b})
-    });
+  const rows = [
+    ["GeneWeaver DNA Analysis Report"],
+    ["Sequence Length", result.length],
+    ["GC Content (%)", result.gc.toFixed(2)],
+    ["AT Content (%)", result.at.toFixed(2)],
+    ["A Count", result.counts.A],
+    ["T Count", result.counts.T],
+    ["G Count", result.counts.G],
+    ["C Count", result.counts.C],
+    ["PAM Sites", result.sites.length],
+    [],
+    ["PAM Position", "PAM Motif"],
+    ...result.sites.map(site => [
+      site.position ?? "",
+      site.pam ?? ""
+    ]),
+    [],
+    ["DNA Sequence"],
+    [result.sequence]
+  ];
 
-    const result=data.result;
+  const csv = rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\n");
 
-    if(!Array.isArray(result)||result.length<3){
-      throw new Error("Invalid GPU alignment response.");
+  const blob = new Blob([csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "GeneWeaver_DNA_Analysis.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+  logActivity("DNA analysis CSV exported.", "good");
+}
+
+/* =========================================
+   06 - FASTA PROCESSOR
+========================================= */
+
+async function processFASTA() {
+  const output = document.getElementById("fastaResult");
+
+  try {
+    const file = document.getElementById("fastaFile").files[0];
+
+    if (!file) {
+      throw new Error("Please select a FASTA file first.");
     }
 
-    const deviceName=result[3]||data.device||"OpenCL device";
+    const form = new FormData();
+    form.append("file", file);
 
-    const report=
-      "GPU SEQUENCE ALIGNMENT\n\n"+
-      "REFERENCE: "+result[0]+"\n"+
-      "QUERY: "+result[1]+"\n"+
-      "ALIGNMENT SCORE: "+result[2]+"\n"+
-      "GPU DEVICE: "+deviceName+"\n"+
-      "EXECUTION TIME: "+data.execution_time_ms+" ms\n"+
-      "ALGORITHM: "+(data.algorithm||"OpenCL");
+    showResult(output, "Uploading FASTA file to Python backend...");
 
-    showResult(output,report);
-    document.getElementById("alignmentEngine").textContent="OpenCL GPU";
-    document.getElementById("gpuDevice").textContent=deviceName;
-    document.getElementById("gpuDevice").className="good-text";
+    const data = await apiRequest("/api/fasta", {
+      method: "POST",
+      body: form
+    });
 
-    updateProcessingTime(data);
-    setProgress(100,"GPU alignment completed.");
+    if (data.success === false) {
+      throw new Error(data.error || "FASTA processing failed.");
+    }
 
-  }catch(error){
-    showError(output,error.message);
-    document.getElementById("alignmentEngine").textContent="GPU unavailable / failed";
-    setProgress(0,"GPU alignment request failed.");
+    output.innerHTML =
+      "<strong>FASTA PROCESSING COMPLETED</strong><br>" +
+      "<span></span>";
+
+    output.querySelector("span").textContent =
+      JSON.stringify(data, null, 2);
+
+    output.style.whiteSpace = "pre-wrap";
+
+    logActivity("FASTA file processed: " + file.name, "good");
+
+    updateRegistry(
+      "FASTA Processor",
+      "File processing",
+      "Completed",
+      file.name
+    );
+
+  } catch (error) {
+    showResult(output, "Error: " + error.message, "bad");
+    logActivity(error.message, "bad");
   }
 }
 
-// 05 CPU VS GPU BENCHMARK
-async function runBenchmark(){
-  const button=document.getElementById("benchmarkButton");
-  const status=document.getElementById("benchmarkStatus");
-  const passed=document.getElementById("benchmarkPassed");
-  const initTime=document.getElementById("gpuInitTime");
-  const device=document.getElementById("benchmarkDevice");
-  const chart=document.getElementById("benchmarkChart");
-  const rows=document.getElementById("benchmarkRows");
-  const conclusion=document.getElementById("benchmarkConclusion");
+/* =========================================
+   07 - SEQUENCE ALIGNMENT
+========================================= */
 
-  button.disabled=true;
-  button.textContent="Benchmark Running...";
-  status.textContent="RUNNING";
-  chart.textContent="Connecting to benchmark API...";
-  rows.innerHTML="";
-  conclusion.textContent="Benchmark is running.";
-  setProgress(20,"Starting performance benchmark...");
+async function runAlignment() {
+  const output = document.getElementById("alignmentResult");
 
-  try{
-    const data=await apiRequest("/api/benchmark");
+  try {
+    const sequence1 = validateDNA(
+      cleanDNA(document.getElementById("sequence1").value)
+    );
 
-    if(!Array.isArray(data.results)||!data.results.length){
-      throw new Error("Benchmark returned no results.");
-    }
+    const sequence2 = validateDNA(
+      cleanDNA(document.getElementById("sequence2").value)
+    );
 
-    const gpuAvailable=data.gpu_available===true;
+    const method = document.getElementById("alignmentMethod").value;
 
-    passed.textContent=gpuAvailable
-      ?data.successful_tests+"/"+data.total_tests
-      :"CPU ONLY / "+(data.skipped_tests||0)+" GPU skipped";
+    const endpoint =
+      method === "gpu" ? "/api/gpu-align" : "/api/align";
 
-    initTime.textContent=data.gpu_initialization_ms==null
-      ?"N/A":Number(data.gpu_initialization_ms).toFixed(2)+" ms";
+    showResult(
+      output,
+      "Executing " + method.toUpperCase() + " alignment..."
+    );
 
-    device.textContent=data.gpu_device||"Unavailable";
-
-    if(data.benchmark_status==="GPU_UNAVAILABLE_CPU_ONLY"){
-      status.textContent="CPU ONLY";
-      status.style.color="var(--cyan)";
-    }else if(data.failed_tests>0){
-      status.textContent="CHECK RESULTS";
-      status.style.color="var(--red)";
-    }else{
-      status.textContent="COMPLETED";
-      status.style.color="var(--green)";
-    }
-
-    data.results.forEach(result=>{
-      const row=document.createElement("tr");
-
-      const fmt=value=>value==null
-        ?"N/A":Number(value).toFixed(4);
-
-      const speed=value=>value==null
-        ?"N/A":Number(value).toFixed(2)+"x";
-
-      const values=[
-        result.sequence_length,
-        fmt(result.cpu_time_ms),
-        fmt(result.cpu_median_ms),
-        fmt(result.cpu_min_ms),
-        fmt(result.cpu_max_ms),
-        fmt(result.gpu_time_ms),
-        fmt(result.gpu_median_ms),
-        fmt(result.gpu_min_ms),
-        fmt(result.gpu_max_ms),
-        speed(result.speedup),
-        result.validation||"UNKNOWN"
-      ];
-
-      values.forEach((value,index)=>{
-        const cell=document.createElement("td");
-        cell.textContent=value;
-
-        if(index===9&&result.speedup!=null){
-          cell.className=Number(result.speedup)>1
-            ?"good-text":"bad-text";
-        }
-
-        if(index===10){
-          cell.className=result.validation==="PASS"
-            ?"good-text":result.validation==="SKIPPED"
-            ?"": "bad-text";
-        }
-
-        row.appendChild(cell);
-      });
-
-      rows.appendChild(row);
+    const data = await apiRequest(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        sequence1,
+        sequence2
+      })
     });
 
-    chart.innerHTML="";
+    if (data.success === false) {
+      throw new Error(data.error || "Alignment failed.");
+    }
 
-    data.results.forEach(result=>{
-      const cpu=Number(result.cpu_median_ms??result.cpu_time_ms);
-      const gpu=result.gpu_median_ms==null
-        ?null:Number(result.gpu_median_ms);
+    const formatted = JSON.stringify(data, null, 2);
 
-      const maximum=Math.max(cpu,gpu||0,0.001);
+    output.innerHTML =
+      "<strong>" + escapeHTML(method.toUpperCase()) +
+      " ALIGNMENT COMPLETED</strong><br>";
 
-      const group=document.createElement("div");
-      group.className="chart-group";
+    const pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap";
+    pre.style.marginTop = "10px";
+    pre.style.fontSize = "10px";
+    pre.style.color = "#bcd1e3";
+    pre.textContent = formatted;
 
-      const heading=document.createElement("div");
-      heading.className="chart-title";
-      heading.textContent=
-        "SEQUENCE LENGTH: "+result.sequence_length+
-        " / MEDIAN EXECUTION TIME";
+    output.appendChild(pre);
+    output.className = "result good";
 
-      group.appendChild(heading);
+    setText("metricEngine", method.toUpperCase());
 
-      [
-        {label:"CPU MEDIAN",value:cpu,className:"cpu-bar"},
-        {label:"GPU MEDIAN",value:gpu,className:"gpu-bar"}
-      ].forEach(item=>{
-        const label=document.createElement("div");
-        label.className="bar-label";
+    logActivity(
+      method.toUpperCase() + " alignment completed.",
+      "good"
+    );
 
-        const name=document.createElement("span");
-        name.textContent=item.label;
+    updateRegistry(
+      "Alignment",
+      "Global alignment",
+      "Completed",
+      method.toUpperCase()
+    );
 
-        const value=document.createElement("span");
-        value.textContent=item.value==null
-          ?"N/A — GPU unavailable"
-          :item.value.toFixed(4)+" ms";
-
-        label.append(name,value);
-        group.appendChild(label);
-
-        const track=document.createElement("div");
-        track.className="bar-track";
-
-        if(item.value!=null){
-          const bar=document.createElement("div");
-          bar.className="bar-fill "+item.className;
-          bar.style.width=Math.max(1,item.value/maximum*100)+"%";
-          track.appendChild(bar);
-        }
-
-        group.appendChild(track);
-      });
-
-      chart.appendChild(group);
-    });
-
-    let summary=
-      "PERFORMANCE REPORT\n\n"+
-      "Algorithm: "+(data.algorithm||"Needleman–Wunsch")+"\n"+
-      "GPU device: "+(data.gpu_device||"Unavailable")+"\n"+
-      "CPU tests: "+data.total_tests+"\n"+
-      "GPU tests skipped: "+(data.skipped_tests||0)+"\n"+
-      "Successful validations: "+data.successful_tests+"\n"+
-      "Failed tests: "+data.failed_tests+"\n"+
-      "Repetitions: "+data.repetitions+"\n"+
-      "Statistics: Average, median, minimum and maximum.\n"+
-      "Speedup: CPU median divided by GPU median.\n";
-
-    summary+=gpuAvailable
-      ?"\nCPU and GPU benchmark completed."
-      :"\nCPU-only benchmark completed successfully.\n"+
-       "GPU validation skipped because OpenCL is unavailable.\n"+
-       "GPU timing and speedup are not available.";
-
-    conclusion.textContent=summary;
-
-    setProgress(100,gpuAvailable
-      ?"CPU and GPU benchmark completed."
-      :"CPU benchmark completed. GPU unavailable.");
-
-  }catch(error){
-    status.textContent="FAILED";
-    status.style.color="var(--red)";
-    chart.textContent=error.message;
-    showError(conclusion,error.message);
-    setProgress(0,"Benchmark failed.");
-  }finally{
-    button.disabled=false;
-    button.textContent="Execute Benchmark";
+  } catch (error) {
+    showResult(output, "Error: " + error.message, "bad");
+    logActivity(error.message, "bad");
   }
 }
 
-// CLEAR ANALYSIS WORKSPACE
-function clearResults(){
-  document.getElementById("sequence").value="";
-  document.getElementById("sequenceVisual").innerHTML="";
+/* =========================================
+   08 - SYSTEM HEALTH MONITOR
+========================================= */
 
-  showResult(
-    document.getElementById("dnaResult"),
-    "Sequence analysis results will appear here."
-  );
+async function checkSystem() {
+  try {
+    const health = await apiRequest("/api/health");
 
-  showResult(
-    document.getElementById("pamResult"),
-    "Waiting for DNA analysis."
-  );
+    setText(
+      "backendStatus",
+      health.status || "Connected"
+    );
 
-  document.getElementById("validationStatus").textContent="Waiting";
-  document.getElementById("validationStatus").className="";
-  document.getElementById("processingTime").textContent="--";
+    setText("apiStatus", "Connected");
 
-  setProgress(0,"Workspace cleared. Waiting for new analysis.");
+    logActivity("Python backend health check successful.", "good");
+
+  } catch (error) {
+    setText("backendStatus", "Offline");
+    setText("apiStatus", "Disconnected");
+
+    logActivity(
+      "Backend unavailable. Start Flask using python app.py.",
+      "bad"
+    );
+  }
+
+  try {
+    const gpu = await apiRequest("/api/gpu-status");
+
+    const available =
+      gpu.available ??
+      gpu.gpu_available ??
+      gpu.is_available;
+
+    let status;
+
+    if (available === true) {
+      status = "Available";
+    } else if (available === false) {
+      status = "Unavailable";
+    } else {
+      status = gpu.status || "Status received";
+    }
+
+    setText("gpuStatus", status);
+    setText("gpuAlignmentStatus", status);
+
+  } catch (error) {
+    setText("gpuStatus", "Unavailable");
+    setText("gpuAlignmentStatus", "Unavailable");
+  }
 }
 
-// INITIAL BACKEND CONNECTION
-document.addEventListener("DOMContentLoaded",function(){
-  checkGPUStatus();
+/* =========================================
+   09 - BENCHMARK DATA HELPERS
+========================================= */
+
+function findNumber(data, keys) {
+  for (const key of keys) {
+    if (
+      data[key] !== undefined &&
+      data[key] !== null &&
+      typeof data[key] !== "object"
+    ) {
+      const number = Number(data[key]);
+
+      if (Number.isFinite(number)) {
+        return number;
+      }
+    }
+  }
+
+  return null;
+}
+
+function renderBenchmarkChart() {
+  const chart = document.getElementById("benchmarkChart");
+  chart.innerHTML = "";
+
+  if (!benchmarkHistory.length) {
+    chart.textContent = "No benchmark runs have been recorded yet.";
+    return;
+  }
+
+  const values = benchmarkHistory
+    .map(item => item.throughput)
+    .filter(value => Number.isFinite(value));
+
+  if (!values.length) {
+    chart.textContent =
+      "Backend did not return throughput values for charting.";
+    return;
+  }
+
+  const max = Math.max(...values, 1);
+
+  benchmarkHistory.forEach((item, index) => {
+    const col = document.createElement("div");
+    col.className = "chart-col";
+
+    const number = document.createElement("b");
+    number.textContent =
+      item.throughput === null
+        ? "N/A"
+        : item.throughput.toLocaleString();
+
+    const bar = document.createElement("div");
+    bar.className = "chart-bar";
+
+    const height = item.throughput === null
+      ? 3
+      : Math.max(5, (item.throughput / max) * 90);
+
+    bar.style.height = height + "%";
+
+    const label = document.createElement("small");
+    label.textContent = "Run " + (index + 1);
+
+    col.append(number, bar, label);
+    chart.appendChild(col);
+  });
+}
+
+/* =========================================
+   10 - RUN BACKEND BENCHMARK
+========================================= */
+
+async function runBenchmark() {
+  const output = document.getElementById("benchmarkResult");
+
+  try {
+    showResult(output, "Executing backend benchmark...");
+
+    setText("benchStatus", "RUNNING");
+
+    const data = await apiRequest("/api/benchmark", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({})
+    });
+
+    if (data.success === false) {
+      throw new Error(data.error || "Benchmark failed.");
+    }
+
+    const throughput = findNumber(data, [
+      "throughput",
+      "orders_per_second",
+      "consumer_rate",
+      "producer_rate"
+    ]);
+
+    const latency = findNumber(data, [
+      "latency",
+      "mean_latency",
+      "average_latency",
+      "mean_latency_ms",
+      "latency_ms"
+    ]);
+
+    const duration = findNumber(data, [
+      "execution_time",
+      "duration",
+      "duration_seconds",
+      "execution_time_ms"
+    ]);
+
+    setText(
+      "benchThroughput",
+      throughput === null ? "--" : throughput.toLocaleString()
+    );
+
+    setText(
+      "benchLatency",
+      latency === null ? "--" : String(latency)
+    );
+
+    setText(
+      "benchTime",
+      duration === null ? "--" : String(duration)
+    );
+
+    setText("benchStatus", "COMPLETED");
+
+    output.innerHTML = "<strong>BENCHMARK COMPLETED</strong>";
+
+    const pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap";
+    pre.style.marginTop = "10px";
+    pre.style.fontSize = "10px";
+    pre.textContent = JSON.stringify(data, null, 2);
+
+    output.appendChild(pre);
+    output.className = "result good";
+
+    benchmarkHistory.push({
+      throughput,
+      latency,
+      duration
+    });
+
+    if (benchmarkHistory.length > 5) {
+      benchmarkHistory.shift();
+    }
+
+    renderBenchmarkChart();
+
+    logActivity("Backend benchmark completed.", "good");
+
+    updateRegistry(
+      "Benchmark",
+      "Performance test",
+      "Completed",
+      throughput === null
+        ? "See returned benchmark data"
+        : throughput.toLocaleString() + " orders/s"
+    );
+
+  } catch (error) {
+    setText("benchStatus", "ERROR");
+
+    showResult(
+      output,
+      "Error: " + error.message,
+      "bad"
+    );
+
+    logActivity(error.message, "bad");
+  }
+}
+
+/* =========================================
+   11 - SIDEBAR NAVIGATION
+========================================= */
+
+document.querySelectorAll(".nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".nav a").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    link.classList.add("active");
+  });
+});
+
+/* =========================================
+   12 - INITIALIZE APPLICATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+  logActivity("GeneWeaver research interface initialized.", "good");
+
+  checkSystem();
+
+  logActivity("Checking Python backend and GPU status...");
 });
 </script>
 
