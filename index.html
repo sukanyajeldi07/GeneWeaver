@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -207,6 +208,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 
   background:#071522;border:1px solid var(--line);
   border-radius:9px;color:#bfd1e2;
   font-size:10px;line-height:1.9;overflow-wrap:anywhere;
+  white-space:pre-wrap;
 }
 .result strong{color:var(--green)}
 .result.bad{color:var(--red);border-color:#633747}
@@ -286,10 +288,62 @@ td{color:#d2e1ee}
 }
 .hidden{display:none!important}
 
+/* COMMAND CENTER - NEW ADDITIONS */
+.command-center{
+  margin:26px 0;padding:21px;
+  border:1px solid #28546a;border-radius:17px;
+  background:
+    radial-gradient(circle at 95% 0%,#42d6ed19,transparent 35%),
+    linear-gradient(135deg,#10283b,#0b1928);
+  position:relative;overflow:hidden;
+}
+.command-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:18px;
+}
+.command-heading h2{font-size:15px;color:var(--text)}
+.command-heading span{color:var(--green);font-size:9px;letter-spacing:1.5px}
+.command-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+}
+.command-card{
+  padding:16px;border-radius:11px;
+  border:1px solid var(--line);background:#071725c9;
+  min-width:0;transition:.25s;
+}
+.command-card:hover{
+  transform:translateY(-4px);border-color:var(--cyan);
+  box-shadow:0 8px 25px #42d6ed12;
+}
+.command-card small{color:var(--muted);font-size:8px;letter-spacing:1px}
+.command-number{
+  margin-top:12px;font-size:23px;font-weight:800;
+  color:var(--cyan);overflow-wrap:anywhere;
+}
+.command-description{margin-top:6px;color:var(--muted);font-size:9px}
+.command-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.command-actions .btn{margin:0}
+.system-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;margin:18px 0;
+}
+.system-chip{
+  padding:11px;border:1px solid var(--line);
+  background:#0c1d2d;border-radius:9px;
+  font-size:9px;color:var(--muted);
+}
+.system-chip strong{
+  display:block;margin-top:7px;color:var(--green);font-size:11px;
+}
+
 /* RESPONSIVE */
 @media(max-width:1150px){
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .columns{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .command-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .system-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .sidebar{position:relative;width:100%;height:auto;padding:15px}
@@ -308,6 +362,8 @@ td{color:#d2e1ee}
   .panel{padding:14px}
   .hero h2{font-size:29px}
   .section-head{align-items:flex-start;flex-direction:column}
+  .command-center{padding:14px}
+  .command-number{font-size:19px}
 }
 </style>
 </head>
@@ -335,6 +391,7 @@ td{color:#d2e1ee}
     <a href="#benchmark"><span class="nav-icon">▥</span>Performance lab</a>
     <a href="#monitor"><span class="nav-icon">◉</span>System monitor</a>
     <a href="#registry"><span class="nav-icon">▦</span>Research registry</a>
+    <a href="#advancedInsights"><span class="nav-icon">⌘</span>Advanced insights</a>
   </nav>
 
   <div class="sidebar-bottom">
@@ -346,348 +403,745 @@ td{color:#d2e1ee}
 
 <main class="main">
 
-<header class="topbar" id="overview">
-  <div>
-    <div class="breadcrumb">GENEWEAVER / RESEARCH / CONTROL CENTER</div>
-    <h1>Genomic Intelligence Dashboard</h1>
-  </div>
-  <div class="top-actions">
-    <div class="top-pill"><span class="live-dot"></span>INTERFACE ONLINE</div>
-    <div class="top-pill">RESEARCH MODE</div>
-    <div class="top-pill clock" id="liveClock">--:--:--</div>
-  </div>
-</header>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div>
+      <div class="breadcrumb">GENEWEAVER / RESEARCH WORKSPACE / OVERVIEW</div>
+      <h1>Genomic Intelligence Dashboard</h1>
+    </div>
+    <div class="top-actions">
+      <div class="top-pill"><span class="live-dot"></span>SYSTEM ONLINE</div>
+      <div class="top-pill">LOCAL RESEARCH ENGINE</div>
+      <div class="top-pill clock" id="liveClock">--:--:--</div>
+    </div>
+  </header>
 
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow">GENOMIC RESEARCH WORKBENCH · COMPUTATIONAL BIOLOGY</div>
-    <h2>Decode the <em>Language of Life.</em></h2>
-    <p>
-      An integrated research environment for DNA sequence intelligence,
-      FASTA processing, global sequence alignment, CRISPR target-site
-      investigation and computational performance analysis.
-    </p>
-    <div class="hero-tags">
-      <span class="tag">DNA ANALYSIS</span>
-      <span class="tag">FASTA PROCESSING</span>
-      <span class="tag">NEEDLEMAN–WUNSCH</span>
-      <span class="tag">CRISPR / CAS9</span>
-      <span class="tag">OPENCL GPU</span>
+  <!-- HERO -->
+  <section class="hero" id="overview">
+    <div class="hero-copy">
+      <div class="eyebrow">GENOMIC COMPUTING · RESEARCH INTELLIGENCE</div>
+      <h2>Explore the language<br>of <em>life itself.</em></h2>
+      <p>
+        An integrated computational genomics workbench for DNA sequence
+        analysis, nucleotide composition, sequence alignment, CRISPR
+        target-site investigation and performance benchmarking.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">DNA ANALYSIS</span>
+        <span class="tag">SEQUENCE ALIGNMENT</span>
+        <span class="tag">CRISPR / CAS9</span>
+        <span class="tag">PYTHON ENGINE</span>
+      </div>
+    </div>
+    <div class="helix" aria-hidden="true">⌬</div>
+  </section>
+
+  <!-- RESEARCH METRICS -->
+  <div class="section-head">
+    <h2>Research Intelligence</h2>
+    <span>LIVE ANALYSIS METRICS</span>
+  </div>
+
+  <section class="metrics">
+    <div class="metric">
+      <div class="metric-top">
+        <span class="metric-label">SEQUENCE LENGTH</span>
+        <span class="metric-icon">⌬</span>
+      </div>
+      <div class="metric-value" id="metricLength">0 bp</div>
+      <div class="metric-foot">Total nucleotide count</div>
+    </div>
+
+    <div class="metric metric-blue">
+      <div class="metric-top">
+        <span class="metric-label">GC CONTENT</span>
+        <span class="metric-icon">◉</span>
+      </div>
+      <div class="metric-value" id="metricGC">0%</div>
+      <div class="metric-foot">Guanine + Cytosine ratio</div>
+    </div>
+
+    <div class="metric metric-purple">
+      <div class="metric-top">
+        <span class="metric-label">NGG PAM SITES</span>
+        <span class="metric-icon">⌖</span>
+      </div>
+      <div class="metric-value" id="metricPAM">0</div>
+      <div class="metric-foot">SpCas9 target motifs</div>
+    </div>
+
+    <div class="metric metric-amber">
+      <div class="metric-top">
+        <span class="metric-label">ANALYSIS ENGINE</span>
+        <span class="metric-icon">⚙</span>
+      </div>
+      <div class="metric-value" id="metricEngine">IDLE</div>
+      <div class="metric-foot">Python computational engine</div>
+    </div>
+  </section>
+
+  <!-- NEW BIOINFORMATICS COMMAND CENTER -->
+  <section class="command-center" id="advancedInsights">
+    <div class="command-heading">
+      <h2>⌬ Bioinformatics Command Center</h2>
+      <span>ADVANCED SEQUENCE INTELLIGENCE</span>
+    </div>
+
+    <div class="command-grid">
+      <div class="command-card">
+        <small>GC SKEW</small>
+        <div class="command-number" id="advancedGCSkew">--</div>
+        <div class="command-description">(G - C) / (G + C)</div>
+      </div>
+
+      <div class="command-card">
+        <small>AT / GC RATIO</small>
+        <div class="command-number" id="advancedATGC">--</div>
+        <div class="command-description">Base composition ratio</div>
+      </div>
+
+      <div class="command-card">
+        <small>3-MER DIVERSITY</small>
+        <div class="command-number" id="advancedComplexity">--</div>
+        <div class="command-description">Observed distinct 3-base patterns</div>
+      </div>
+
+      <div class="command-card">
+        <small>LONGEST REPEAT</small>
+        <div class="command-number" id="advancedRepeat">--</div>
+        <div class="command-description">Longest consecutive identical bases</div>
+      </div>
+    </div>
+
+    <div class="command-actions">
+      <button class="btn btn-cyan" onclick="copyDNASequence()">COPY DNA SEQUENCE</button>
+      <button class="btn btn-violet" onclick="downloadFASTA()">DOWNLOAD FASTA</button>
+      <button class="btn btn-dark" onclick="resetAdvancedInsights()">RESET INSIGHTS</button>
+    </div>
+  </section>
+
+  <!-- SYSTEM STRIP -->
+  <div class="system-strip">
+    <div class="system-chip">
+      FRONTEND
+      <strong>ONLINE</strong>
+    </div>
+    <div class="system-chip">
+      DNA ANALYSIS
+      <strong id="advancedAnalysisStatus">WAITING</strong>
+    </div>
+    <div class="system-chip">
+      FLASK API
+      <strong id="advancedAPIStatus">CHECKING</strong>
+    </div>
+    <div class="system-chip">
+      GPU ENGINE
+      <strong id="advancedGPUStatus">CHECKING</strong>
     </div>
   </div>
-  <div class="helix">⌬</div>
+
+<!-- =========================================
+     PREMIUM GENOMIC INTELLIGENCE
+========================================= -->
+
+<section class="premium-intelligence" id="genomicIntelligence">
+
+  <div class="section-head">
+    <h2>Genomic Intelligence Analytics</h2>
+    <span>LIVE SEQUENCE VISUALIZATION</span>
+  </div>
+
+  <div class="premium-grid">
+
+    <!-- NUCLEOTIDE DISTRIBUTION -->
+    <div class="premium-card">
+      <div class="premium-card-heading">
+        <h3>Nucleotide Distribution</h3>
+        <span>COMPOSITION</span>
+      </div>
+
+      <p class="premium-muted">
+        Proportional distribution of DNA nucleotides.
+      </p>
+
+      <div class="composition-visual">
+
+        <div class="composition-ring" id="premiumCompositionRing">
+          <div class="ring-center">
+            <strong id="premiumGC">0%</strong>
+            <small>GC CONTENT</small>
+          </div>
+        </div>
+
+        <div class="composition-legend">
+
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#42e6b0"></span>
+            A
+            <strong id="premiumA">0%</strong>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#53aaff"></span>
+            T
+            <strong id="premiumT">0%</strong>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#a88aff"></span>
+            G
+            <strong id="premiumG">0%</strong>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#ffbd69"></span>
+            C
+            <strong id="premiumC">0%</strong>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEQUENCE QUALITY -->
+    <div class="premium-card">
+      <div class="premium-card-heading">
+        <h3>Sequence Statistics</h3>
+        <span>QUALITY PROFILE</span>
+      </div>
+
+      <div class="premium-stat">
+        <div class="premium-stat-top">
+          <span>GC CONTENT</span>
+          <span id="premiumGCLabel">0%</span>
+        </div>
+        <div class="premium-stat-value" id="premiumGCValue">0%</div>
+        <div class="premium-progress">
+          <div class="premium-progress-fill" id="premiumGCBar"></div>
+        </div>
+      </div>
+
+      <div class="premium-stat">
+        <div class="premium-stat-top">
+          <span>AT CONTENT</span>
+          <span id="premiumATLabel">0%</span>
+        </div>
+        <div class="premium-stat-value" id="premiumATValue">0%</div>
+        <div class="premium-progress">
+          <div class="premium-progress-fill" id="premiumATBar"></div>
+        </div>
+      </div>
+
+      <div class="premium-stat">
+        <div class="premium-stat-top">
+          <span>SEQUENCE LENGTH</span>
+          <span>NUCLEOTIDES</span>
+        </div>
+        <div class="premium-stat-value" id="premiumLength">0 bp</div>
+      </div>
+    </div>
+
+    <!-- SEQUENCE MAP -->
+    <div class="premium-card">
+      <div class="premium-card-heading">
+        <h3>DNA Sequence Map</h3>
+        <span>BASE TRACK</span>
+      </div>
+
+      <p class="premium-muted">
+        First 100 nucleotide positions displayed as a color-coded sequence map.
+      </p>
+
+      <div class="sequence-map" id="premiumSequenceMap">
+        <div class="sequence-map-note">
+          Load and analyze a DNA sequence to generate the map.
+        </div>
+      </div>
+
+      <div class="sequence-map-note" id="premiumMapInfo">
+        Awaiting sequence data.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="research-summary" id="premiumResearchSummary">
+    <strong>RESEARCH SUMMARY</strong>
+    <br>
+    No sequence has been analyzed yet. Submit a DNA sequence to generate
+    genomic intelligence statistics.
+  </div>
+
 </section>
 
-<div class="section-head">
-  <h2>Research Intelligence</h2>
-  <span>SESSION METRICS · UPDATED AFTER ANALYSIS</span>
-</div>
 
-<section class="metrics">
-  <div class="metric">
-    <div class="metric-top"><span class="metric-label">SEQUENCE LENGTH</span><span class="metric-icon">⌬</span></div>
-    <div class="metric-value" id="metricLength">--</div>
-    <div class="metric-foot">Nucleotide bases</div>
-  </div>
-  <div class="metric metric-blue">
-    <div class="metric-top"><span class="metric-label">GC CONTENT</span><span class="metric-icon">◉</span></div>
-    <div class="metric-value" id="metricGC">--</div>
-    <div class="metric-foot">Sequence composition</div>
-  </div>
-  <div class="metric metric-purple">
-    <div class="metric-top"><span class="metric-label">PAM TARGETS</span><span class="metric-icon">⌖</span></div>
-    <div class="metric-value" id="metricPAM">--</div>
-    <div class="metric-foot">NGG motif candidates</div>
-  </div>
-  <div class="metric metric-amber">
-    <div class="metric-top"><span class="metric-label">ENGINE MODE</span><span class="metric-icon">⚡</span></div>
-    <div class="metric-value" id="metricEngine">READY</div>
-    <div class="metric-foot">Computational engine</div>
-  </div>
-</section>
+  <!-- DNA ANALYZER -->
+  <section id="analyzer">
+    <div class="section-head">
+      <h2>01 / DNA Sequence Analyzer</h2>
+      <span>NUCLEOTIDE COMPOSITION & VALIDATION</span>
+    </div>
 
-<!-- DNA ANALYZER -->
-<section id="analyzer">
-  <div class="section-head"><h2>01 / DNA Sequence Intelligence</h2><span>SEQUENCE ANALYSIS</span></div>
-  <div class="columns">
+    <div class="columns">
+      <div class="panel">
+        <div class="panel-title">Sequence Input</div>
+        <div class="panel-sub">
+          Enter a DNA sequence using A, T, G and C, or load the sample sequence.
+        </div>
+
+        <label class="field-label" for="dnaSequence">DNA SEQUENCE</label>
+        <textarea id="dnaSequence" spellcheck="false"
+          placeholder="Enter DNA sequence here..."></textarea>
+
+        <div>
+          <button class="btn" id="analyzeBtn" onclick="analyzeDNA()">▶ ANALYZE SEQUENCE</button>
+          <button class="btn btn-cyan" id="loadSample" onclick="loadSample()">LOAD SAMPLE</button>
+          <button class="btn btn-dark" id="clearSequence" onclick="clearSequence()">CLEAR</button>
+          <button class="btn btn-violet" id="exportAnalysis" onclick="exportAnalysis()">EXPORT CSV</button>
+        </div>
+
+        <div class="result" id="analysisResult">
+          Waiting for DNA sequence input...
+        </div>
+
+        <div class="section-head">
+          <h2>Sequence Visualization</h2>
+          <span>BASE-COLORED PREVIEW</span>
+        </div>
+        <div class="sequence" id="sequencePreview">
+          Sequence preview will appear here after analysis.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Nucleotide Composition</div>
+        <div class="panel-sub">
+          Distribution of the four DNA nucleotide bases.
+        </div>
+
+        <div class="bars">
+          <div class="bar-row">
+            <strong class="base-A">A</strong>
+            <div class="track"><div class="fill fill-a" id="barA"></div></div>
+            <span id="countA">0%</span>
+          </div>
+          <div class="bar-row">
+            <strong class="base-T">T</strong>
+            <div class="track"><div class="fill fill-t" id="barT"></div></div>
+            <span id="countT">0%</span>
+          </div>
+          <div class="bar-row">
+            <strong class="base-G">G</strong>
+            <div class="track"><div class="fill fill-g" id="barG"></div></div>
+            <span id="countG">0%</span>
+          </div>
+          <div class="bar-row">
+            <strong class="base-C">C</strong>
+            <div class="track"><div class="fill fill-c" id="barC"></div></div>
+            <span id="countC">0%</span>
+          </div>
+        </div>
+
+        <div class="result" id="compositionInfo">
+          Base composition statistics will appear here.
+        </div>
+
+        <div class="stat-line">
+          <span>Validation status</span>
+          <span class="stat-value" id="validationStatus">Waiting</span>
+        </div>
+        <div class="stat-line">
+          <span>Sequence length</span>
+          <span class="stat-value" id="sequenceLengthDetail">0 bp</span>
+        </div>
+        <div class="stat-line">
+          <span>GC content</span>
+          <span class="stat-value" id="gcDetail">0%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEQUENCE TOOLS -->
+  <section id="sequence-tools">
+    <div class="section-head">
+      <h2>02 / Sequence Utility Lab</h2>
+      <span>SEQUENCE TRANSFORMATIONS</span>
+    </div>
+
+    <div class="columns">
+      <div class="panel">
+        <div class="panel-title">Reverse Complement Generator</div>
+        <div class="panel-sub">
+          Generate the reverse complement of the currently entered DNA sequence.
+        </div>
+        <button class="btn btn-cyan" onclick="generateReverseComplement()">
+          GENERATE REVERSE COMPLEMENT
+        </button>
+        <div class="result" id="reverseComplementResult">
+          Reverse complement will appear here.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">DNA Motif Search</div>
+        <div class="panel-sub">
+          Search for a specific nucleotide pattern inside the entered sequence.
+        </div>
+        <label class="field-label" for="motifInput">SEARCH MOTIF</label>
+        <input id="motifInput" type="text" placeholder="Example: ATG">
+        <button class="btn btn-violet" onclick="searchMotif()">SEARCH MOTIF</button>
+        <div class="result" id="motifResult">
+          Motif search results will appear here.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FASTA EXPLORER -->
+  <section id="fasta">
+    <div class="section-head">
+      <h2>03 / FASTA File Explorer</h2>
+      <span>FILE-BASED SEQUENCE PROCESSING</span>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Upload FASTA Dataset</div>
+      <div class="panel-sub">
+        Upload a FASTA file for backend processing and sequence inspection.
+      </div>
+
+      <div class="upload">
+        <div class="upload-icon">⇧</div>
+        <strong>FASTA DATASET UPLOAD</strong>
+        <p style="margin-top:7px">Select a .fasta or .fa file from your computer.</p>
+        <input type="file" id="fastaFile" accept=".fasta,.fa,.fna,.txt">
+      </div>
+
+      <button class="btn btn-cyan" onclick="processFASTA()">PROCESS FASTA FILE</button>
+      <div class="result" id="fastaResult">
+        FASTA processing results will appear here.
+      </div>
+    </div>
+  </section>
+
+  <!-- ALIGNMENT -->
+  <section id="alignment">
+    <div class="section-head">
+      <h2>04 / Sequence Alignment Engine</h2>
+      <span>PAIRWISE SEQUENCE COMPARISON</span>
+    </div>
+
+    <div class="columns">
+      <div class="panel">
+        <div class="panel-title">Alignment Configuration</div>
+        <div class="panel-sub">
+          Compare two DNA sequences using the available backend alignment engines.
+        </div>
+
+        <label class="field-label" for="sequence1">SEQUENCE 1</label>
+        <textarea id="sequence1" spellcheck="false"
+          placeholder="Enter first DNA sequence..."></textarea>
+
+        <label class="field-label" for="sequence2">SEQUENCE 2</label>
+        <textarea id="sequence2" spellcheck="false"
+          placeholder="Enter second DNA sequence..."></textarea>
+
+        <label class="field-label" for="alignmentMethod">COMPUTE METHOD</label>
+        <select id="alignmentMethod">
+          <option value="cpu">CPU Alignment</option>
+          <option value="gpu">GPU Alignment</option>
+        </select>
+
+        <button class="btn" onclick="runAlignment()">RUN ALIGNMENT</button>
+        <div class="result" id="gpuAlignmentStatus">
+          Alignment engine waiting.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Alignment Results</div>
+        <div class="panel-sub">
+          Backend alignment output and sequence comparison information.
+        </div>
+        <div class="result" id="alignmentResult">
+          Alignment results will appear here after processing.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRISPR -->
+  <section id="crispr">
+    <div class="section-head">
+      <h2>05 / CRISPR Target-Site Investigation</h2>
+      <span>SPCAS9 / NGG MOTIF DETECTION</span>
+    </div>
+
     <div class="panel">
       <div class="panel-head">
-        <div class="panel-title">DNA Sequence Analyzer</div>
-        <span class="mini-label">A · T · G · C</span>
+        <div>
+          <div class="panel-title">SpCas9 Target-Site Explorer</div>
+          <div class="panel-sub">
+            Inspect NGG PAM motifs detected during DNA sequence analysis.
+          </div>
+        </div>
+        <span class="top-pill">SPCAS9 · NGG</span>
       </div>
-      <div class="panel-sub">Analyze nucleotide composition, GC content and CRISPR NGG motifs using the Python backend.</div>
 
-      <label class="field-label" for="dnaSequence">INPUT DNA SEQUENCE</label>
-      <textarea id="dnaSequence" placeholder="Paste DNA sequence here, e.g. ATGCGGATCCGGTTAGG"></textarea>
-
-      <button class="btn" id="analyzeBtn" onclick="analyzeDNA()">RUN SEQUENCE ANALYSIS →</button>
-      <button class="btn btn-dark" onclick="loadSample()">LOAD SAMPLE</button>
-      <button class="btn btn-dark" onclick="clearSequence()">CLEAR</button>
-      <button class="btn btn-cyan" onclick="exportAnalysis()">EXPORT CSV</button>
-
-      <div class="result" id="analysisResult">Awaiting sequence input. Enter a DNA sequence and run analysis.</div>
-      <div class="sequence" id="sequencePreview">Sequence visualization will appear here.</div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">Nucleotide Distribution</div>
-      <div class="panel-sub">Base composition returned by the sequence analysis.</div>
-      <div class="bars">
-        <div class="bar-row"><b>A</b><div class="track"><div class="fill fill-a" id="barA"></div></div><span id="countA">0</span></div>
-        <div class="bar-row"><b>T</b><div class="track"><div class="fill fill-t" id="barT"></div></div><span id="countT">0</span></div>
-        <div class="bar-row"><b>G</b><div class="track"><div class="fill fill-g" id="barG"></div></div><span id="countG">0</span></div>
-        <div class="bar-row"><b>C</b><div class="track"><div class="fill fill-c" id="barC"></div></div><span id="countC">0</span></div>
+      <div class="stat-line">
+        <span>PAM detection status</span>
+        <span class="stat-value" id="pamStatus">Waiting for analysis</span>
       </div>
-      <div class="result" id="compositionInfo">Composition data will appear after analysis.</div>
-      <div class="stat-line"><span>Validation status</span><span class="stat-value" id="validationStatus">Waiting</span></div>
-      <div class="stat-line"><span>Sequence length</span><span class="stat-value" id="sequenceLengthDetail">--</span></div>
-      <div class="stat-line"><span>GC percentage</span><span class="stat-value" id="gcDetail">--</span></div>
+
+      <div class="section-head">
+        <h2>Detected PAM Sites</h2>
+        <span>BACKEND ANALYSIS RESULTS</span>
+      </div>
+
+      <div class="pam-list" id="pamResults">
+        <div class="result">
+          Run DNA analysis to inspect detected NGG PAM sites.
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SEQUENCE UTILITIES -->
-<section id="sequence-tools">
-  <div class="section-head"><h2>Sequence Utility Workbench</h2><span>LOCAL SEQUENCE TOOLS</span></div>
-  <div class="columns">
-    <div class="panel">
-      <div class="panel-title">Reverse Complement</div>
-      <div class="panel-sub">Generate the complementary strand in reverse orientation from the sequence entered above.</div>
-      <button class="btn btn-cyan" onclick="generateReverseComplement()">GENERATE REVERSE COMPLEMENT</button>
-      <div class="result" id="reverseComplementResult">Run DNA analysis or enter a sequence to use this utility.</div>
-    </div>
-    <div class="panel">
-      <div class="panel-title">Motif Search</div>
-      <div class="panel-sub">Search for a short nucleotide pattern inside the current DNA sequence.</div>
-      <label class="field-label" for="motifInput">SEARCH MOTIF</label>
-      <input id="motifInput" maxlength="30" placeholder="Example: ATG">
-      <button class="btn btn-violet" onclick="searchMotif()">FIND MOTIF</button>
-      <div class="result" id="motifResult">Enter a motif and analyze a sequence first.</div>
-    </div>
-  </div>
-</section>
-
-<!-- FASTA -->
-<section id="fasta">
-  <div class="section-head"><h2>02 / FASTA Genome Explorer</h2><span>GENOMIC FILE PROCESSING</span></div>
-  <div class="panel">
-    <div class="panel-title">FASTA Sequence Import</div>
-    <div class="panel-sub">Upload a FASTA file and submit it to the existing Python FASTA processing endpoint.</div>
-    <div class="upload">
-      <div class="upload-icon">⇧</div>
-      <strong>SELECT GENOMIC SEQUENCE FILE</strong>
-      <div style="margin-top:7px">Supported formats: .fasta · .fa · .fna · .txt</div>
-      <input type="file" id="fastaFile" accept=".fasta,.fa,.fna,.txt">
-    </div>
-    <button class="btn" onclick="processFASTA()">PROCESS FASTA FILE →</button>
-    <div class="result" id="fastaResult">No FASTA file selected.</div>
-  </div>
-</section>
-
-<!-- ALIGNMENT -->
-<section id="alignment">
-  <div class="section-head"><h2>03 / Computational Alignment Engine</h2><span>GLOBAL SEQUENCE ALIGNMENT</span></div>
-  <div class="columns">
-    <div class="panel">
-      <div class="panel-title">Needleman–Wunsch Alignment</div>
-      <div class="panel-sub">Compare reference and query sequences using the configured Python alignment engine.</div>
-
-      <label class="field-label" for="sequence1">REFERENCE SEQUENCE</label>
-      <textarea id="sequence1" placeholder="Enter reference sequence"></textarea>
-
-      <label class="field-label" for="sequence2">QUERY SEQUENCE</label>
-      <textarea id="sequence2" placeholder="Enter query sequence"></textarea>
-
-      <label class="field-label" for="alignmentMethod">PROCESSING MODE</label>
-      <select id="alignmentMethod">
-        <option value="cpu">CPU ALIGNMENT</option>
-        <option value="gpu">GPU ALIGNMENT</option>
-      </select>
-
-      <button class="btn btn-cyan" onclick="runAlignment()">EXECUTE ALIGNMENT →</button>
-      <div class="result" id="alignmentResult">Alignment engine ready for input.</div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">Engine Configuration</div>
-      <div class="panel-sub">Computational modules and current availability.</div>
-      <div class="stat-line"><span>Algorithm</span><span class="stat-value">Needleman–Wunsch</span></div>
-      <div class="stat-line"><span>Alignment type</span><span class="stat-value">Global</span></div>
-      <div class="stat-line"><span>CPU engine</span><span class="stat-value">Configured</span></div>
-      <div class="stat-line"><span>GPU engine</span><span class="stat-value" id="gpuAlignmentStatus">Checking...</span></div>
-      <div class="stat-line"><span>GPU framework</span><span class="stat-value">OpenCL</span></div>
-      <div class="result">GPU availability depends on installed hardware, drivers and backend configuration.</div>
-    </div>
-  </div>
-</section>
-
-<!-- CRISPR -->
-<section id="crispr">
-  <div class="section-head"><h2>04 / CRISPR Target-Site Investigation</h2><span>SPCAS9 · NGG</span></div>
-  <div class="columns">
-    <div class="panel">
-      <div class="panel-title">CRISPR Investigation Parameters</div>
-      <div class="panel-sub">Inspect protospacer-adjacent motifs detected in the analyzed DNA sequence.</div>
-      <div class="stat-line"><span>Nuclease</span><span class="stat-value">SpCas9</span></div>
-      <div class="stat-line"><span>PAM pattern</span><span class="stat-value">NGG</span></div>
-      <div class="stat-line"><span>Motif rule</span><span class="stat-value">[ATGC]GG</span></div>
-      <div class="stat-line"><span>Investigation status</span><span class="stat-value" id="pamStatus">Waiting for analysis</span></div>
-      <div class="result">PAM detection identifies candidate NGG motifs. It does not establish editing efficiency or biological safety.</div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">Detected PAM Sites</div>
-      <div class="panel-sub">Motif positions returned by the DNA analysis backend.</div>
-      <div class="pam-list" id="pamResults">Analyze a sequence to view NGG motifs.</div>
-    </div>
-  </div>
-</section>
-
-<!-- BENCHMARK -->
-<section id="benchmark">
-  <div class="section-head"><h2>05 / Performance Intelligence</h2><span>BENCHMARK ANALYTICS</span></div>
-  <div class="panel">
-    <div class="panel-title">Computational Benchmark Lab</div>
-    <div class="panel-sub">Execute the backend benchmark and display the actual measurements returned by the API.</div>
-    <button class="btn btn-violet" onclick="runBenchmark()">EXECUTE BENCHMARK →</button>
-
-    <div class="metrics" style="margin-top:18px">
-      <div class="metric"><div class="metric-label">THROUGHPUT</div><div class="metric-value" id="benchThroughput">--</div><div class="metric-foot">Orders / second</div></div>
-      <div class="metric metric-blue"><div class="metric-label">LATENCY</div><div class="metric-value" id="benchLatency">--</div><div class="metric-foot">Backend measurement</div></div>
-      <div class="metric metric-purple"><div class="metric-label">EXECUTION TIME</div><div class="metric-value" id="benchTime">--</div><div class="metric-foot">Benchmark duration</div></div>
-      <div class="metric metric-amber"><div class="metric-label">RUN STATUS</div><div class="metric-value" id="benchStatus">READY</div><div class="metric-foot">Execution state</div></div>
-    </div>
-
-    <div class="result" id="benchmarkResult">Benchmark results will appear here.</div>
-
+  <!-- BENCHMARK -->
+  <section id="benchmark">
     <div class="section-head">
-      <h2>Benchmark History</h2>
-      <span>REAL RETURNED RUNS ONLY</span>
-    </div>
-    <div class="chart" id="benchmarkChart">
-      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 1</small></div>
-      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 2</small></div>
-      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 3</small></div>
-      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 4</small></div>
-      <div class="chart-col"><b>--</b><div class="chart-bar" style="height:3%"></div><small>Run 5</small></div>
-    </div>
-    <div class="chart-note">Chart bars will update from actual benchmark throughput values. No simulated benchmark measurements are displayed.</div>
-  </div>
-</section>
-
-<!-- SYSTEM MONITOR -->
-<section id="monitor">
-  <div class="section-head"><h2>06 / System Intelligence Monitor</h2><span>BACKEND HEALTH</span></div>
-  <div class="columns">
-    <div class="panel">
-      <div class="panel-title">System Health</div>
-      <div class="panel-sub">Connection status of the GeneWeaver application components.</div>
-      <div class="stat-line"><span>Flask backend</span><span class="stat-value" id="backendStatus">Checking...</span></div>
-      <div class="stat-line"><span>API connection</span><span class="stat-value" id="apiStatus">Checking...</span></div>
-      <div class="stat-line"><span>GPU status</span><span class="stat-value" id="gpuStatus">Checking...</span></div>
-      <div class="stat-line"><span>Frontend</span><span class="stat-value">Online</span></div>
-      <button class="btn btn-dark" onclick="checkSystem()">REFRESH SYSTEM STATUS</button>
+      <h2>06 / Computational Performance Lab</h2>
+      <span>ENGINE BENCHMARKING</span>
     </div>
 
-    <div class="panel">
-      <div class="panel-title">Research Activity Stream</div>
-      <div class="panel-sub">Recent application and backend activity.</div>
-      <div class="log" id="activityLog">
-        <div class="good">[SYSTEM] GeneWeaver interface initialized.</div>
-        <div>[SYSTEM] Waiting for backend connection...</div>
+    <div class="columns">
+      <div class="panel">
+        <div class="panel-title">Benchmark Execution</div>
+        <div class="panel-sub">
+          Run the backend benchmark and inspect the reported engine performance.
+        </div>
+
+        <button class="btn btn-cyan" onclick="runBenchmark()">RUN BENCHMARK</button>
+
+        <div class="stat-line">
+          <span>Throughput</span>
+          <span class="stat-value" id="benchThroughput">--</span>
+        </div>
+        <div class="stat-line">
+          <span>Latency</span>
+          <span class="stat-value" id="benchLatency">--</span>
+        </div>
+        <div class="stat-line">
+          <span>Execution duration</span>
+          <span class="stat-value" id="benchTime">--</span>
+        </div>
+        <div class="stat-line">
+          <span>Benchmark status</span>
+          <span class="stat-value" id="benchStatus">Not started</span>
+        </div>
+
+        <div class="result" id="benchmarkResult">
+          Benchmark results will appear here.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Performance History</div>
+        <div class="panel-sub">
+          Visual comparison of benchmark runs during this browser session.
+        </div>
+        <div class="chart" id="benchmarkChart">
+          <div class="chart-col">
+            <div class="chart-bar" style="height:3px"></div>
+            <small>RUNS</small>
+          </div>
+        </div>
+        <div class="chart-note">
+          Chart values are populated from benchmark responses.
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- REGISTRY -->
-<section id="registry">
-  <div class="section-head"><h2>Research Output Registry</h2><span>SESSION RESULTS</span></div>
-  <div class="panel">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>MODULE</th><th>OPERATION</th><th>STATUS</th><th>DETAIL</th></tr>
-        </thead>
-        <tbody id="registryRows">
-          <tr><td>DNA Analyzer</td><td>Sequence analysis</td><td>Waiting</td><td>Not executed</td></tr>
-          <tr><td>CRISPR Lab</td><td>NGG detection</td><td>Waiting</td><td>Not executed</td></tr>
-          <tr><td>Alignment</td><td>Global alignment</td><td>Waiting</td><td>Not executed</td></tr>
-          <tr><td>Benchmark</td><td>Performance test</td><td>Waiting</td><td>Not executed</td></tr>
-        </tbody>
-      </table>
+  <!-- SYSTEM MONITOR -->
+  <section id="monitor">
+    <div class="section-head">
+      <h2>07 / System Operations Monitor</h2>
+      <span>BACKEND & COMPUTE STATUS</span>
     </div>
-  </div>
-</section>
 
-<footer class="footer">
-  GENEWEAVER · GENOMIC INTELLIGENCE PLATFORM · COMPUTATIONAL BIOLOGY
-  <br>Python Flask Backend · DNA Sequence Analysis · CRISPR Investigation · OpenCL Integration
-  <br>Research and educational interface. Results require appropriate scientific validation.
-</footer>
+    <div class="panel">
+      <div class="panel-title">Engine Health Monitor</div>
+      <div class="panel-sub">
+        Check the Flask backend and available GPU status.
+      </div>
 
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">BACKEND</div>
+          <div class="metric-value" id="backendStatus">CHECKING</div>
+          <div class="metric-foot">Flask service health</div>
+        </div>
+
+        <div class="metric metric-blue">
+          <div class="metric-label">API CONNECTION</div>
+          <div class="metric-value" id="apiStatus">CHECKING</div>
+          <div class="metric-foot">API response status</div>
+        </div>
+
+        <div class="metric metric-purple">
+          <div class="metric-label">GPU ENGINE</div>
+          <div class="metric-value" id="gpuStatus">CHECKING</div>
+          <div class="metric-foot">Compute availability</div>
+        </div>
+
+        <div class="metric metric-amber">
+          <div class="metric-label">FRONTEND</div>
+          <div class="metric-value">ONLINE</div>
+          <div class="metric-foot">Dashboard interface</div>
+        </div>
+      </div>
+
+      <button class="btn btn-cyan" onclick="checkSystem()">CHECK SYSTEM STATUS</button>
+
+      <div class="section-head">
+        <h2>Activity Log</h2>
+        <span>SESSION EVENTS</span>
+      </div>
+      <div class="log" id="activityLog">
+        GeneWeaver workspace initialized.
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH REGISTRY -->
+  <section id="registry">
+    <div class="section-head">
+      <h2>08 / Research Sequence Registry</h2>
+      <span>SESSION ANALYSIS RECORDS</span>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Sequence Analysis History</div>
+      <div class="panel-sub">
+        Records of sequence analyses performed during the current browser session.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>RECORD</th>
+              <th>SEQUENCE LENGTH</th>
+              <th>GC CONTENT</th>
+              <th>PAM SITES</th>
+              <th>STATUS</th>
+              <th>TIME</th>
+            </tr>
+          </thead>
+          <tbody id="registryRows">
+            <tr>
+              <td colspan="6">No sequence analyses recorded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    GENEWEAVER · GENOMIC RESEARCH WORKBENCH
+    <br>
+    DNA SEQUENCE ANALYSIS · ALIGNMENT · CRISPR INVESTIGATION
+    <br>
+    COMPUTATIONAL RESULTS ARE RESEARCH OUTPUTS AND REQUIRE SCIENTIFIC VALIDATION
+  </footer>
 </main>
 </div>
+
 <script>
+"use strict";
+
+/* =========================================
+   GENEWEAVER - CORE CONFIGURATION
+========================================= */
+
 const API = "http://127.0.0.1:5000";
 
 let lastSequence = "";
 let lastAnalysis = null;
 let benchmarkHistory = [];
+let analysisCounter = 0;
+
 
 /* =========================================
-   COMMON UTILITIES
+   GENERAL UTILITIES
 ========================================= */
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, function(character) {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+    return entities[character];
+  });
 }
 
-function cleanDNA(value) {
-  return String(value || "").replace(/\s/g, "").toUpperCase();
+function cleanDNA(sequence) {
+  return String(sequence || "")
+    .toUpperCase()
+    .replace(/\s+/g, "")
+    .replace(/[0-9]/g, "");
 }
 
-function validateDNA(value) {
-  if (!value) {
-    throw new Error("Please enter a DNA sequence.");
+function validateDNA(sequence) {
+  if (!sequence) {
+    throw new Error("Please enter a DNA sequence first.");
   }
 
-  if (!/^[ATGC]+$/.test(value)) {
-    throw new Error("Invalid DNA sequence. Use only A, T, G and C.");
-  }
-
-  return value;
-}
-
-async function apiRequest(path, options = {}) {
-  let response;
-
-  try {
-    response = await fetch(API + path, options);
-  } catch (error) {
+  if (!/^[ATGC]+$/.test(sequence)) {
     throw new Error(
-      "Cannot connect to the Python backend. Start it using: python app.py"
+      "Invalid DNA sequence. Only A, T, G and C are allowed."
     );
   }
+
+  return true;
+}
+
+async function apiRequest(endpoint, options = {}) {
+  const response = await fetch(API + endpoint, {
+    ...options,
+    headers: {
+      ...(options.body instanceof FormData
+        ? {}
+        : { "Content-Type": "application/json" }),
+      ...(options.headers || {})
+    }
+  });
+
+  const contentType = response.headers.get("content-type") || "";
 
   let data;
 
-  try {
+  if (contentType.includes("application/json")) {
     data = await response.json();
-  } catch {
-    throw new Error("Backend returned an invalid response.");
+  } else {
+    data = await response.text();
   }
 
-  if (!response.ok || data.success === false) {
-    throw new Error(
-      data.error || data.message || ("Backend request failed: " + response.status)
-    );
+  if (!response.ok) {
+    const message =
+      typeof data === "object"
+        ? data.error || data.message || "Backend request failed."
+        : data || "Backend request failed.";
+
+    throw new Error(message);
   }
 
   return data;
@@ -698,316 +1152,551 @@ function setText(id, value) {
   if (element) element.textContent = value;
 }
 
-function showResult(element, message, type = "") {
+function showResult(id, message, type = "") {
+  const element = document.getElementById(id);
+  if (!element) return;
+
   element.textContent = message;
-  element.className = "result " + type;
+  element.className = "result";
+
+  if (type) element.classList.add(type);
 }
 
-function logActivity(message, type = "normal") {
+function logActivity(message, type = "good") {
   const log = document.getElementById("activityLog");
-  const line = document.createElement("div");
+  if (!log) return;
 
-  line.className =
-    type === "good" ? "good" :
-    type === "bad" ? "bad" : "";
+  const time = new Date().toLocaleTimeString();
 
-  line.textContent =
-    "[" + new Date().toLocaleTimeString() + "] " + message;
+  const entry = document.createElement("div");
+  entry.className = type === "bad" ? "bad" : "good";
+  entry.textContent = "[" + time + "] " + message;
 
-  log.prepend(line);
+  log.prepend(entry);
 
-  while (log.children.length > 60) {
+  while (log.children.length > 50) {
     log.removeChild(log.lastChild);
   }
 }
 
-function updateRegistry(module, operation, status, detail) {
-  const body = document.getElementById("registryRows");
+function updateRegistry(length, gc, pam, status) {
+  const table = document.getElementById("registryRows");
+  if (!table) return;
+
+  if (analysisCounter === 0) {
+    table.innerHTML = "";
+  }
+
+  analysisCounter++;
+
   const row = document.createElement("tr");
 
-  [module, operation, status, detail].forEach(value => {
+  const values = [
+    "GW-" + String(analysisCounter).padStart(3, "0"),
+    length + " bp",
+    gc + "%",
+    pam,
+    status,
+    new Date().toLocaleTimeString()
+  ];
+
+  values.forEach(function(value) {
     const cell = document.createElement("td");
     cell.textContent = value;
     row.appendChild(cell);
   });
 
-  body.prepend(row);
-
-  while (body.children.length > 30) {
-    body.removeChild(body.lastChild);
-  }
+  table.prepend(row);
 }
+
 
 /* =========================================
    LIVE CLOCK
 ========================================= */
 
 function updateClock() {
-  setText("liveClock", new Date().toLocaleTimeString());
+  const clock = document.getElementById("liveClock");
+
+  if (clock) {
+    clock.textContent = new Date().toLocaleTimeString();
+  }
 }
 
 updateClock();
 setInterval(updateClock, 1000);
 
+
 /* =========================================
-   SAMPLE AND CLEAR
+   SAMPLE DNA AND CLEAR
 ========================================= */
 
 function loadSample() {
-  document.getElementById("dnaSequence").value =
-    "ATGCGGATCCGGTTAGG";
+  const sample =
+    "ATGCGTACGTTAGCGGATCCGATGCTAGCTAGGCTAACGTAGCTAGCGGATCC" +
+    "ATGCGTACGTAGGCTAGCTAGCGTACGATCGATGCTAGCTAGGCGGATCC";
+
+  document.getElementById("dnaSequence").value = sample;
 
   logActivity("Sample DNA sequence loaded.");
+  showResult("analysisResult", "Sample sequence loaded. Click ANALYZE SEQUENCE.");
+
+  setText("metricEngine", "READY");
 }
 
 function clearSequence() {
   document.getElementById("dnaSequence").value = "";
 
-  setText("analysisResult", "Awaiting sequence input.");
-  setText("sequencePreview", "Sequence visualization will appear here.");
-  setText("compositionInfo", "Composition data will appear after analysis.");
-  setText("pamResults", "Analyze a sequence to view NGG motifs.");
-  setText("pamStatus", "Waiting for analysis");
-  setText("validationStatus", "Waiting");
-  setText("sequenceLengthDetail", "--");
-  setText("gcDetail", "--");
-  setText("reverseComplementResult", "Run DNA analysis or enter a sequence.");
-  setText("motifResult", "Enter a motif and analyze a sequence first.");
-
-  ["A", "T", "G", "C"].forEach(base => {
-    document.getElementById("bar" + base).style.width = "0%";
-    setText("count" + base, "0");
-  });
-
-  ["metricLength", "metricGC", "metricPAM"].forEach(id => {
-    setText(id, "--");
-  });
-
   lastSequence = "";
   lastAnalysis = null;
 
-  logActivity("Sequence input and analysis display cleared.");
+  setText("metricLength", "0 bp");
+  setText("metricGC", "0%");
+  setText("metricPAM", "0");
+  setText("metricEngine", "IDLE");
+
+  setText("countA", "0%");
+  setText("countT", "0%");
+  setText("countG", "0%");
+  setText("countC", "0%");
+
+  ["barA", "barT", "barG", "barC"].forEach(function(id) {
+    const bar = document.getElementById(id);
+    if (bar) bar.style.width = "0%";
+  });
+
+  setText("validationStatus", "Waiting");
+  setText("sequenceLengthDetail", "0 bp");
+  setText("gcDetail", "0%");
+
+  showResult("analysisResult", "Waiting for DNA sequence input.");
+  showResult("compositionInfo", "Base composition statistics will appear here.");
+
+  setText("sequencePreview", "Sequence preview will appear here after analysis.");
+  showResult("reverseComplementResult", "Reverse complement will appear here.");
+  showResult("motifResult", "Motif search results will appear here.");
+  showResult("pamResults", "Run DNA analysis to inspect detected NGG PAM sites.");
+
+  setText("pamStatus", "Waiting for analysis");
+
+  resetAdvancedInsights();
+
+  logActivity("DNA sequence workspace cleared.");
 }
 
+
 /* =========================================
-   SEQUENCE VISUALIZATION
+   DNA SEQUENCE VISUALIZATION
 ========================================= */
 
 function displaySequence(sequence) {
   const preview = document.getElementById("sequencePreview");
-  preview.innerHTML = "";
+  if (!preview) return;
 
-  const visible = sequence.slice(0, 300);
+  const fragment = document.createDocumentFragment();
 
-  visible.split("").forEach(base => {
+  for (let i = 0; i < sequence.length; i++) {
     const span = document.createElement("span");
-    span.className = "base base-" + base;
-    span.textContent = base;
-    preview.appendChild(span);
+    span.className = "base base-" + sequence[i];
+    span.textContent = sequence[i];
+    fragment.appendChild(span);
+
+    if ((i + 1) % 10 === 0) {
+      fragment.appendChild(document.createTextNode(" "));
+    }
+
+    if ((i + 1) % 50 === 0) {
+      fragment.appendChild(document.createElement("br"));
+    }
+  }
+
+  preview.replaceChildren(fragment);
+}
+
+
+/* =========================================
+   BASE COMPOSITION HELPERS
+========================================= */
+
+function calculateComposition(sequence) {
+  const counts = {
+    A: 0,
+    T: 0,
+    G: 0,
+    C: 0
+  };
+
+  for (const base of sequence) {
+    if (Object.prototype.hasOwnProperty.call(counts, base)) {
+      counts[base]++;
+    }
+  }
+
+  const length = sequence.length;
+
+  const percentages = {};
+
+  Object.keys(counts).forEach(function(base) {
+    percentages[base] = length
+      ? (counts[base] / length) * 100
+      : 0;
   });
 
-  if (sequence.length > 300) {
-    const more = document.createElement("span");
-    more.style.color = "var(--muted)";
-    more.textContent =
-      " ... " + (sequence.length - 300) + " additional bases";
-    preview.appendChild(more);
+  const gc = length
+    ? ((counts.G + counts.C) / length) * 100
+    : 0;
+
+  return {
+    counts,
+    percentages,
+    gc
+  };
+}
+
+function updateComposition(sequence, backendComposition = null) {
+  const local = calculateComposition(sequence);
+
+  let counts = local.counts;
+  let percentages = local.percentages;
+
+  if (backendComposition && typeof backendComposition === "object") {
+    const backendCounts = {};
+    const backendPercentages = {};
+
+    ["A", "T", "G", "C"].forEach(function(base) {
+      const raw = backendComposition[base] ??
+        backendComposition[base.toLowerCase()];
+
+      if (raw !== undefined && Number.isFinite(Number(raw))) {
+        backendCounts[base] = Number(raw);
+      }
+    });
+
+    if (["A", "T", "G", "C"].every(base =>
+      backendCounts[base] !== undefined
+    )) {
+      const values = Object.values(backendCounts);
+      const total = values.reduce((sum, value) => sum + value, 0);
+
+      if (total > 0) {
+        counts = backendCounts;
+
+        ["A", "T", "G", "C"].forEach(function(base) {
+          backendPercentages[base] =
+            (backendCounts[base] / total) * 100;
+        });
+
+        percentages = backendPercentages;
+      }
+    }
+  }
+
+  ["A", "T", "G", "C"].forEach(function(base) {
+    const percent = percentages[base] || 0;
+
+    setText("count" + base, percent.toFixed(1) + "%");
+
+    const bar = document.getElementById("bar" + base);
+
+    if (bar) {
+      bar.style.width = Math.max(0, Math.min(100, percent)) + "%";
+    }
+  });
+
+  showResult(
+    "compositionInfo",
+    "Adenine: " + counts.A +
+    " | Thymine: " + counts.T +
+    "\nGuanine: " + counts.G +
+    " | Cytosine: " + counts.C +
+    "\nTotal nucleotides: " + sequence.length +
+    "\nGC content: " + local.gc.toFixed(2) + "%"
+  );
+
+  return local;
+}
+
+
+/* =========================================
+   ADVANCED BIOINFORMATICS INSIGHTS
+========================================= */
+
+function updateAdvancedInsights(sequence) {
+  if (!sequence) return;
+
+  const g = (sequence.match(/G/g) || []).length;
+  const c = (sequence.match(/C/g) || []).length;
+  const a = (sequence.match(/A/g) || []).length;
+  const t = (sequence.match(/T/g) || []).length;
+
+  const gcTotal = g + c;
+  const atTotal = a + t;
+
+  const gcSkew = gcTotal
+    ? ((g - c) / gcTotal).toFixed(3)
+    : "N/A";
+
+  const atGcRatio = gcTotal
+    ? (atTotal / gcTotal).toFixed(3)
+    : "N/A";
+
+  const kmers = new Set();
+
+  for (let i = 0; i <= sequence.length - 3; i++) {
+    kmers.add(sequence.substring(i, i + 3));
+  }
+
+  const totalWindows = Math.max(0, sequence.length - 2);
+
+  const diversity = totalWindows
+    ? (
+        (kmers.size / Math.min(64, totalWindows)) * 100
+      ).toFixed(1)
+    : "0.0";
+
+  let longest = 0;
+  let current = 0;
+  let previous = "";
+
+  for (const base of sequence) {
+    current = base === previous ? current + 1 : 1;
+    longest = Math.max(longest, current);
+    previous = base;
+  }
+
+  setText("advancedGCSkew", gcSkew);
+  setText("advancedATGC", atGcRatio);
+  setText("advancedComplexity", diversity + "%");
+  setText("advancedRepeat", longest + " bases");
+  setText("advancedAnalysisStatus", "COMPLETED");
+}
+
+function resetAdvancedInsights() {
+  setText("advancedGCSkew", "--");
+  setText("advancedATGC", "--");
+  setText("advancedComplexity", "--");
+  setText("advancedRepeat", "--");
+  setText("advancedAnalysisStatus", "WAITING");
+}
+
+async function copyDNASequence() {
+  const sequence = cleanDNA(
+    document.getElementById("dnaSequence").value
+  );
+
+  try {
+    validateDNA(sequence);
+
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      throw new Error("Clipboard access is unavailable in this browser.");
+    }
+
+    await navigator.clipboard.writeText(sequence);
+
+    logActivity("DNA sequence copied to clipboard.");
+    alert("DNA sequence copied successfully.");
+  } catch (error) {
+    logActivity("Unable to copy DNA sequence: " + error.message, "bad");
+    alert(error.message);
   }
 }
 
+function downloadFASTA() {
+  const sequence = cleanDNA(
+    document.getElementById("dnaSequence").value
+  );
+
+  try {
+    validateDNA(sequence);
+
+    const lines = sequence.match(/.{1,70}/g) || [];
+
+    const fasta =
+      ">GeneWeaver_Genomic_Sequence\n" +
+      lines.join("\n");
+
+    const blob = new Blob([fasta], {
+      type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "GeneWeaver_Sequence.fasta";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    logActivity("FASTA sequence downloaded.");
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+
 /* =========================================
-   01 - DNA SEQUENCE ANALYSIS
+   MAIN DNA ANALYSIS
 ========================================= */
 
 async function analyzeDNA() {
+  const input = document.getElementById("dnaSequence");
   const button = document.getElementById("analyzeBtn");
-  const output = document.getElementById("analysisResult");
+
+  const sequence = cleanDNA(input.value);
 
   try {
-    const sequence = validateDNA(
-      cleanDNA(document.getElementById("dnaSequence").value)
-    );
+    validateDNA(sequence);
 
     button.disabled = true;
     button.textContent = "ANALYZING...";
 
-    showResult(output, "Submitting DNA sequence to Python backend...");
+    setText("metricEngine", "RUNNING");
+    setText("validationStatus", "Validating...");
 
-    setText("validationStatus", "PROCESSING");
+    showResult("analysisResult", "Sending DNA sequence to the Python analysis engine...");
+
+    logActivity("DNA analysis started.");
 
     const data = await apiRequest("/api/analyze", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ sequence })
+      body: JSON.stringify({
+        sequence: sequence
+      })
     });
 
-    if (data.success === false) {
-      throw new Error(data.error || "DNA analysis failed.");
-    }
-
     const length = Number(data.length ?? sequence.length);
+    const composition = data.base_composition || null;
 
-    const composition = data.base_composition || {
-      A: (sequence.match(/A/g) || []).length,
-      T: (sequence.match(/T/g) || []).length,
-      G: (sequence.match(/G/g) || []).length,
-      C: (sequence.match(/C/g) || []).length
-    };
+    const local = updateComposition(sequence, composition);
 
-    const counts = {
-      A: Number(composition.A || 0),
-      T: Number(composition.T || 0),
-      G: Number(composition.G || 0),
-      C: Number(composition.C || 0)
-    };
-
-    const gc = Number(
-      data.gc_content ??
-      ((counts.G + counts.C) / Math.max(length, 1)) * 100
-    );
-
-    const at = length ? ((counts.A + counts.T) / length) * 100 : 0;
+    const gcContent = Number.isFinite(Number(data.gc_content))
+      ? Number(data.gc_content)
+      : local.gc;
 
     const sites = Array.isArray(data.pam_sites)
       ? data.pam_sites
       : [];
 
     lastSequence = sequence;
-    lastAnalysis = {
-      sequence,
-      length,
-      gc,
-      at,
-      counts,
-      sites
-    };
+    lastAnalysis = data;
 
-    /* Main metrics */
-    setText("metricLength", length.toLocaleString());
-    setText("metricGC", gc.toFixed(2) + "%");
-    setText("metricPAM", String(sites.length));
+    setText("metricLength", length + " bp");
+    setText("metricGC", gcContent.toFixed(2) + "%");
+    setText("metricPAM", sites.length);
+    setText("metricEngine", "ACTIVE");
 
-    setText("sequenceLengthDetail", length.toLocaleString() + " bp");
-    setText("gcDetail", gc.toFixed(2) + "%");
-
-    /* Base distribution */
-    ["A", "T", "G", "C"].forEach(base => {
-      const count = counts[base];
-
-      setText("count" + base, count.toLocaleString());
-
-      document.getElementById("bar" + base).style.width =
-        (length ? (count / length) * 100 : 0) + "%";
-    });
-
-    const compositionReport = [
-      "A: " + counts.A + " (" + (length ? (counts.A / length * 100).toFixed(2) : "0.00") + "%)",
-      "T: " + counts.T + " (" + (length ? (counts.T / length * 100).toFixed(2) : "0.00") + "%)",
-      "G: " + counts.G + " (" + (length ? (counts.G / length * 100).toFixed(2) : "0.00") + "%)",
-      "C: " + counts.C + " (" + (length ? (counts.C / length * 100).toFixed(2) : "0.00") + "%)"
-    ].join("\n");
-
-    setText("compositionInfo", compositionReport);
-
-    /* Analysis report */
-    output.innerHTML = `
-      <strong>SEQUENCE ANALYSIS COMPLETED</strong><br>
-      Sequence length: ${escapeHTML(length)} bases<br>
-      GC content: ${escapeHTML(gc.toFixed(2))}%<br>
-      AT content: ${escapeHTML(at.toFixed(2))}%<br>
-      PAM sites detected: ${sites.length}<br>
-      Validation: PASSED
-    `;
-
-    output.className = "result good";
+    setText("validationStatus", "VALID");
+    setText("sequenceLengthDetail", length + " bp");
+    setText("gcDetail", gcContent.toFixed(2) + "%");
 
     displaySequence(sequence);
+    updateAdvancedInsights(sequence);
     renderPAM(sites);
 
-    setText("validationStatus", "PASSED");
-    setText("metricEngine", "READY");
-
-    logActivity("DNA sequence analysis completed successfully.", "good");
-
-    updateRegistry(
-      "DNA Analyzer",
-      "Sequence analysis",
-      "Completed",
-      length + " bases"
+    showResult(
+      "analysisResult",
+      "DNA ANALYSIS COMPLETED\n" +
+      "Sequence length: " + length + " bp\n" +
+      "GC content: " + gcContent.toFixed(2) + "%\n" +
+      "Detected NGG PAM sites: " + sites.length +
+      "\nAnalysis engine: Python Flask backend",
+      "good"
     );
 
     updateRegistry(
-      "CRISPR Lab",
-      "NGG detection",
-      "Completed",
-      sites.length + " PAM sites"
+      length,
+      gcContent.toFixed(2),
+      sites.length,
+      "COMPLETED"
     );
 
-    document.getElementById("reverseComplementResult").textContent =
-      "Click Generate Reverse Complement to calculate the complementary strand.";
-
-    document.getElementById("motifResult").textContent =
-      "Sequence ready for motif searching.";
+    logActivity(
+      "DNA analysis completed. " +
+      length + " bp, GC " +
+      gcContent.toFixed(2) + "%, PAM sites " +
+      sites.length + "."
+    );
 
   } catch (error) {
-    showResult(output, "Error: " + error.message, "bad");
-
+    setText("metricEngine", "ERROR");
     setText("validationStatus", "FAILED");
 
-    logActivity(error.message, "bad");
+    showResult("analysisResult", error.message, "bad");
+
+    logActivity("DNA analysis failed: " + error.message, "bad");
+
   } finally {
     button.disabled = false;
-    button.textContent = "RUN SEQUENCE ANALYSIS →";
+    button.textContent = "▶ ANALYZE SEQUENCE";
   }
 }
 
+
 /* =========================================
-   02 - CRISPR PAM RENDERER
+   CRISPR PAM SITE DISPLAY
 ========================================= */
 
 function renderPAM(sites) {
-  const box = document.getElementById("pamResults");
+  const container = document.getElementById("pamResults");
 
-  setText("pamStatus", sites.length + " site(s) detected");
+  setText("metricPAM", sites.length);
 
   if (!sites.length) {
-    box.textContent = "No NGG PAM sites found in this sequence.";
-    setText("metricPAM", "0");
+    setText("pamStatus", "No NGG sites found");
+
+    container.innerHTML =
+      '<div class="result">' +
+      'No NGG PAM sites found in this sequence.' +
+      '</div>';
+
     return;
   }
 
-  box.innerHTML = "";
+  setText("pamStatus", sites.length + " sites detected");
 
-  sites.forEach((site, index) => {
-    const card = document.createElement("div");
-    card.className = "pam";
+  container.innerHTML = "";
 
-    const position = document.createElement("span");
-    position.textContent =
-      "Target " + (index + 1) +
-      " · Position " + String(site.position ?? "N/A");
+  sites.forEach(function(site, index) {
+    const item = document.createElement("div");
+    item.className = "pam";
+
+    const left = document.createElement("div");
+    const heading = document.createElement("strong");
+
+    heading.textContent = "PAM SITE " + (index + 1);
+
+    const details = document.createElement("div");
+    details.textContent =
+      "Position: " + (site.position ?? "Not provided");
+
+    left.appendChild(heading);
+    left.appendChild(details);
 
     const motif = document.createElement("strong");
-    motif.textContent = String(site.pam ?? "NGG");
+    motif.textContent = site.pam ?? site.sequence ?? "NGG";
 
-    card.append(position, motif);
-    box.appendChild(card);
+    item.appendChild(left);
+    item.appendChild(motif);
+
+    container.appendChild(item);
   });
 }
 
+
 /* =========================================
-   03 - REVERSE COMPLEMENT
+   REVERSE COMPLEMENT
 ========================================= */
 
 function generateReverseComplement() {
-  try {
-    const input = cleanDNA(
-      document.getElementById("dnaSequence").value
-    );
+  const sequence = cleanDNA(
+    document.getElementById("dnaSequence").value
+  );
 
-    const sequence = validateDNA(input);
+  try {
+    validateDNA(sequence);
 
     const complement = {
       A: "T",
@@ -1016,520 +1705,480 @@ function generateReverseComplement() {
       C: "G"
     };
 
-    const result = sequence
+    const reverseComplement = sequence
       .split("")
       .reverse()
       .map(base => complement[base])
       .join("");
 
-    const output = document.getElementById("reverseComplementResult");
-
-    output.textContent =
+    showResult(
+      "reverseComplementResult",
       "REVERSE COMPLEMENT\n" +
-      "Original length: " + sequence.length + " bases\n\n" +
-      result;
+      reverseComplement,
+      "good"
+    );
 
-    logActivity("Reverse complement generated.", "good");
+    logActivity("Reverse complement generated.");
 
   } catch (error) {
-    showResult(
-      document.getElementById("reverseComplementResult"),
-      error.message,
-      "bad"
-    );
+    showResult("reverseComplementResult", error.message, "bad");
   }
 }
 
+
 /* =========================================
-   04 - MOTIF SEARCH
+   MOTIF SEARCH
 ========================================= */
 
 function searchMotif() {
+  const sequence = cleanDNA(
+    document.getElementById("dnaSequence").value
+  );
+
+  const motif = cleanDNA(
+    document.getElementById("motifInput").value
+  );
+
   try {
-    const sequence = validateDNA(
-      cleanDNA(document.getElementById("dnaSequence").value)
-    );
-
-    const motif = cleanDNA(
-      document.getElementById("motifInput").value
-    );
-
-    if (!motif) {
-      throw new Error("Enter a motif to search for.");
-    }
-
-    if (!/^[ATGC]+$/.test(motif)) {
-      throw new Error("Motif must contain only A, T, G and C.");
-    }
+    validateDNA(sequence);
+    validateDNA(motif);
 
     const positions = [];
     let start = 0;
 
-    while (true) {
-      const index = sequence.indexOf(motif, start);
+    while (start <= sequence.length - motif.length) {
+      const position = sequence.indexOf(motif, start);
 
-      if (index === -1) break;
+      if (position === -1) break;
 
-      positions.push(index + 1);
-      start = index + 1;
+      positions.push(position + 1);
+      start = position + 1;
     }
 
-    const output = document.getElementById("motifResult");
-
-    if (positions.length === 0) {
-      output.textContent =
-        "Motif " + motif + " was not found in the sequence.";
+    if (!positions.length) {
+      showResult(
+        "motifResult",
+        "Motif " + motif + " was not found in the DNA sequence."
+      );
     } else {
-      output.textContent =
-        "MOTIF SEARCH COMPLETED\n" +
-        "Motif: " + motif + "\n" +
-        "Occurrences: " + positions.length + "\n" +
-        "Positions (1-based): " + positions.join(", ");
+      showResult(
+        "motifResult",
+        "MOTIF FOUND\n" +
+        "Motif: " + motif +
+        "\nOccurrences: " + positions.length +
+        "\nPositions (1-based): " + positions.join(", "),
+        "good"
+      );
     }
 
     logActivity(
-      "Motif search completed: " + motif +
-      " (" + positions.length + " matches).",
-      "good"
+      "Motif search completed for " + motif +
+      ". Occurrences: " + positions.length
     );
 
   } catch (error) {
-    showResult(
-      document.getElementById("motifResult"),
-      error.message,
-      "bad"
-    );
+    showResult("motifResult", error.message, "bad");
   }
 }
 
-/* =========================================
-   05 - EXPORT ANALYSIS CSV
-========================================= */
-
-function exportAnalysis() {
-  if (!lastAnalysis) {
-    alert("Please run DNA analysis before exporting.");
-    return;
-  }
-
-  const result = lastAnalysis;
-
-  const rows = [
-    ["GeneWeaver DNA Analysis Report"],
-    ["Sequence Length", result.length],
-    ["GC Content (%)", result.gc.toFixed(2)],
-    ["AT Content (%)", result.at.toFixed(2)],
-    ["A Count", result.counts.A],
-    ["T Count", result.counts.T],
-    ["G Count", result.counts.G],
-    ["C Count", result.counts.C],
-    ["PAM Sites", result.sites.length],
-    [],
-    ["PAM Position", "PAM Motif"],
-    ...result.sites.map(site => [
-      site.position ?? "",
-      site.pam ?? ""
-    ]),
-    [],
-    ["DNA Sequence"],
-    [result.sequence]
-  ];
-
-  const csv = rows.map(row =>
-    row.map(value =>
-      '"' + String(value ?? "").replace(/"/g, '""') + '"'
-    ).join(",")
-  ).join("\n");
-
-  const blob = new Blob([csv], {
-    type: "text/csv;charset=utf-8;"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "GeneWeaver_DNA_Analysis.csv";
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  URL.revokeObjectURL(url);
-
-  logActivity("DNA analysis CSV exported.", "good");
-}
 
 /* =========================================
-   06 - FASTA PROCESSOR
+   FASTA FILE PROCESSING
 ========================================= */
 
 async function processFASTA() {
-  const output = document.getElementById("fastaResult");
+  const fileInput = document.getElementById("fastaFile");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    showResult("fastaResult", "Please select a FASTA file first.", "bad");
+    return;
+  }
+
+  const allowedExtensions = /\.(fasta|fa|fna|txt)$/i;
+
+  if (!allowedExtensions.test(file.name)) {
+    showResult(
+      "fastaResult",
+      "Unsupported file type. Select a FASTA file.",
+      "bad"
+    );
+    return;
+  }
 
   try {
-    const file = document.getElementById("fastaFile").files[0];
+    showResult("fastaResult", "Uploading FASTA file to backend...");
 
-    if (!file) {
-      throw new Error("Please select a FASTA file first.");
-    }
-
-    const form = new FormData();
-    form.append("file", file);
-
-    showResult(output, "Uploading FASTA file to Python backend...");
+    const formData = new FormData();
+    formData.append("file", file);
 
     const data = await apiRequest("/api/fasta", {
       method: "POST",
-      body: form
+      body: formData
     });
-
-    if (data.success === false) {
-      throw new Error(data.error || "FASTA processing failed.");
-    }
-
-    output.innerHTML =
-      "<strong>FASTA PROCESSING COMPLETED</strong><br>" +
-      "<span></span>";
-
-    output.querySelector("span").textContent =
-      JSON.stringify(data, null, 2);
-
-    output.style.whiteSpace = "pre-wrap";
-
-    logActivity("FASTA file processed: " + file.name, "good");
-
-    updateRegistry(
-      "FASTA Processor",
-      "File processing",
-      "Completed",
-      file.name
-    );
-
-  } catch (error) {
-    showResult(output, "Error: " + error.message, "bad");
-    logActivity(error.message, "bad");
-  }
-}
-
-/* =========================================
-   07 - SEQUENCE ALIGNMENT
-========================================= */
-
-async function runAlignment() {
-  const output = document.getElementById("alignmentResult");
-
-  try {
-    const sequence1 = validateDNA(
-      cleanDNA(document.getElementById("sequence1").value)
-    );
-
-    const sequence2 = validateDNA(
-      cleanDNA(document.getElementById("sequence2").value)
-    );
-
-    const method = document.getElementById("alignmentMethod").value;
-
-    const endpoint =
-      method === "gpu" ? "/api/gpu-align" : "/api/align";
 
     showResult(
-      output,
-      "Executing " + method.toUpperCase() + " alignment..."
-    );
-
-    const data = await apiRequest(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        sequence1,
-        sequence2
-      })
-    });
-
-    if (data.success === false) {
-      throw new Error(data.error || "Alignment failed.");
-    }
-
-    const formatted = JSON.stringify(data, null, 2);
-
-    output.innerHTML =
-      "<strong>" + escapeHTML(method.toUpperCase()) +
-      " ALIGNMENT COMPLETED</strong><br>";
-
-    const pre = document.createElement("pre");
-    pre.style.whiteSpace = "pre-wrap";
-    pre.style.marginTop = "10px";
-    pre.style.fontSize = "10px";
-    pre.style.color = "#bcd1e3";
-    pre.textContent = formatted;
-
-    output.appendChild(pre);
-    output.className = "result good";
-
-    setText("metricEngine", method.toUpperCase());
-
-    logActivity(
-      method.toUpperCase() + " alignment completed.",
+      "fastaResult",
+      "FASTA PROCESSING COMPLETED\n" +
+      JSON.stringify(data, null, 2),
       "good"
     );
 
-    updateRegistry(
-      "Alignment",
-      "Global alignment",
-      "Completed",
-      method.toUpperCase()
-    );
+    logActivity("FASTA file processed: " + file.name);
 
   } catch (error) {
-    showResult(output, "Error: " + error.message, "bad");
-    logActivity(error.message, "bad");
+    showResult("fastaResult", error.message, "bad");
+    logActivity("FASTA processing failed: " + error.message, "bad");
   }
 }
 
+
 /* =========================================
-   08 - SYSTEM HEALTH MONITOR
+   SEQUENCE ALIGNMENT
 ========================================= */
 
-async function checkSystem() {
+async function runAlignment() {
+  const sequence1 = cleanDNA(
+    document.getElementById("sequence1").value
+  );
+
+  const sequence2 = cleanDNA(
+    document.getElementById("sequence2").value
+  );
+
+  const method = document.getElementById("alignmentMethod").value;
+
   try {
-    const health = await apiRequest("/api/health");
+    validateDNA(sequence1);
+    validateDNA(sequence2);
+
+    setText("gpuAlignmentStatus", "Alignment running...");
+
+    showResult("alignmentResult", "Submitting sequences to alignment engine...");
+
+    logActivity(method.toUpperCase() + " alignment started.");
+
+    const endpoint = method === "gpu"
+      ? "/api/gpu-align"
+      : "/api/align";
+
+    const data = await apiRequest(endpoint, {
+      method: "POST",
+      body: JSON.stringify({
+        sequence1: sequence1,
+        sequence2: sequence2
+      })
+    });
+
+    showResult(
+      "alignmentResult",
+      "ALIGNMENT COMPLETED\n" +
+      JSON.stringify(data, null, 2),
+      "good"
+    );
 
     setText(
-      "backendStatus",
-      health.status || "Connected"
+      "gpuAlignmentStatus",
+      method.toUpperCase() + " alignment completed."
     );
 
-    setText("apiStatus", "Connected");
-
-    logActivity("Python backend health check successful.", "good");
+    logActivity(method.toUpperCase() + " alignment completed.");
 
   } catch (error) {
-    setText("backendStatus", "Offline");
-    setText("apiStatus", "Disconnected");
+    showResult("alignmentResult", error.message, "bad");
 
-    logActivity(
-      "Backend unavailable. Start Flask using python app.py.",
-      "bad"
-    );
-  }
+    setText("gpuAlignmentStatus", "Alignment failed.");
 
-  try {
-    const gpu = await apiRequest("/api/gpu-status");
-
-    const available =
-      gpu.available ??
-      gpu.gpu_available ??
-      gpu.is_available;
-
-    let status;
-
-    if (available === true) {
-      status = "Available";
-    } else if (available === false) {
-      status = "Unavailable";
-    } else {
-      status = gpu.status || "Status received";
-    }
-
-    setText("gpuStatus", status);
-    setText("gpuAlignmentStatus", status);
-
-  } catch (error) {
-    setText("gpuStatus", "Unavailable");
-    setText("gpuAlignmentStatus", "Unavailable");
+    logActivity("Alignment failed: " + error.message, "bad");
   }
 }
+</script>
+
+<script>
 
 /* =========================================
-   09 - BENCHMARK DATA HELPERS
+   BENCHMARK UTILITIES
 ========================================= */
 
-function findNumber(data, keys) {
+function findNumber(data, keys, fallback = null) {
   for (const key of keys) {
-    if (
-      data[key] !== undefined &&
-      data[key] !== null &&
-      typeof data[key] !== "object"
-    ) {
-      const number = Number(data[key]);
+    const value = data?.[key];
 
-      if (Number.isFinite(number)) {
-        return number;
-      }
+    if (value !== undefined && value !== null &&
+        Number.isFinite(Number(value))) {
+      return Number(value);
     }
   }
 
-  return null;
+  return fallback;
 }
+
+
+/* =========================================
+   BENCHMARK CHART
+========================================= */
 
 function renderBenchmarkChart() {
   const chart = document.getElementById("benchmarkChart");
+
+  if (!chart) return;
+
   chart.innerHTML = "";
 
   if (!benchmarkHistory.length) {
-    chart.textContent = "No benchmark runs have been recorded yet.";
+    chart.innerHTML =
+      '<div class="chart-col">' +
+      '<div class="chart-bar" style="height:3px"></div>' +
+      '<small>RUNS</small>' +
+      '</div>';
+
     return;
   }
 
-  const values = benchmarkHistory
-    .map(item => item.throughput)
-    .filter(value => Number.isFinite(value));
+  const maxValue = Math.max(
+    ...benchmarkHistory.map(item => item.throughput),
+    1
+  );
 
-  if (!values.length) {
-    chart.textContent =
-      "Backend did not return throughput values for charting.";
-    return;
-  }
+  benchmarkHistory.forEach(function(item, index) {
+    const column = document.createElement("div");
+    column.className = "chart-col";
 
-  const max = Math.max(...values, 1);
-
-  benchmarkHistory.forEach((item, index) => {
-    const col = document.createElement("div");
-    col.className = "chart-col";
-
-    const number = document.createElement("b");
-    number.textContent =
-      item.throughput === null
-        ? "N/A"
-        : item.throughput.toLocaleString();
+    const value = document.createElement("b");
+    value.textContent = Math.round(item.throughput).toLocaleString();
 
     const bar = document.createElement("div");
     bar.className = "chart-bar";
 
-    const height = item.throughput === null
-      ? 3
-      : Math.max(5, (item.throughput / max) * 90);
+    const height = Math.max(
+      5,
+      (item.throughput / maxValue) * 135
+    );
 
-    bar.style.height = height + "%";
+    bar.style.height = height + "px";
+    bar.title = item.throughput + " orders/second";
 
     const label = document.createElement("small");
-    label.textContent = "Run " + (index + 1);
+    label.textContent = "RUN " + (index + 1);
 
-    col.append(number, bar, label);
-    chart.appendChild(col);
+    column.appendChild(value);
+    column.appendChild(bar);
+    column.appendChild(label);
+
+    chart.appendChild(column);
   });
 }
 
+
 /* =========================================
-   10 - RUN BACKEND BENCHMARK
+   RUN BACKEND BENCHMARK
 ========================================= */
 
 async function runBenchmark() {
-  const output = document.getElementById("benchmarkResult");
+  const button = document.querySelector(
+    '#benchmark button[onclick="runBenchmark()"]'
+  );
 
   try {
-    showResult(output, "Executing backend benchmark...");
+    if (button) {
+      button.disabled = true;
+      button.textContent = "BENCHMARK RUNNING...";
+    }
 
     setText("benchStatus", "RUNNING");
 
+    showResult(
+      "benchmarkResult",
+      "Benchmark request submitted to Python engine..."
+    );
+
+    logActivity("Performance benchmark started.");
+
     const data = await apiRequest("/api/benchmark", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
       body: JSON.stringify({})
     });
 
-    if (data.success === false) {
-      throw new Error(data.error || "Benchmark failed.");
-    }
+    const throughput = findNumber(
+      data,
+      [
+        "throughput",
+        "throughput_ops",
+        "orders_per_second",
+        "orders_per_sec",
+        "ops_per_second"
+      ],
+      0
+    );
 
-    const throughput = findNumber(data, [
-      "throughput",
-      "orders_per_second",
-      "consumer_rate",
-      "producer_rate"
-    ]);
+    const latency = findNumber(
+      data,
+      [
+        "latency",
+        "mean_latency",
+        "average_latency",
+        "latency_ms",
+        "avg_latency_ms"
+      ],
+      0
+    );
 
-    const latency = findNumber(data, [
-      "latency",
-      "mean_latency",
-      "average_latency",
-      "mean_latency_ms",
-      "latency_ms"
-    ]);
-
-    const duration = findNumber(data, [
-      "execution_time",
-      "duration",
-      "duration_seconds",
-      "execution_time_ms"
-    ]);
+    const duration = findNumber(
+      data,
+      [
+        "duration",
+        "duration_seconds",
+        "execution_time",
+        "time_seconds"
+      ],
+      0
+    );
 
     setText(
       "benchThroughput",
-      throughput === null ? "--" : throughput.toLocaleString()
+      throughput.toLocaleString() + " ops/s"
     );
 
     setText(
       "benchLatency",
-      latency === null ? "--" : String(latency)
+      latency.toFixed(4) + " ms"
     );
 
     setText(
       "benchTime",
-      duration === null ? "--" : String(duration)
+      duration.toFixed(4) + " s"
     );
 
     setText("benchStatus", "COMPLETED");
 
-    output.innerHTML = "<strong>BENCHMARK COMPLETED</strong>";
-
-    const pre = document.createElement("pre");
-    pre.style.whiteSpace = "pre-wrap";
-    pre.style.marginTop = "10px";
-    pre.style.fontSize = "10px";
-    pre.textContent = JSON.stringify(data, null, 2);
-
-    output.appendChild(pre);
-    output.className = "result good";
-
     benchmarkHistory.push({
-      throughput,
-      latency,
-      duration
+      throughput: throughput
     });
 
-    if (benchmarkHistory.length > 5) {
+    if (benchmarkHistory.length > 8) {
       benchmarkHistory.shift();
     }
 
     renderBenchmarkChart();
 
-    logActivity("Backend benchmark completed.", "good");
+    showResult(
+      "benchmarkResult",
+      "BENCHMARK COMPLETED\n" +
+      JSON.stringify(data, null, 2),
+      "good"
+    );
 
-    updateRegistry(
-      "Benchmark",
-      "Performance test",
-      "Completed",
-      throughput === null
-        ? "See returned benchmark data"
-        : throughput.toLocaleString() + " orders/s"
+    logActivity(
+      "Benchmark completed. Throughput: " +
+      throughput.toLocaleString() + " ops/s."
     );
 
   } catch (error) {
-    setText("benchStatus", "ERROR");
+    setText("benchStatus", "FAILED");
 
     showResult(
-      output,
-      "Error: " + error.message,
+      "benchmarkResult",
+      error.message,
       "bad"
     );
 
-    logActivity(error.message, "bad");
+    logActivity(
+      "Benchmark failed: " + error.message,
+      "bad"
+    );
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "RUN BENCHMARK";
+    }
   }
 }
 
+
 /* =========================================
-   11 - SIDEBAR NAVIGATION
+   SYSTEM HEALTH MONITOR
 ========================================= */
 
-document.querySelectorAll(".nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.querySelectorAll(".nav a").forEach(item => {
+async function checkSystem() {
+  setText("backendStatus", "CHECKING");
+  setText("apiStatus", "CHECKING");
+  setText("gpuStatus", "CHECKING");
+
+  setText("advancedAPIStatus", "CHECKING");
+  setText("advancedGPUStatus", "CHECKING");
+
+  logActivity("System health check started.");
+
+  let backendOnline = false;
+
+  /* BACKEND HEALTH */
+
+  try {
+    const health = await apiRequest("/api/health");
+
+    backendOnline = true;
+
+    setText("backendStatus", "ONLINE");
+    setText("apiStatus", "CONNECTED");
+    setText("advancedAPIStatus", "CONNECTED");
+
+    logActivity("Flask backend connection successful.");
+
+  } catch (error) {
+    setText("backendStatus", "OFFLINE");
+    setText("apiStatus", "DISCONNECTED");
+    setText("advancedAPIStatus", "OFFLINE");
+
+    logActivity(
+      "Backend connection failed: " + error.message,
+      "bad"
+    );
+  }
+
+  /* GPU STATUS */
+
+  try {
+    const gpu = await apiRequest("/api/gpu-status");
+
+    const gpuAvailable =
+      gpu.available ??
+      gpu.gpu_available ??
+      gpu.status === "available" ??
+      gpu.status === "online";
+
+    const status = gpuAvailable
+      ? "AVAILABLE"
+      : "CPU MODE";
+
+    setText("gpuStatus", status);
+    setText("advancedGPUStatus", status);
+
+    logActivity("GPU status checked: " + status + ".");
+
+  } catch (error) {
+    setText("gpuStatus", "UNAVAILABLE");
+    setText("advancedGPUStatus", "UNAVAILABLE");
+
+    logActivity(
+      "GPU status check failed: " + error.message,
+      "bad"
+    );
+  }
+
+  if (!backendOnline) {
+    setText("metricEngine", "OFFLINE");
+  }
+}
+
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+document.querySelectorAll(".nav a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    document.querySelectorAll(".nav a").forEach(function(item) {
       item.classList.remove("active");
     });
 
@@ -1537,18 +2186,282 @@ document.querySelectorAll(".nav a").forEach(link => {
   });
 });
 
+
 /* =========================================
-   12 - INITIALIZE APPLICATION
+   ACTIVE SECTION NAVIGATION
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-  logActivity("GeneWeaver research interface initialized.", "good");
+const navigationSections = document.querySelectorAll(
+  "main section[id]"
+);
+
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          const activeId = entry.target.id;
+
+          document.querySelectorAll(".nav a").forEach(function(link) {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === "#" + activeId
+            );
+          });
+        }
+      });
+    },
+    {
+      rootMargin: "-20% 0px -65% 0px"
+    }
+  );
+
+  navigationSections.forEach(function(section) {
+    sectionObserver.observe(section);
+  });
+}
+
+
+/* =========================================
+   KEYBOARD SHORTCUTS
+========================================= */
+
+document.addEventListener("keydown", function(event) {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    const analyzer = document.getElementById("dnaSequence");
+
+    if (document.activeElement === analyzer) {
+      event.preventDefault();
+      analyzeDNA();
+    }
+  }
+});
+
+
+/* =========================================
+   APPLICATION INITIALIZATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+  logActivity("GeneWeaver genomic workspace initialized.");
+
+  renderBenchmarkChart();
 
   checkSystem();
 
-  logActivity("Checking Python backend and GPU status...");
+  logActivity("Dashboard interface ready.");
 });
+
+
+/* =========================================
+   AUTOMATIC SYSTEM STATUS REFRESH
+========================================= */
+
+setInterval(function() {
+  checkSystem();
+}, 60000);
+
 </script>
+
+<script>
+/* =========================================
+   PREMIUM GENOMIC INTELLIGENCE ENGINE
+   ADDITIONAL FEATURES - ORIGINAL CODE RETAINED
+========================================= */
+
+function updatePremiumDashboard(sequence){
+
+  if(!sequence) return;
+
+  const result = calculateComposition(sequence);
+
+  const counts = result.counts;
+  const percentages = result.percentages;
+
+  const gc = result.gc;
+  const at = 100 - gc;
+
+  const a = percentages.A;
+  const t = percentages.T;
+  const g = percentages.G;
+  const c = percentages.C;
+
+  // NUCLEOTIDE PERCENTAGES
+
+  setText("premiumA",a.toFixed(1)+"%");
+  setText("premiumT",t.toFixed(1)+"%");
+  setText("premiumG",g.toFixed(1)+"%");
+  setText("premiumC",c.toFixed(1)+"%");
+
+  // GC CONTENT
+
+  setText("premiumGC",gc.toFixed(1)+"%");
+  setText("premiumGCLabel",gc.toFixed(1)+"%");
+  setText("premiumGCValue",gc.toFixed(1)+"%");
+  setText("premiumATLabel",at.toFixed(1)+"%");
+  setText("premiumATValue",at.toFixed(1)+"%");
+
+  setText("premiumLength",sequence.length.toLocaleString()+" bp");
+
+  // PROGRESS BARS
+
+  const gcBar = document.getElementById("premiumGCBar");
+  const atBar = document.getElementById("premiumATBar");
+
+  if(gcBar) gcBar.style.width=gc+"%";
+  if(atBar) atBar.style.width=at+"%";
+
+  // DYNAMIC COMPOSITION RING
+
+  const ring = document.getElementById("premiumCompositionRing");
+
+  if(ring){
+
+    const aEnd = a*3.6;
+    const tEnd = (a+t)*3.6;
+    const gEnd = (a+t+g)*3.6;
+
+    ring.style.background =
+      "conic-gradient("+
+      "#42e6b0 0deg "+aEnd+"deg,"+
+      "#53aaff "+aEnd+"deg "+tEnd+"deg,"+
+      "#a88aff "+tEnd+"deg "+gEnd+"deg,"+
+      "#ffbd69 "+gEnd+"deg 360deg)";
+  }
+
+  // COLOR-CODED DNA MAP
+
+  const map = document.getElementById("premiumSequenceMap");
+
+  if(map){
+
+    map.innerHTML="";
+
+    const visibleSequence=sequence.substring(0,100);
+
+    for(let i=0;i<visibleSequence.length;i++){
+
+      const base=visibleSequence[i];
+
+      const cell=document.createElement("div");
+
+      cell.className="sequence-map-cell map-"+base;
+      cell.textContent=base;
+      cell.title="Position "+(i+1)+": "+base;
+
+      map.appendChild(cell);
+    }
+
+    setText(
+      "premiumMapInfo",
+      "Showing "+visibleSequence.length+
+      " of "+sequence.length+
+      " nucleotide positions."
+    );
+  }
+
+  // RESEARCH SUMMARY
+
+  const summary=document.getElementById("premiumResearchSummary");
+
+  if(summary){
+
+    const gcCategory =
+      gc >= 60 ? "GC-rich" :
+      gc <= 40 ? "AT-rich" :
+      "balanced GC/AT composition";
+
+    summary.innerHTML =
+      "<strong>RESEARCH SUMMARY</strong><br>"+
+      "Analyzed sequence contains <strong>"+
+      sequence.length.toLocaleString()+
+      " nucleotides</strong>.<br>"+
+      "GC composition: <strong>"+
+      gc.toFixed(2)+"%</strong> ("+gcCategory+").<br>"+
+      "AT composition: <strong>"+
+      at.toFixed(2)+"%</strong>.<br>"+
+      "Nucleotide counts: A = <strong>"+counts.A+
+      "</strong>, T = <strong>"+counts.T+
+      "</strong>, G = <strong>"+counts.G+
+      "</strong>, C = <strong>"+counts.C+
+      "</strong>.";
+  }
+}
+
+
+/* =========================================
+   CONNECT NEW FEATURES TO EXISTING ANALYSIS
+========================================= */
+
+// Preserve the original analysis function.
+const originalGeneWeaverAnalyzeDNA = analyzeDNA;
+
+analyzeDNA = async function(){
+
+  await originalGeneWeaverAnalyzeDNA();
+
+  if(lastSequence && lastAnalysis){
+
+    updatePremiumDashboard(lastSequence);
+  }
+};
+
+
+// Preserve the original clear function.
+const originalGeneWeaverClearSequence = clearSequence;
+
+clearSequence = function(){
+
+  originalGeneWeaverClearSequence();
+
+  updatePremiumDashboard("");
+  
+  setText("premiumGC","0%");
+  setText("premiumGCLabel","0%");
+  setText("premiumGCValue","0%");
+  setText("premiumATLabel","0%");
+  setText("premiumATValue","0%");
+  setText("premiumATValue","0%");
+  setText("premiumLength","0 bp");
+  setText("premiumA","0%");
+  setText("premiumT","0%");
+  setText("premiumG","0%");
+  setText("premiumC","0%");
+
+  const ring=document.getElementById("premiumCompositionRing");
+
+  if(ring){
+    ring.style.background =
+      "conic-gradient(#20364b 0deg 360deg)";
+  }
+
+  ["premiumGCBar","premiumATBar"].forEach(function(id){
+
+    const bar=document.getElementById(id);
+
+    if(bar) bar.style.width="0%";
+  });
+
+  const map=document.getElementById("premiumSequenceMap");
+
+  if(map){
+    map.innerHTML="";
+    map.textContent="Load and analyze a DNA sequence to generate the map.";
+  }
+
+  setText("premiumMapInfo","Awaiting sequence data.");
+
+  const summary=document.getElementById("premiumResearchSummary");
+
+  if(summary){
+    summary.innerHTML =
+      "<strong>RESEARCH SUMMARY</strong><br>"+
+      "No sequence has been analyzed yet.";
+  }
+};
+
+</script>
+
 
 </body>
 </html>
