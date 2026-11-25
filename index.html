@@ -1773,11 +1773,13 @@ section {
         <textarea id="sequence2" spellcheck="false"
           placeholder="Enter second DNA sequence..."></textarea>
 
-        <label class="field-label" for="alignmentMethod">COMPUTE METHOD</label>
-        <select id="alignmentMethod">
-          <option value="cpu">CPU Alignment</option>
-          <option value="gpu">GPU Alignment</option>
-        </select>
+        
+<label class="field-label" for="alignmentMethod">COMPUTE METHOD</label>
+<select id="alignmentMethod">
+  <option value="cpu" selected>CPU Alignment (Recommended)</option>
+  <option value="gpu">GPU Alignment (Local GPU Required)</option>
+</select>
+
 
         <button class="btn" onclick="runAlignment()">RUN ALIGNMENT</button>
         <div class="result" id="gpuAlignmentStatus">
@@ -1993,7 +1995,7 @@ section {
    GENEWEAVER - CORE CONFIGURATION
 ========================================= */
 
-const API = "http://127.0.0.1:5000";
+const API = "https://geneweaver.onrender.com";
 
 let lastSequence = "";
 let lastAnalysis = null;
@@ -2758,10 +2760,6 @@ async function processFASTA() {
 }
 
 
-/* =========================================
-   SEQUENCE ALIGNMENT
-========================================= */
-
 async function runAlignment() {
   const sequence1 = cleanDNA(
     document.getElementById("sequence1").value
@@ -2771,23 +2769,34 @@ async function runAlignment() {
     document.getElementById("sequence2").value
   );
 
-  const method = document.getElementById("alignmentMethod").value;
+  const methodSelect = document.getElementById("alignmentMethod");
+  let method = methodSelect.value;
 
   try {
     validateDNA(sequence1);
     validateDNA(sequence2);
 
-    setText("gpuAlignmentStatus", "Alignment running...");
+    // Render server does not currently support OpenCL GPU.
+    if (method === "gpu") {
+      method = "cpu";
+      methodSelect.value = "cpu";
 
-    showResult("alignmentResult", "Submitting sequences to alignment engine...");
+      setText(
+        "gpuAlignmentStatus",
+        "GPU unavailable on hosted server. Switched to CPU."
+      );
+    } else {
+      setText("gpuAlignmentStatus", "CPU alignment running...");
+    }
 
-    logActivity(method.toUpperCase() + " alignment started.");
+    showResult(
+      "alignmentResult",
+      "Submitting sequences to CPU alignment engine..."
+    );
 
-    const endpoint = method === "gpu"
-      ? "/api/gpu-align"
-      : "/api/align";
+    logActivity("CPU alignment started.");
 
-    const data = await apiRequest(endpoint, {
+    const data = await apiRequest("/api/align", {
       method: "POST",
       body: JSON.stringify({
         sequence1: sequence1,
@@ -2802,24 +2811,19 @@ async function runAlignment() {
       "good"
     );
 
-    setText(
-      "gpuAlignmentStatus",
-      method.toUpperCase() + " alignment completed."
-    );
+    setText("gpuAlignmentStatus", "CPU alignment completed.");
 
-    logActivity(method.toUpperCase() + " alignment completed.");
+    logActivity("CPU alignment completed.");
 
   } catch (error) {
     showResult("alignmentResult", error.message, "bad");
 
-    setText("gpuAlignmentStatus", "Alignment failed.");
+    setText("gpuAlignmentStatus", "CPU alignment failed.");
 
     logActivity("Alignment failed: " + error.message, "bad");
   }
 }
-</script>
 
-<script>
 
 /* =========================================
    BENCHMARK UTILITIES
@@ -2920,8 +2924,7 @@ async function runBenchmark() {
     logActivity("Performance benchmark started.");
 
     const data = await apiRequest("/api/benchmark", {
-      method: "POST",
-      body: JSON.stringify({})
+      method: "GET"
     });
 
     const throughput = findNumber(
