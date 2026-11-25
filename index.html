@@ -365,6 +365,931 @@ td{color:#d2e1ee}
   .command-center{padding:14px}
   .command-number{font-size:19px}
 }
+
+/* =========================================
+   GENEWEAVER — PROFESSIONAL CONTROL PANEL
+   VISUAL REDESIGN — ORIGINAL FEATURES RETAINED
+========================================= */
+
+:root {
+  --bg: #060d18;
+  --sidebar: #091321;
+  --panel: #0d1a2b;
+  --panel2: #102238;
+  --line: #1c344b;
+  --green: #43e6b5;
+  --cyan: #45c9ed;
+}
+
+/* MAIN WORKSPACE */
+body {
+  background:
+    radial-gradient(ellipse at 75% 0%, #15304a44, transparent 42%),
+    #060d18;
+}
+
+.main {
+  max-width: 1900px;
+  padding: 22px 30px 45px;
+}
+
+/* COMPACT HEADER */
+.topbar {
+  position: relative;
+  padding: 5px 0 17px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.breadcrumb {
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+
+.topbar h1 {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+
+.top-pill {
+  padding: 8px 12px;
+  background: #102033;
+  border-color: #29425b;
+}
+
+/* COMPACT HERO */
+.hero {
+  min-height: 165px;
+  padding: 22px 26px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 85% 40%, #36d9b51c, transparent 25%),
+    linear-gradient(110deg, #102b3c, #102037);
+}
+
+.hero h2 {
+  font-size: clamp(25px, 2.6vw, 34px);
+  line-height: 1.15;
+  margin-bottom: 9px;
+}
+
+.hero p {
+  max-width: 720px;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.hero-tags {
+  margin-top: 12px;
+}
+
+.tag {
+  padding: 6px 9px;
+}
+
+.helix {
+  width: 125px;
+  height: 115px;
+  font-size: 78px;
+}
+
+/* SECTION HEADINGS */
+.section-head {
+  margin: 22px 0 12px;
+}
+
+.section-head h2 {
+  font-size: 13px;
+  letter-spacing: .1px;
+}
+
+.section-head span {
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+/* METRIC CARDS */
+.metrics {
+  gap: 12px;
+}
+
+.metric {
+  padding: 15px 16px;
+  min-height: 132px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #12243a, #0b1929);
+}
+
+.metric-label {
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+.metric-value {
+  font-size: 25px;
+  margin: 11px 0 5px;
+}
+
+.metric-foot {
+  font-size: 9px;
+}
+
+/* COMMAND CENTER */
+.command-center {
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 13px;
+}
+
+.command-heading {
+  margin-bottom: 14px;
+}
+
+.command-heading h2 {
+  font-size: 14px;
+}
+
+.command-card {
+  padding: 14px;
+  background: #0a1929;
+  border-radius: 10px;
+}
+
+.command-number {
+  font-size: 21px;
+}
+
+/* SYSTEM STATUS */
+.system-strip {
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.system-chip {
+  padding: 10px 12px;
+  background: #0c1b2b;
+  border-radius: 8px;
+}
+
+/* GENERAL PANELS */
+.panel,
+.premium-card {
+  background: linear-gradient(145deg, #11243a, #0b1828);
+  border: 1px solid #203b54;
+  border-radius: 12px;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel-title {
+  font-size: 13px;
+}
+
+.panel-sub {
+  font-size: 10px;
+}
+
+/* PREMIUM GENOMIC ANALYTICS */
+.premium-intelligence {
+  margin: 22px 0;
+}
+
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.premium-card {
+  min-width: 0;
+  padding: 17px;
+}
+
+.premium-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+}
+
+.premium-card-heading h3 {
+  font-size: 12px;
+}
+
+.premium-card-heading span {
+  color: var(--green);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.premium-muted {
+  margin: 11px 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+/* COMPOSITION RING */
+.composition-visual {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.composition-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  background: conic-gradient(#20364b 0deg 360deg);
+}
+
+.composition-ring::before {
+  content: "";
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #0d1b2a;
+}
+
+.ring-center {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ring-center strong {
+  color: var(--green);
+  font-size: 22px;
+}
+
+.ring-center small {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.composition-legend {
+  display: grid;
+  gap: 11px;
+  min-width: 90px;
+}
+
+.legend-item {
+  display: grid;
+  grid-template-columns: 9px 15px 1fr;
+  gap: 7px;
+  align-items: center;
+  color: #c8d9e8;
+  font-size: 10px;
+}
+
+.legend-item strong {
+  color: var(--text);
+  text-align: right;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* QUALITY STATISTICS */
+.premium-stat {
+  margin-top: 15px;
+}
+
+.premium-stat-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+
+.premium-stat-value {
+  margin: 7px 0;
+  color: var(--green);
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.premium-progress {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1d3348;
+}
+
+.premium-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--cyan), var(--green));
+  transition: width .5s ease;
+}
+
+/* DNA SEQUENCE MAP */
+.sequence-map {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.sequence-map-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  font: 10px Consolas, monospace;
+  background: #172c40;
+}
+
+.map-A { color: #42e6b0; background: #42e6b01a; }
+.map-T { color: #53aaff; background: #53aaff1a; }
+.map-G { color: #a88aff; background: #a88aff1a; }
+.map-C { color: #ffbd69; background: #ffbd691a; }
+
+.sequence-map-note {
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+/* RESEARCH SUMMARY */
+.research-summary {
+  margin-top: 13px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #091827;
+  color: #b9cce0;
+  font-size: 10px;
+  line-height: 2;
+}
+
+.research-summary strong {
+  color: var(--green);
+}
+
+/* INPUTS AND RESULTS */
+textarea,
+input,
+select {
+  background: #081522;
+  border-color: #29435d;
+}
+
+.result {
+  background: #081522;
+  border-color: #20384e;
+}
+
+.btn {
+  border-radius: 7px;
+  padding: 10px 13px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: linear-gradient(180deg, #0a1727, #07111e);
+  border-right-color: #1c344b;
+}
+
+.brand-name {
+  letter-spacing: 1.8px;
+}
+
+.nav a {
+  border-radius: 8px;
+  padding: 10px 11px;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: #12302d;
+  border-color: #28564d;
+}
+
+/* TABLE */
+th {
+  background: #102137;
+}
+
+tr:hover td {
+  background: #12263a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .premium-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .main {
+    padding: 18px;
+  }
+
+  .hero {
+    min-height: 150px;
+  }
+
+  .helix {
+    width: 90px;
+    font-size: 65px;
+  }
+}
+
+@media (max-width: 650px) {
+  .premium-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-card {
+    padding: 15px;
+  }
+
+  .hero {
+    padding: 19px;
+  }
+
+  .helix {
+    display: none;
+  }
+}
+
+/* ==========================================
+   GENEWEAVER PROFESSIONAL EDITION
+   PREMIUM DASHBOARD UPGRADE
+   Existing HTML and JavaScript preserved
+========================================== */
+
+:root {
+  --bg: #050c17;
+  --panel: #0d1b2d;
+  --panel2: #11243a;
+  --line: #1e3852;
+  --green: #49e8b5;
+  --cyan: #49c9f0;
+  --violet: #ae96ff;
+  --muted: #91a7bd;
+}
+
+/* GLOBAL POLISH */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #29445e #081522;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 0%, #153a5030, transparent 40%),
+    radial-gradient(ellipse at 0% 70%, #123b3420, transparent 35%),
+    var(--bg);
+  letter-spacing: .1px;
+}
+
+::selection {
+  background: #43e6b555;
+  color: white;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: linear-gradient(180deg, #0b192a, #07111e);
+  box-shadow: 8px 0 35px #00000015;
+}
+
+.brand-icon {
+  box-shadow:
+    0 0 20px #42e6b044,
+    inset 0 0 12px #ffffff20;
+}
+
+.nav a {
+  position: relative;
+  overflow: hidden;
+  transition: all .25s ease;
+}
+
+.nav a:hover {
+  transform: translateX(3px);
+  background: #16352f;
+}
+
+.nav a.active {
+  color: var(--green);
+  background: linear-gradient(90deg, #173d35, #102a2a);
+  border-color: #326958;
+}
+
+.nav a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  width: 3px;
+  height: 60%;
+  border-radius: 5px;
+  background: var(--green);
+}
+
+/* HEADER */
+
+.topbar {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #263c50;
+}
+
+.topbar h1 {
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.top-pill {
+  background: #102237;
+  border-color: #29445d;
+  transition: .2s ease;
+}
+
+.top-pill:hover {
+  border-color: var(--cyan);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 185px;
+  border: 1px solid #2a5867;
+  background:
+    radial-gradient(circle at 82% 40%, #42e6b02c, transparent 25%),
+    radial-gradient(circle at 65% 0%, #3c8acb20, transparent 40%),
+    linear-gradient(115deg, #102c3c, #0e1d32 75%);
+  box-shadow: 0 15px 45px #00000020;
+}
+
+.hero h2 {
+  font-weight: 850;
+  letter-spacing: -1.5px;
+}
+
+.hero h2 em {
+  color: var(--green);
+  text-shadow: 0 0 24px #43e8b540;
+}
+
+.tag {
+  border-color: #ffffff25;
+  background: #ffffff0d;
+  transition: .2s ease;
+}
+
+.tag:hover {
+  border-color: var(--green);
+  background: #43e8b515;
+}
+
+/* METRIC CARDS */
+
+.metrics {
+  gap: 14px;
+}
+
+.metric {
+  min-height: 140px;
+  border: 1px solid #203c55;
+  background:
+    linear-gradient(145deg, #142a41, #0c1a2b);
+  box-shadow: 0 8px 25px #00000016;
+  transition: transform .25s, border-color .25s,
+              box-shadow .25s;
+}
+
+.metric:hover {
+  transform: translateY(-5px);
+  border-color: #3e8a89;
+  box-shadow: 0 14px 32px #00000030;
+}
+
+.metric-value {
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 850;
+  letter-spacing: -.8px;
+}
+
+.metric-icon {
+  filter: drop-shadow(0 0 7px currentColor);
+}
+
+/* COMMAND CENTER */
+
+.command-center {
+  border-color: #2c566b;
+  box-shadow: 0 12px 35px #00000020;
+}
+
+.command-card {
+  border-color: #29445b;
+  background: linear-gradient(145deg, #10243a, #091725);
+  transition: .25s ease;
+}
+
+.command-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 28px #42d6ed18;
+}
+
+.command-number {
+  font-weight: 850;
+  text-shadow: 0 0 18px #42d6ed25;
+}
+
+/* ANALYTICS CARDS */
+
+.panel,
+.premium-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #223d56;
+  background: linear-gradient(145deg, #11243a, #0b192a);
+  box-shadow: 0 10px 28px #00000018;
+  transition: border-color .2s ease;
+}
+
+.panel:hover,
+.premium-card:hover {
+  border-color: #315671;
+}
+
+.panel-title {
+  font-weight: 750;
+}
+
+.panel-sub {
+  color: #94abc0;
+}
+
+/* PREMIUM GENOMIC INTELLIGENCE */
+
+.premium-grid {
+  gap: 15px;
+}
+
+.premium-card {
+  padding: 19px;
+  border-radius: 14px;
+}
+
+.premium-card-heading h3 {
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.composition-ring {
+  box-shadow: 0 0 25px #42e6b015;
+  transition: background .4s ease;
+}
+
+.ring-center strong {
+  font-size: 24px;
+}
+
+.sequence-map-cell {
+  border: 1px solid #ffffff08;
+  transition: transform .15s ease;
+}
+
+.sequence-map-cell:hover {
+  transform: scale(1.15);
+  border-color: currentColor;
+}
+
+/* BUTTONS */
+
+.btn {
+  min-height: 36px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  transition: transform .2s ease,
+              filter .2s ease,
+              box-shadow .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 18px #00000030;
+}
+
+.btn:focus-visible,
+.nav a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* INPUTS */
+
+textarea,
+input,
+select {
+  border: 1px solid #29445d;
+  border-radius: 9px;
+  background: #071522;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px #49c9f018;
+}
+
+/* RESULTS */
+
+.result {
+  border-radius: 10px;
+  line-height: 1.9;
+}
+
+.result.good {
+  border-color: #286b53;
+  background: #0c2624;
+}
+
+.result.bad {
+  border-color: #754052;
+  background: #281722;
+}
+
+/* SYSTEM MONITOR */
+
+.system-chip {
+  background: linear-gradient(145deg, #10243a, #0b1929);
+  border-color: #29445b;
+  transition: .2s;
+}
+
+.system-chip:hover {
+  border-color: var(--green);
+}
+
+.system-chip strong {
+  letter-spacing: .6px;
+}
+
+/* BENCHMARK CHART */
+
+.chart {
+  min-height: 195px;
+  gap: 15px;
+}
+
+.chart-bar {
+  background: linear-gradient(
+    0deg,
+    #168d86,
+    #42d6ed
+  );
+  box-shadow: 0 0 14px #42d6ed20;
+  transition: height .4s ease;
+}
+
+/* TABLE */
+
+table {
+  border-spacing: 0;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #11243a;
+}
+
+td,
+th {
+  padding: 13px 10px;
+}
+
+tr:hover td {
+  background: #142b40;
+}
+
+/* ACTIVITY LOG */
+
+.log {
+  background: #06111e;
+  border-color: #203b54;
+  border-radius: 10px;
+}
+
+/* SECTION SPACING */
+
+section {
+  scroll-margin-top: 20px;
+}
+
+.section-head {
+  margin-top: 27px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1150px) {
+  .main {
+    padding: 20px;
+  }
+
+  .premium-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 17px 13px 35px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    min-height: 150px;
+  }
+
+  .premium-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .command-grid,
+  .system-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    padding: 12px;
+  }
+
+  .metric-value {
+    font-size: 20px;
+  }
+
+  .command-grid,
+  .system-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h2 {
+    font-size: 27px;
+  }
+}
+
+
 </style>
 </head>
 
@@ -2142,10 +3067,9 @@ async function checkSystem() {
     const gpu = await apiRequest("/api/gpu-status");
 
     const gpuAvailable =
-      gpu.available ??
-      gpu.gpu_available ??
-      gpu.status === "available" ??
-      gpu.status === "online";
+    gpu.available ??
+    gpu.gpu_available ??
+    (gpu.status === "available" || gpu.status === "online");
 
     const status = gpuAvailable
       ? "AVAILABLE"
@@ -2417,17 +3341,15 @@ clearSequence = function(){
   updatePremiumDashboard("");
   
   setText("premiumGC","0%");
-  setText("premiumGCLabel","0%");
-  setText("premiumGCValue","0%");
-  setText("premiumATLabel","0%");
-  setText("premiumATValue","0%");
-  setText("premiumATValue","0%");
-  setText("premiumLength","0 bp");
-  setText("premiumA","0%");
-  setText("premiumT","0%");
-  setText("premiumG","0%");
-  setText("premiumC","0%");
-
+setText("premiumGCLabel","0%");
+setText("premiumGCValue","0%");
+setText("premiumATLabel","0%");
+setText("premiumATValue","0%");
+setText("premiumLength","0 bp");
+setText("premiumA","0%");
+setText("premiumT","0%");
+setText("premiumG","0%");
+setText("premiumC","0%");
   const ring=document.getElementById("premiumCompositionRing");
 
   if(ring){
