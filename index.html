@@ -1,1237 +1,1313 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GENEWEAVER | Genomic Intelligence Platform</title>
+<meta name="theme-color" content="#07111f">
+<title>GeneWeaver | Genomic Intelligence Platform</title>
 
 <style>
 :root{
-  --bg:#07101c;
-  --sidebar:#091522;
-  --panel:#0d1b2a;
-  --panel2:#112337;
-  --panel3:#152b40;
-  --line:#20384e;
-  --text:#eaf4ff;
-  --muted:#829bb3;
-  --cyan:#42d6ed;
-  --green:#42e6b0;
-  --violet:#a88aff;
-  --amber:#ffbd69;
-  --red:#ff7188;
-  --radius:15px;
+  --bg:#07111f;
+  --sidebar:#0a1726;
+  --surface:#0e1d2e;
+  --surface2:#12243a;
+  --surface3:#172c43;
+  --line:#233b53;
+  --text:#eaf2fa;
+  --muted:#8da2b8;
+  --green:#48e0b0;
+  --cyan:#52c9ec;
+  --purple:#ad96ff;
+  --amber:#f5bd70;
+  --red:#ff758a;
+  --radius:14px;
+  --shadow:0 14px 36px #00000025;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:25px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{
-  background:
-    radial-gradient(circle at 75% 0%,#12304a55,transparent 32%),
-    var(--bg);
+  min-height:100vh;
   color:var(--text);
+  background:
+    radial-gradient(ellipse at 75% 0%,#163b542d,transparent 42%),
+    var(--bg);
   font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
 .app{min-height:100vh}
 
 /* SIDEBAR */
 .sidebar{
-  position:fixed;inset:0 auto 0 0;width:250px;
-  padding:24px 17px;
-  background:linear-gradient(180deg,#0b1928,#08131f);
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:30;
+  width:252px;
+  padding:23px 17px;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  background:linear-gradient(180deg,#0c1b2c,#081321);
   border-right:1px solid var(--line);
-  display:flex;flex-direction:column;
-  z-index:30;overflow-y:auto;
 }
-.brand{display:flex;align-items:center;gap:12px;padding:3px 7px 28px}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:3px 7px 27px;
+}
 .brand-icon{
-  width:45px;height:45px;border-radius:14px;
+  width:44px;height:44px;
   display:grid;place-items:center;
-  color:#04161c;font-size:25px;font-weight:900;
+  border-radius:13px;
+  color:#05201d;
+  font-size:24px;font-weight:900;
   background:linear-gradient(135deg,var(--green),var(--cyan));
-  box-shadow:0 0 28px #42e6b044;
+  box-shadow:0 0 25px #48e0b02c;
 }
-.brand-name{font-size:17px;font-weight:850;letter-spacing:2px}
+.brand-name{
+  font-size:16px;
+  font-weight:850;
+  letter-spacing:1.8px;
+}
 .brand-name span{color:var(--green)}
-.brand-caption{font-size:8px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.brand-caption{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:1.5px;
+}
 .nav-label{
-  margin:20px 10px 9px;color:#617d98;
-  font-size:9px;letter-spacing:2px;font-weight:750;
+  margin:19px 10px 8px;
+  color:#6f879f;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.7px;
 }
 .nav a{
-  display:flex;align-items:center;gap:12px;
-  padding:11px 12px;margin:3px 0;
-  color:#91a9c0;text-decoration:none;
-  font-size:11px;border-radius:9px;
-  border:1px solid transparent;transition:.2s;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 12px;
+  margin:3px 0;
+  border:1px solid transparent;
+  border-radius:9px;
+  color:#a1b3c6;
+  text-decoration:none;
+  font-size:11px;
+  transition:.2s ease;
 }
-.nav a:hover,.nav a.active{
-  color:var(--green);background:#15312f;
-  border-color:#28534c;
+.nav a:hover{
+  color:var(--text);
+  background:#14283b;
+  transform:translateX(2px);
 }
-.nav-icon{width:19px;text-align:center;font-size:15px}
+.nav a.active{
+  color:var(--green);
+  background:linear-gradient(90deg,#153b35,#112a2d);
+  border-color:#28594d;
+}
+.nav a.active:before{
+  content:"";
+  position:absolute;
+  left:0;top:20%;
+  height:60%;width:3px;
+  border-radius:4px;
+  background:var(--green);
+}
+.nav-icon{
+  width:19px;
+  text-align:center;
+  font-size:15px;
+}
 .sidebar-bottom{
-  margin-top:auto;padding:14px;
-  background:#102234;border:1px solid var(--line);
-  border-radius:12px;color:var(--muted);
-  font-size:10px;line-height:1.8;
+  margin-top:auto;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#102237;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.9;
 }
 .live-dot{
-  display:inline-block;width:7px;height:7px;
-  border-radius:50%;background:var(--green);
-  box-shadow:0 0 10px var(--green);margin-right:7px;
+  display:inline-block;
+  width:7px;height:7px;
+  margin-right:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 9px #48e0b0a0;
 }
 
 /* MAIN */
-.main{margin-left:250px;padding:25px 32px 45px;max-width:1900px}
-.topbar{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:16px;margin-bottom:22px;
+.main{
+  max-width:1900px;
+  margin-left:252px;
+  padding:24px 31px 45px;
 }
-.breadcrumb{font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:8px}
-.topbar h1{font-size:23px;font-weight:700;letter-spacing:-.5px}
-.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding-bottom:18px;
+  margin-bottom:21px;
+  border-bottom:1px solid var(--line);
+}
+.breadcrumb{
+  margin-bottom:7px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.6px;
+}
+.topbar h1{
+  font-size:clamp(19px,2vw,25px);
+  font-weight:800;
+  letter-spacing:-.6px;
+}
+.top-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
 .top-pill{
-  border:1px solid var(--line);background:#102033;
-  color:#b9cce0;border-radius:30px;padding:9px 13px;
-  font-size:9px;letter-spacing:.8px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:#102237;
+  color:#c3d3e2;
+  font-size:9px;
+  letter-spacing:.5px;
 }
 .clock{font-variant-numeric:tabular-nums}
 
 /* HERO */
 .hero{
-  min-height:230px;position:relative;overflow:hidden;
-  border:1px solid #28546a;border-radius:19px;
-  padding:30px;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  min-height:190px;
+  overflow:hidden;
+  padding:27px 30px;
+  border:1px solid #2b5969;
+  border-radius:16px;
   background:
-    radial-gradient(circle at 83% 50%,#31d8b52a,transparent 24%),
-    radial-gradient(circle at 70% 10%,#3984d52c,transparent 35%),
-    linear-gradient(115deg,#102d3c,#102038 65%,#142b43);
+    radial-gradient(circle at 85% 40%,#48e0b02b,transparent 25%),
+    radial-gradient(circle at 65% 0%,#438bc51e,transparent 38%),
+    linear-gradient(115deg,#112f40,#102139 72%);
+  box-shadow:var(--shadow);
 }
 .hero:before,.hero:after{
-  content:"";position:absolute;border:1px solid #42e6b026;
-  border-radius:50%;pointer-events:none;
+  content:"";
+  position:absolute;
+  border:1px solid #48e0b025;
+  border-radius:50%;
+  pointer-events:none;
 }
-.hero:before{width:270px;height:270px;right:55px;top:-115px;box-shadow:0 0 0 25px #42e6b00a,0 0 0 55px #42e6b008}
-.hero:after{width:175px;height:175px;right:103px;top:-68px}
-.hero-copy{position:relative;z-index:2;max-width:700px}
-.eyebrow{font-size:9px;color:var(--green);letter-spacing:2.5px;margin-bottom:13px}
-.hero h2{font-size:clamp(29px,3.5vw,43px);line-height:1.12;letter-spacing:-1.3px;margin-bottom:13px}
-.hero h2 em{font-style:normal;color:var(--green)}
-.hero p{font-size:11px;line-height:1.9;color:#adc2d5;max-width:650px}
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.hero:before{
+  width:260px;height:260px;
+  right:30px;top:-100px;
+  box-shadow:0 0 0 25px #48e0b008,0 0 0 55px #48e0b006;
+}
+.hero:after{
+  width:170px;height:170px;
+  right:75px;top:-55px;
+}
+.hero-copy{position:relative;z-index:2;max-width:750px}
+.eyebrow{
+  margin-bottom:12px;
+  color:var(--green);
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:750;
+}
+.hero h2{
+  margin-bottom:12px;
+  font-size:clamp(28px,3.2vw,41px);
+  line-height:1.12;
+  letter-spacing:-1.2px;
+}
+.hero h2 em{
+  color:var(--green);
+  font-style:normal;
+}
+.hero p{
+  max-width:690px;
+  color:#b5c8d9;
+  font-size:11px;
+  line-height:1.85;
+}
+.hero-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:17px;
+}
 .tag{
-  border:1px solid #ffffff22;background:#ffffff0b;
-  border-radius:30px;padding:7px 10px;
-  font-size:8px;letter-spacing:1px;color:#d0e2ef;
+  padding:7px 10px;
+  border:1px solid #ffffff25;
+  border-radius:30px;
+  background:#ffffff0b;
+  color:#d5e4f0;
+  font-size:8px;
+  letter-spacing:.7px;
 }
 .helix{
-  width:190px;height:160px;flex:none;position:relative;
-  display:grid;place-items:center;
-  color:var(--green);font-size:105px;
-  text-shadow:0 0 35px #42e6b0aa;
+  position:relative;
+  z-index:2;
+  display:grid;
+  flex:none;
+  width:150px;height:140px;
+  place-items:center;
+  color:var(--green);
+  font-size:88px;
+  text-shadow:0 0 30px #48e0b080;
   animation:float 4s ease-in-out infinite;
 }
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
 
-/* SECTIONS AND CARDS */
+/* SECTION HEADINGS */
 .section-head{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;margin:27px 0 13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:25px 0 13px;
 }
-.section-head h2{font-size:14px;font-weight:700}
-.section-head span{font-size:9px;color:var(--muted);letter-spacing:1.2px}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.metric{
-  position:relative;overflow:hidden;min-width:0;
-  padding:17px;background:linear-gradient(145deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);border-radius:13px;transition:.2s;
+.section-head h2{
+  font-size:14px;
+  font-weight:750;
 }
-.metric:hover{transform:translateY(-3px);border-color:#3b6c78}
-.metric:after{
-  content:"";position:absolute;width:80px;height:80px;
-  border:1px solid #42d6ed14;border-radius:50%;
-  right:-34px;bottom:-40px;
+.section-head span{
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:1.3px;
 }
-.metric-top{display:flex;justify-content:space-between;align-items:center}
-.metric-label{font-size:8px;color:var(--muted);letter-spacing:1.4px}
-.metric-icon{font-size:17px;color:var(--green)}
-.metric-value{font-size:26px;font-weight:750;margin:13px 0 6px;overflow-wrap:anywhere}
-.metric-foot{font-size:9px;color:var(--green)}
-.metric-blue .metric-icon{color:var(--cyan)}
-.metric-purple .metric-icon{color:var(--violet)}
-.metric-amber .metric-icon{color:var(--amber)}
-.columns{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
-.panel{
-  min-width:0;padding:19px;
-  background:linear-gradient(145deg,#102135,#0b1928);
-  border:1px solid var(--line);border-radius:var(--radius);
-}
-.panel-title{font-size:13px;font-weight:700;margin-bottom:6px}
-.panel-sub{font-size:10px;color:var(--muted);line-height:1.7;margin-bottom:15px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.mini-label{font-size:8px;color:var(--muted);letter-spacing:1.2px}
 
-/* INPUTS AND BUTTONS */
-.field-label{display:block;margin:13px 0 7px;color:#a6bdd1;font-size:9px;letter-spacing:1.2px}
+/* METRICS */
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+.metric{
+  position:relative;
+  min-width:0;
+  min-height:132px;
+  overflow:hidden;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:linear-gradient(145deg,#142940,#0d1b2b);
+  box-shadow:0 8px 22px #00000015;
+  transition:.22s ease;
+}
+.metric:hover{
+  transform:translateY(-3px);
+  border-color:#3c7180;
+}
+.metric-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.metric-label{
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:1.2px;
+}
+.metric-icon{color:var(--green);font-size:17px}
+.metric-value{
+  margin:12px 0 5px;
+  font-size:clamp(21px,2vw,27px);
+  font-weight:850;
+  overflow-wrap:anywhere;
+}
+.metric-foot{color:var(--green);font-size:9px}
+.metric-blue .metric-icon{color:var(--cyan)}
+.metric-purple .metric-icon{color:var(--purple)}
+.metric-amber .metric-icon{color:var(--amber)}
+
+/* COMMAND CENTER */
+.command-center{
+  position:relative;
+  overflow:hidden;
+  margin:22px 0;
+  padding:20px;
+  border:1px solid #2a5268;
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 95% 0%,#52c9ec18,transparent 35%),
+    linear-gradient(135deg,#112a3e,#0c1a2a);
+}
+.command-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+.command-heading h2{font-size:14px}
+.command-heading span{
+  color:var(--green);
+  font-size:8px;
+  letter-spacing:1.3px;
+}
+.command-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:11px;
+}
+.command-card{
+  min-width:0;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#091827;
+  transition:.2s;
+}
+.command-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--cyan);
+}
+.command-card small{
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:1px;
+}
+.command-number{
+  margin-top:11px;
+  color:var(--cyan);
+  font-size:22px;
+  font-weight:850;
+  overflow-wrap:anywhere;
+}
+.command-description{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:9px;
+}
+.command-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:15px;
+}
+.command-actions .btn{margin:0}
+
+/* SYSTEM STRIP */
+.system-strip{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin:15px 0;
+}
+.system-chip{
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#0e1e30;
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:.8px;
+}
+.system-chip strong{
+  display:block;
+  margin-top:7px;
+  color:var(--green);
+  font-size:11px;
+}
+
+/* PREMIUM ANALYTICS */
+.premium-intelligence{margin:23px 0}
+.premium-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+.panel,.premium-card{
+  min-width:0;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:linear-gradient(145deg,#12263b,#0c1a2a);
+  box-shadow:0 9px 24px #00000015;
+}
+.panel-title{
+  margin-bottom:6px;
+  font-size:13px;
+  font-weight:750;
+}
+.panel-sub{
+  margin-bottom:14px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+}
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.premium-card-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.premium-card-heading h3{font-size:12px}
+.premium-card-heading span{
+  color:var(--green);
+  font-size:8px;
+  letter-spacing:.8px;
+}
+.premium-muted{
+  margin:10px 0;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.7;
+}
+.composition-visual{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:14px;
+}
+.composition-ring{
+  position:relative;
+  display:grid;
+  flex:none;
+  width:130px;height:130px;
+  place-items:center;
+  border-radius:50%;
+  background:conic-gradient(#20364b 0deg 360deg);
+}
+.composition-ring:before{
+  content:"";
+  position:absolute;
+  width:86px;height:86px;
+  border-radius:50%;
+  background:#102035;
+}
+.ring-center{
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.ring-center strong{color:var(--green);font-size:22px}
+.ring-center small{
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:1px;
+}
+.composition-legend{display:grid;gap:10px;min-width:90px}
+.legend-item{
+  display:grid;
+  grid-template-columns:9px 15px 1fr;
+  align-items:center;
+  gap:7px;
+  color:#c8d9e8;
+  font-size:10px;
+}
+.legend-item strong{text-align:right;color:var(--text)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.premium-stat{margin-top:15px}
+.premium-stat-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  font-size:8px;
+}
+.premium-stat-value{
+  margin:7px 0;
+  color:var(--green);
+  font-size:17px;
+  font-weight:800;
+}
+.premium-progress{
+  height:7px;
+  overflow:hidden;
+  border-radius:20px;
+  background:#20364b;
+}
+.premium-progress-fill{
+  width:0;height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  transition:width .5s;
+}
+.sequence-map{
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:5px;
+  margin-top:13px;
+}
+.sequence-map-cell{
+  display:grid;
+  place-items:center;
+  aspect-ratio:1;
+  border:1px solid #ffffff0a;
+  border-radius:5px;
+  font:10px Consolas,monospace;
+}
+.map-A{color:#48e0b0;background:#48e0b018}
+.map-T{color:#52c9ec;background:#52c9ec18}
+.map-G{color:#ad96ff;background:#ad96ff18}
+.map-C{color:#f5bd70;background:#f5bd7018}
+.sequence-map-note{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:8px;
+  line-height:1.6;
+}
+.research-summary{
+  margin-top:13px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#091827;
+  color:#bfd0df;
+  font-size:10px;
+  line-height:2;
+}
+.research-summary strong{color:var(--green)}
+
+/* INPUTS */
+.field-label{
+  display:block;
+  margin:13px 0 7px;
+  color:#afc1d2;
+  font-size:9px;
+  letter-spacing:1px;
+}
 textarea,input,select{
-  width:100%;padding:11px 12px;
-  border:1px solid #2a455d;border-radius:8px;
-  background:#071522;color:var(--text);outline:none;font-size:11px;
+  width:100%;
+  padding:11px 12px;
+  border:1px solid #2b465f;
+  border-radius:8px;
+  outline:none;
+  background:#081624;
+  color:var(--text);
+  font-size:11px;
+  transition:border-color .2s,box-shadow .2s;
 }
 textarea{
-  min-height:110px;resize:vertical;
-  font-family:Consolas,monospace;line-height:1.8;
+  min-height:110px;
+  resize:vertical;
+  font-family:Consolas,monospace;
+  line-height:1.8;
 }
-textarea:focus,input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42d6ed12}
+textarea:focus,input:focus,select:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px #52c9ec16;
+}
+input[type=file]{padding:10px}
+
+/* BUTTONS */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:10px 14px;margin:10px 5px 0 0;
-  border:0;border-radius:7px;
-  background:var(--green);color:#061b20;
-  font-size:9px;font-weight:850;letter-spacing:.5px;transition:.2s;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  min-height:36px;
+  margin:10px 5px 0 0;
+  padding:10px 14px;
+  border:0;
+  border-radius:8px;
+  background:var(--green);
+  color:#062019;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.5px;
+  transition:.2s;
 }
-.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+  box-shadow:0 6px 18px #00000030;
+}
 .btn:disabled{opacity:.55;cursor:wait;transform:none}
-.btn-cyan{background:var(--cyan);color:#04171e}
-.btn-violet{background:var(--violet);color:#170d29}
-.btn-dark{background:#1a344c;color:#dceafa;border:1px solid #34516c}
-.btn-danger{background:#542636;color:#ffdbe2;border:1px solid #824256}
+.btn-cyan{background:var(--cyan);color:#061923}
+.btn-violet{background:var(--purple);color:#1a1230}
+.btn-dark{
+  background:#1a344b;
+  color:#dce9f5;
+  border:1px solid #35536c;
+}
+.btn-danger{
+  background:#542636;
+  color:#ffdae1;
+  border:1px solid #824256;
+}
 
 /* RESULTS */
 .result{
-  margin-top:13px;padding:13px;min-height:48px;
-  background:#071522;border:1px solid var(--line);
-  border-radius:9px;color:#bfd1e2;
-  font-size:10px;line-height:1.9;overflow-wrap:anywhere;
+  min-height:48px;
+  margin-top:13px;
+  padding:13px;
+  overflow-wrap:anywhere;
   white-space:pre-wrap;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#081624;
+  color:#c4d4e2;
+  font-size:10px;
+  line-height:1.9;
 }
+.result.good{border-color:#286b53;background:#0c2624}
+.result.bad{border-color:#754052;background:#281722}
 .result strong{color:var(--green)}
-.result.bad{color:var(--red);border-color:#633747}
-.result.good{border-color:#285c4c}
 .sequence{
-  margin-top:12px;padding:12px;
-  background:#071522;border:1px solid var(--line);
-  border-radius:9px;overflow-wrap:anywhere;
-  font:10px/1.9 Consolas,monospace;color:#bcd1e3;
+  margin-top:12px;
+  padding:12px;
+  overflow-wrap:anywhere;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#081624;
+  color:#c1d2e1;
+  font:10px/1.9 Consolas,monospace;
 }
 .base{display:inline-block;padding:1px 2px;border-radius:3px}
-.base-A{color:#42e6b0}.base-T{color:#53aaff}
-.base-G{color:#b18aff}.base-C{color:#ffbd69}
+.base-A{color:#48e0b0}
+.base-T{color:#52c9ec}
+.base-G{color:#ad96ff}
+.base-C{color:#f5bd70}
 
-/* BASE COMPOSITION */
+/* COMPOSITION BARS */
 .bars{margin-top:18px}
-.bar-row{display:grid;grid-template-columns:20px 1fr 35px;gap:9px;align-items:center;margin:14px 0;font-size:10px}
-.track{height:8px;background:#1d3348;border-radius:20px;overflow:hidden}
-.fill{height:100%;width:0;border-radius:20px;transition:width .6s}
-.fill-a{background:#42e6b0}.fill-t{background:#53aaff}
-.fill-g{background:#b18aff}.fill-c{background:#ffbd69}
+.bar-row{
+  display:grid;
+  grid-template-columns:20px 1fr 38px;
+  align-items:center;
+  gap:9px;
+  margin:14px 0;
+  font-size:10px;
+}
+.track{
+  height:8px;
+  overflow:hidden;
+  border-radius:20px;
+  background:#20364b;
+}
+.fill{
+  width:0;height:100%;
+  border-radius:20px;
+  transition:width .6s;
+}
+.fill-a{background:#48e0b0}
+.fill-t{background:#52c9ec}
+.fill-g{background:#ad96ff}
+.fill-c{background:#f5bd70}
+
+/* STATISTICS */
 .stat-line{
-  display:flex;justify-content:space-between;gap:12px;
-  padding:12px 0;border-bottom:1px solid var(--line);font-size:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:10px;
 }
 .stat-line:last-child{border-bottom:0}
-.stat-value{color:var(--green);text-align:right;overflow-wrap:anywhere}
-.upload{
-  padding:24px;text-align:center;
-  border:1px dashed #42617d;border-radius:11px;
-  background:#091827;color:var(--muted);font-size:10px;
+.stat-value{
+  color:var(--green);
+  text-align:right;
+  overflow-wrap:anywhere;
 }
-.upload-icon{font-size:27px;color:var(--cyan);margin-bottom:9px}
-.upload input{margin-top:13px}
+.upload{
+  padding:23px;
+  border:1px dashed #42617d;
+  border-radius:11px;
+  background:#091827;
+  color:var(--muted);
+  text-align:center;
+  font-size:10px;
+}
+.upload-icon{
+  margin-bottom:8px;
+  color:var(--cyan);
+  font-size:27px;
+}
 
 /* CRISPR */
+.pam-list{max-height:260px;overflow:auto}
 .pam{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:11px;margin:7px 0;
-  border:1px solid #285b4d;border-radius:8px;
-  background:#102b29;font-size:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:7px 0;
+  padding:11px;
+  border:1px solid #285b4d;
+  border-radius:8px;
+  background:#102b29;
+  font-size:10px;
 }
 .pam strong{color:var(--green);font-size:12px}
-.pam-list{max-height:260px;overflow:auto}
 
 /* BENCHMARK */
 .chart{
-  height:185px;display:flex;align-items:end;gap:13px;
-  padding:15px 8px 0;border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:end;
+  gap:13px;
+  height:190px;
+  padding:15px 8px 0;
+  border-bottom:1px solid var(--line);
 }
-.chart-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+.chart-col{
+  display:flex;
+  flex:1;
+  height:100%;
+  flex-direction:column;
+  justify-content:end;
+  align-items:center;
+  gap:7px;
+}
 .chart-bar{
-  width:65%;min-width:12px;min-height:3px;
+  width:65%;
+  min-width:12px;
+  min-height:3px;
   border-radius:5px 5px 0 0;
   background:linear-gradient(0deg,#168d86,var(--cyan));
+  box-shadow:0 0 14px #52c9ec20;
 }
-.chart-col small{font-size:8px;color:var(--muted)}
-.chart-col b{font-size:8px;color:#c3d5e5}
-.chart-note{font-size:9px;color:var(--muted);margin-top:10px}
+.chart-col small{color:var(--muted);font-size:8px}
+.chart-col b{color:#c3d5e5;font-size:8px}
+.chart-note{margin-top:10px;color:var(--muted);font-size:9px}
 
-/* TABLE AND ACTIVITY */
+/* TABLE AND LOG */
 .table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:580px;margin-top:10px;font-size:9px}
-th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted);font-weight:600;letter-spacing:.7px}
+table{
+  width:100%;
+  min-width:580px;
+  margin-top:10px;
+  border-collapse:collapse;
+  font-size:9px;
+}
+th,td{
+  padding:12px 9px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  white-space:nowrap;
+}
+th{
+  position:sticky;
+  top:0;
+  background:#11243a;
+  color:var(--muted);
+  font-weight:650;
+}
 td{color:#d2e1ee}
+tr:hover td{background:#142b40}
 .log{
-  max-height:205px;overflow:auto;padding:12px;
-  background:#06131f;border:1px solid var(--line);
-  border-radius:9px;color:#9bb2c8;
+  max-height:205px;
+  overflow:auto;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#06131f;
+  color:#9bb2c8;
   font:9px/2 Consolas,monospace;
 }
-.good{color:var(--green)}.bad{color:var(--red)}
+.good{color:var(--green)}
+.bad{color:var(--red)}
 .footer{
-  padding:32px 0 0;text-align:center;
-  color:#607991;font-size:8px;line-height:2;letter-spacing:1px;
+  padding:30px 0 0;
+  color:#71869a;
+  text-align:center;
+  font-size:8px;
+  line-height:2;
+  letter-spacing:1px;
 }
 .hidden{display:none!important}
-
-/* COMMAND CENTER - NEW ADDITIONS */
-.command-center{
-  margin:26px 0;padding:21px;
-  border:1px solid #28546a;border-radius:17px;
-  background:
-    radial-gradient(circle at 95% 0%,#42d6ed19,transparent 35%),
-    linear-gradient(135deg,#10283b,#0b1928);
-  position:relative;overflow:hidden;
-}
-.command-heading{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;flex-wrap:wrap;margin-bottom:18px;
-}
-.command-heading h2{font-size:15px;color:var(--text)}
-.command-heading span{color:var(--green);font-size:9px;letter-spacing:1.5px}
-.command-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
-}
-.command-card{
-  padding:16px;border-radius:11px;
-  border:1px solid var(--line);background:#071725c9;
-  min-width:0;transition:.25s;
-}
-.command-card:hover{
-  transform:translateY(-4px);border-color:var(--cyan);
-  box-shadow:0 8px 25px #42d6ed12;
-}
-.command-card small{color:var(--muted);font-size:8px;letter-spacing:1px}
-.command-number{
-  margin-top:12px;font-size:23px;font-weight:800;
-  color:var(--cyan);overflow-wrap:anywhere;
-}
-.command-description{margin-top:6px;color:var(--muted);font-size:9px}
-.command-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.command-actions .btn{margin:0}
-.system-strip{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;margin:18px 0;
-}
-.system-chip{
-  padding:11px;border:1px solid var(--line);
-  background:#0c1d2d;border-radius:9px;
-  font-size:9px;color:var(--muted);
-}
-.system-chip strong{
-  display:block;margin-top:7px;color:var(--green);font-size:11px;
-}
+section{scroll-margin-top:20px}
 
 /* RESPONSIVE */
-@media(max-width:1150px){
+@media(max-width:1200px){
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .columns{grid-template-columns:1fr}
+  .premium-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:900px){
-  .command-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .system-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .main{padding:20px}
+  .command-grid,.system-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .helix{width:100px;font-size:65px}
 }
 @media(max-width:760px){
-  .sidebar{position:relative;width:100%;height:auto;padding:15px}
+  .sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+    padding:14px;
+  }
   .brand{padding-bottom:12px}
   .nav{display:flex;flex-wrap:wrap;gap:3px}
   .nav-label{width:100%;margin:12px 7px 4px}
   .nav a{padding:8px 10px;font-size:10px}
   .sidebar-bottom{display:none}
-  .main{margin:0;padding:18px 13px 35px}
+  .main{margin:0;padding:17px 13px 35px}
   .topbar{align-items:flex-start;flex-direction:column}
-  .hero{padding:22px}.helix{display:none}
+  .hero{min-height:150px;padding:20px}
+  .helix{display:none}
+  .premium-grid{grid-template-columns:1fr}
 }
 @media(max-width:430px){
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .metric{padding:13px}.metric-value{font-size:21px}
-  .panel{padding:14px}
-  .hero h2{font-size:29px}
+  .metric{padding:12px;min-height:120px}
+  .metric-value{font-size:20px}
+  .panel,.premium-card{padding:14px}
+  .hero h2{font-size:28px}
   .section-head{align-items:flex-start;flex-direction:column}
   .command-center{padding:14px}
-  .command-number{font-size:19px}
+  .command-grid,.system-strip{grid-template-columns:1fr}
 }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+/* GENEWEAVER PREMIUM VISUAL UPGRADE */
 
-/* =========================================
-   GENEWEAVER — PROFESSIONAL CONTROL PANEL
-   VISUAL REDESIGN — ORIGINAL FEATURES RETAINED
-========================================= */
-
+/* Refined scientific color system */
 :root {
-  --bg: #060d18;
-  --sidebar: #091321;
-  --panel: #0d1a2b;
-  --panel2: #102238;
-  --line: #1c344b;
-  --green: #43e6b5;
-  --cyan: #45c9ed;
-}
-
-/* MAIN WORKSPACE */
-body {
-  background:
-    radial-gradient(ellipse at 75% 0%, #15304a44, transparent 42%),
-    #060d18;
-}
-
-.main {
-  max-width: 1900px;
-  padding: 22px 30px 45px;
-}
-
-/* COMPACT HEADER */
-.topbar {
-  position: relative;
-  padding: 5px 0 17px;
-  margin-bottom: 17px;
-  border-bottom: 1px solid var(--line);
-}
-
-.breadcrumb {
-  font-size: 9px;
-  letter-spacing: 1.7px;
-}
-
-.topbar h1 {
-  font-size: 21px;
-  font-weight: 750;
-  letter-spacing: -.5px;
-}
-
-.top-pill {
-  padding: 8px 12px;
-  background: #102033;
-  border-color: #29425b;
-}
-
-/* COMPACT HERO */
-.hero {
-  min-height: 165px;
-  padding: 22px 26px;
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 85% 40%, #36d9b51c, transparent 25%),
-    linear-gradient(110deg, #102b3c, #102037);
-}
-
-.hero h2 {
-  font-size: clamp(25px, 2.6vw, 34px);
-  line-height: 1.15;
-  margin-bottom: 9px;
-}
-
-.hero p {
-  max-width: 720px;
-  font-size: 10px;
-  line-height: 1.7;
-}
-
-.hero-tags {
-  margin-top: 12px;
-}
-
-.tag {
-  padding: 6px 9px;
-}
-
-.helix {
-  width: 125px;
-  height: 115px;
-  font-size: 78px;
-}
-
-/* SECTION HEADINGS */
-.section-head {
-  margin: 22px 0 12px;
-}
-
-.section-head h2 {
-  font-size: 13px;
-  letter-spacing: .1px;
-}
-
-.section-head span {
-  font-size: 8px;
-  letter-spacing: 1.2px;
-}
-
-/* METRIC CARDS */
-.metrics {
-  gap: 12px;
-}
-
-.metric {
-  padding: 15px 16px;
-  min-height: 132px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #12243a, #0b1929);
-}
-
-.metric-label {
-  font-size: 8px;
-  letter-spacing: 1.3px;
-}
-
-.metric-value {
-  font-size: 25px;
-  margin: 11px 0 5px;
-}
-
-.metric-foot {
-  font-size: 9px;
-}
-
-/* COMMAND CENTER */
-.command-center {
-  margin: 20px 0;
-  padding: 18px;
-  border-radius: 13px;
-}
-
-.command-heading {
-  margin-bottom: 14px;
-}
-
-.command-heading h2 {
-  font-size: 14px;
-}
-
-.command-card {
-  padding: 14px;
-  background: #0a1929;
-  border-radius: 10px;
-}
-
-.command-number {
-  font-size: 21px;
-}
-
-/* SYSTEM STATUS */
-.system-strip {
-  gap: 9px;
-  margin: 14px 0;
-}
-
-.system-chip {
-  padding: 10px 12px;
-  background: #0c1b2b;
-  border-radius: 8px;
-}
-
-/* GENERAL PANELS */
-.panel,
-.premium-card {
-  background: linear-gradient(145deg, #11243a, #0b1828);
-  border: 1px solid #203b54;
-  border-radius: 12px;
-}
-
-.panel {
-  padding: 18px;
-}
-
-.panel-title {
-  font-size: 13px;
-}
-
-.panel-sub {
-  font-size: 10px;
-}
-
-/* PREMIUM GENOMIC ANALYTICS */
-.premium-intelligence {
-  margin: 22px 0;
-}
-
-.premium-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.premium-card {
-  min-width: 0;
-  padding: 17px;
-}
-
-.premium-card-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 9px;
-}
-
-.premium-card-heading h3 {
-  font-size: 12px;
-}
-
-.premium-card-heading span {
-  color: var(--green);
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-
-.premium-muted {
-  margin: 11px 0;
-  color: var(--muted);
-  font-size: 9px;
-  line-height: 1.7;
-}
-
-/* COMPOSITION RING */
-.composition-visual {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 16px;
-}
-
-.composition-ring {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 135px;
-  height: 135px;
-  border-radius: 50%;
-  background: conic-gradient(#20364b 0deg 360deg);
-}
-
-.composition-ring::before {
-  content: "";
-  position: absolute;
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  background: #0d1b2a;
-}
-
-.ring-center {
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-
-.ring-center strong {
-  color: var(--green);
-  font-size: 22px;
-}
-
-.ring-center small {
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-
-.composition-legend {
-  display: grid;
-  gap: 11px;
-  min-width: 90px;
-}
-
-.legend-item {
-  display: grid;
-  grid-template-columns: 9px 15px 1fr;
-  gap: 7px;
-  align-items: center;
-  color: #c8d9e8;
-  font-size: 10px;
-}
-
-.legend-item strong {
-  color: var(--text);
-  text-align: right;
-}
-
-.legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-/* QUALITY STATISTICS */
-.premium-stat {
-  margin-top: 15px;
-}
-
-.premium-stat-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: .8px;
-}
-
-.premium-stat-value {
-  margin: 7px 0;
-  color: var(--green);
-  font-size: 17px;
-  font-weight: 750;
-}
-
-.premium-progress {
-  height: 7px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #1d3348;
-}
-
-.premium-progress-fill {
-  width: 0;
-  height: 100%;
-  border-radius: 20px;
-  background: linear-gradient(90deg, var(--cyan), var(--green));
-  transition: width .5s ease;
-}
-
-/* DNA SEQUENCE MAP */
-.sequence-map {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 5px;
-  margin-top: 14px;
-}
-
-.sequence-map-cell {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 5px;
-  font: 10px Consolas, monospace;
-  background: #172c40;
-}
-
-.map-A { color: #42e6b0; background: #42e6b01a; }
-.map-T { color: #53aaff; background: #53aaff1a; }
-.map-G { color: #a88aff; background: #a88aff1a; }
-.map-C { color: #ffbd69; background: #ffbd691a; }
-
-.sequence-map-note {
-  margin-top: 11px;
-  color: var(--muted);
-  font-size: 8px;
-  line-height: 1.6;
-}
-
-/* RESEARCH SUMMARY */
-.research-summary {
-  margin-top: 13px;
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #091827;
-  color: #b9cce0;
-  font-size: 10px;
-  line-height: 2;
-}
-
-.research-summary strong {
-  color: var(--green);
-}
-
-/* INPUTS AND RESULTS */
-textarea,
-input,
-select {
-  background: #081522;
-  border-color: #29435d;
-}
-
-.result {
-  background: #081522;
-  border-color: #20384e;
-}
-
-.btn {
-  border-radius: 7px;
-  padding: 10px 13px;
-}
-
-/* SIDEBAR */
-.sidebar {
-  background: linear-gradient(180deg, #0a1727, #07111e);
-  border-right-color: #1c344b;
-}
-
-.brand-name {
-  letter-spacing: 1.8px;
-}
-
-.nav a {
-  border-radius: 8px;
-  padding: 10px 11px;
-}
-
-.nav a:hover,
-.nav a.active {
-  background: #12302d;
-  border-color: #28564d;
-}
-
-/* TABLE */
-th {
-  background: #102137;
-}
-
-tr:hover td {
-  background: #12263a;
-}
-
-/* RESPONSIVE */
-@media (max-width: 1100px) {
-  .premium-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 850px) {
-  .main {
-    padding: 18px;
-  }
-
-  .hero {
-    min-height: 150px;
-  }
-
-  .helix {
-    width: 90px;
-    font-size: 65px;
-  }
-}
-
-@media (max-width: 650px) {
-  .premium-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .premium-card {
-    padding: 15px;
-  }
-
-  .hero {
-    padding: 19px;
-  }
-
-  .helix {
-    display: none;
-  }
-}
-
-/* ==========================================
-   GENEWEAVER PROFESSIONAL EDITION
-   PREMIUM DASHBOARD UPGRADE
-   Existing HTML and JavaScript preserved
-========================================== */
-
-:root {
-  --bg: #050c17;
-  --panel: #0d1b2d;
-  --panel2: #11243a;
-  --line: #1e3852;
-  --green: #49e8b5;
-  --cyan: #49c9f0;
-  --violet: #ae96ff;
-  --muted: #91a7bd;
-}
-
-/* GLOBAL POLISH */
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #29445e #081522;
+  --bg: #071321;
+  --sidebar: #091827;
+  --surface: #102235;
+  --surface2: #142a40;
+  --surface3: #1a354d;
+  --line: #29435a;
+  --text: #edf6fc;
+  --muted: #91a8bc;
+  --green: #55e6bd;
+  --cyan: #62d5f3;
+  --purple: #b5a2ff;
+  --amber: #ffca80;
+  --red: #ff8094;
+  --radius: 16px;
+  --shadow: 0 16px 40px #00000035;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 30px;
 }
 
 body {
   background:
-    radial-gradient(ellipse at 80% 0%, #153a5030, transparent 40%),
-    radial-gradient(ellipse at 0% 70%, #123b3420, transparent 35%),
+    radial-gradient(ellipse at 85% 5%, #164a6030, transparent 38%),
+    radial-gradient(ellipse at 15% 65%, #173b4c16, transparent 40%),
     var(--bg);
   letter-spacing: .1px;
 }
 
 ::selection {
-  background: #43e6b555;
-  color: white;
+  background: #55e6bd55;
+  color: #ffffff;
 }
 
-/* SIDEBAR */
-
+/* Sidebar refinement */
 .sidebar {
-  background: linear-gradient(180deg, #0b192a, #07111e);
-  box-shadow: 8px 0 35px #00000015;
+  background: linear-gradient(180deg, #0c1d30 0%, #081522 100%);
+  border-right: 1px solid #29445b;
+  box-shadow: 8px 0 35px #00000018;
+}
+
+.brand {
+  padding-bottom: 30px;
 }
 
 .brand-icon {
-  box-shadow:
-    0 0 20px #42e6b044,
-    inset 0 0 12px #ffffff20;
+  border-radius: 15px;
+  box-shadow: 0 0 28px #55e6bd30;
+}
+
+.nav-label {
+  color: #7894aa;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
 .nav a {
-  position: relative;
-  overflow: hidden;
-  transition: all .25s ease;
+  min-height: 41px;
+  border-radius: 10px;
+  font-size: 11px;
+  transition: background .2s ease, border-color .2s ease,
+              color .2s ease, transform .2s ease;
 }
 
 .nav a:hover {
-  transform: translateX(3px);
-  background: #16352f;
+  background: #183249;
+  border-color: #294a60;
 }
 
 .nav a.active {
   color: var(--green);
-  background: linear-gradient(90deg, #173d35, #102a2a);
-  border-color: #326958;
+  background: linear-gradient(100deg, #153c3b, #112b37);
+  border-color: #32695f;
+  box-shadow: inset 0 0 18px #55e6bd0b;
 }
 
-.nav a.active::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 20%;
-  width: 3px;
-  height: 60%;
-  border-radius: 5px;
-  background: var(--green);
+.sidebar-bottom {
+  background: linear-gradient(145deg, #132b40, #0e2032);
+  border-color: #2b465d;
+  border-radius: 13px;
+  padding: 16px;
 }
 
-/* HEADER */
+/* Main workspace */
+.main {
+  padding: 28px 34px 55px;
+}
 
 .topbar {
-  padding-bottom: 18px;
-  border-bottom: 1px solid #263c50;
+  border-bottom-color: #29445a;
+  padding-bottom: 22px;
+  margin-bottom: 27px;
 }
 
 .topbar h1 {
-  font-size: clamp(19px, 2vw, 25px);
-  font-weight: 800;
-  letter-spacing: -.7px;
-}
-
-.top-pill {
-  background: #102237;
-  border-color: #29445d;
-  transition: .2s ease;
-}
-
-.top-pill:hover {
-  border-color: var(--cyan);
-}
-
-/* HERO */
-
-.hero {
-  min-height: 185px;
-  border: 1px solid #2a5867;
-  background:
-    radial-gradient(circle at 82% 40%, #42e6b02c, transparent 25%),
-    radial-gradient(circle at 65% 0%, #3c8acb20, transparent 40%),
-    linear-gradient(115deg, #102c3c, #0e1d32 75%);
-  box-shadow: 0 15px 45px #00000020;
-}
-
-.hero h2 {
-  font-weight: 850;
-  letter-spacing: -1.5px;
-}
-
-.hero h2 em {
-  color: var(--green);
-  text-shadow: 0 0 24px #43e8b540;
-}
-
-.tag {
-  border-color: #ffffff25;
-  background: #ffffff0d;
-  transition: .2s ease;
-}
-
-.tag:hover {
-  border-color: var(--green);
-  background: #43e8b515;
-}
-
-/* METRIC CARDS */
-
-.metrics {
-  gap: 14px;
-}
-
-.metric {
-  min-height: 140px;
-  border: 1px solid #203c55;
-  background:
-    linear-gradient(145deg, #142a41, #0c1a2b);
-  box-shadow: 0 8px 25px #00000016;
-  transition: transform .25s, border-color .25s,
-              box-shadow .25s;
-}
-
-.metric:hover {
-  transform: translateY(-5px);
-  border-color: #3e8a89;
-  box-shadow: 0 14px 32px #00000030;
-}
-
-.metric-value {
-  font-size: clamp(22px, 2vw, 29px);
-  font-weight: 850;
   letter-spacing: -.8px;
 }
 
-.metric-icon {
-  filter: drop-shadow(0 0 7px currentColor);
+.breadcrumb {
+  color: #7f9ab0;
+  letter-spacing: 2px;
 }
 
-/* COMMAND CENTER */
-
-.command-center {
-  border-color: #2c566b;
-  box-shadow: 0 12px 35px #00000020;
+.top-pill {
+  border: 1px solid #304d63;
+  background: #10263a;
+  border-radius: 30px;
+  padding: 9px 14px;
 }
 
-.command-card {
-  border-color: #29445b;
-  background: linear-gradient(145deg, #10243a, #091725);
-  transition: .25s ease;
-}
-
-.command-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--cyan);
-  box-shadow: 0 10px 28px #42d6ed18;
-}
-
-.command-number {
-  font-weight: 850;
-  text-shadow: 0 0 18px #42d6ed25;
-}
-
-/* ANALYTICS CARDS */
-
-.panel,
-.premium-card {
-  position: relative;
+/* Overview and hero */
+.hero {
+  border: 1px solid #31536a;
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 85% 15%, #2c8c8240, transparent 42%),
+    linear-gradient(120deg, #142f43, #102235 62%, #102c3a);
+  box-shadow: 0 18px 50px #00000025;
   overflow: hidden;
-  border: 1px solid #223d56;
-  background: linear-gradient(145deg, #11243a, #0b192a);
-  box-shadow: 0 10px 28px #00000018;
-  transition: border-color .2s ease;
 }
 
-.panel:hover,
-.premium-card:hover {
-  border-color: #315671;
+.hero h2,
+.hero h1 {
+  letter-spacing: -1px;
 }
 
-.panel-title {
-  font-weight: 750;
+.hero-copy {
+  line-height: 1.8;
 }
 
-.panel-sub {
-  color: #94abc0;
+.hero-tags .tag {
+  border: 1px solid #3b6470;
+  background: #163b465c;
+  border-radius: 30px;
+  padding: 7px 12px;
 }
 
-/* PREMIUM GENOMIC INTELLIGENCE */
-
-.premium-grid {
+/* Metrics */
+.metrics {
   gap: 15px;
 }
 
-.premium-card {
-  padding: 19px;
-  border-radius: 14px;
-}
-
-.premium-card-heading h3 {
-  font-size: 13px;
-  font-weight: 750;
-}
-
-.composition-ring {
-  box-shadow: 0 0 25px #42e6b015;
-  transition: background .4s ease;
-}
-
-.ring-center strong {
-  font-size: 24px;
-}
-
-.sequence-map-cell {
-  border: 1px solid #ffffff08;
-  transition: transform .15s ease;
-}
-
-.sequence-map-cell:hover {
-  transform: scale(1.15);
-  border-color: currentColor;
-}
-
-/* BUTTONS */
-
-.btn {
-  min-height: 36px;
-  padding: 10px 15px;
-  border-radius: 8px;
-  font-weight: 800;
-  letter-spacing: .6px;
-  transition: transform .2s ease,
-              filter .2s ease,
+.metric {
+  border: 1px solid #2a465d;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #142b40, #0f2133);
+  box-shadow: 0 9px 25px #00000019;
+  transition: transform .2s ease, border-color .2s ease,
               box-shadow .2s ease;
 }
 
-.btn:hover {
+.metric:hover {
+  transform: translateY(-3px);
+  border-color: #477184;
+  box-shadow: 0 14px 30px #00000030;
+}
+
+.metric-value {
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-icon {
+  border-radius: 12px;
+}
+
+/* Advanced insights and premium cards */
+.command-center,
+.premium-intelligence {
+  border-radius: 19px;
+  border: 1px solid #2c4a60;
+  background: linear-gradient(145deg, #10273a, #0d1e30);
+  box-shadow: var(--shadow);
+}
+
+.command-card,
+.premium-card,
+.premium-stat {
+  border: 1px solid #2d4a60;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #172f45, #112538);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.command-card:hover,
+.premium-card:hover {
+  border-color: #4a7888;
   transform: translateY(-2px);
-  filter: brightness(1.1);
-  box-shadow: 0 6px 18px #00000030;
 }
 
-.btn:focus-visible,
-.nav a:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
+.research-summary {
+  border: 1px solid #37675f;
+  border-radius: 13px;
+  background: #12332f70;
+  line-height: 1.8;
 }
 
-/* INPUTS */
+/* Section headings */
+.section-head {
+  margin-top: 34px;
+  margin-bottom: 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #29445a;
+  gap: 12px;
+}
+
+.section-head h2 {
+  letter-spacing: -.35px;
+}
+
+.section-head span {
+  color: #85a3b8;
+  letter-spacing: 1.4px;
+}
+
+/* Analyzer and research panels */
+.columns {
+  gap: 18px;
+  align-items: stretch;
+}
+
+.panel {
+  min-width: 0;
+  border: 1px solid #2b485f;
+  border-radius: 17px;
+  background: linear-gradient(155deg, #142b40, #0e2032);
+  box-shadow: 0 12px 32px #00000022;
+  padding: 22px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.panel:hover {
+  border-color: #3b6175;
+  box-shadow: 0 15px 35px #00000030;
+}
+
+.panel-title {
+  color: #eff8ff;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: .1px;
+}
+
+.panel-sub {
+  color: #93aabd;
+  line-height: 1.7;
+  margin-top: 7px;
+}
+
+.field-label {
+  color: #9bb5c9;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  font-weight: 750;
+}
 
 textarea,
 input,
 select {
-  border: 1px solid #29445d;
-  border-radius: 9px;
-  background: #071522;
-  transition: border-color .2s, box-shadow .2s;
+  color: #eaf5fc;
+  background: #091b2b;
+  border: 1px solid #34536a;
+  border-radius: 11px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+textarea {
+  line-height: 1.8;
+}
+
+textarea:hover,
+input:hover,
+select:hover {
+  border-color: #4c8191;
 }
 
 textarea:focus,
 input:focus,
 select:focus {
   border-color: var(--cyan);
-  box-shadow: 0 0 0 3px #49c9f018;
+  box-shadow: 0 0 0 3px #62d5f31b;
+  outline: none;
 }
 
-/* RESULTS */
-
-.result {
+/* Buttons */
+.btn {
   border-radius: 10px;
-  line-height: 1.9;
+  font-weight: 750;
+  letter-spacing: .45px;
+  transition: transform .18s ease, filter .18s ease,
+              box-shadow .18s ease;
 }
 
-.result.good {
-  border-color: #286b53;
-  background: #0c2624;
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 20px #00000030;
 }
 
-.result.bad {
-  border-color: #754052;
-  background: #281722;
+.btn:active {
+  transform: translateY(0);
 }
 
-/* SYSTEM MONITOR */
-
-.system-chip {
-  background: linear-gradient(145deg, #10243a, #0b1929);
-  border-color: #29445b;
-  transition: .2s;
+/* Results and DNA visualization */
+.result {
+  border: 1px solid #2d4c61;
+  border-radius: 12px;
+  background: #0a1c2c;
+  line-height: 1.8;
 }
 
-.system-chip:hover {
-  border-color: var(--green);
+.sequence {
+  border: 1px solid #2d4c61;
+  border-radius: 12px;
+  background: #091a29;
+  line-height: 2;
+  overflow-wrap: anywhere;
 }
 
-.system-chip strong {
-  letter-spacing: .6px;
+.track {
+  background: #233d52;
+  border-radius: 30px;
+  overflow: hidden;
 }
 
-/* BENCHMARK CHART */
+.fill {
+  border-radius: 30px;
+  transition: width .5s ease;
+}
 
-.chart {
-  min-height: 195px;
-  gap: 15px;
+.stat-line {
+  border-bottom: 1px solid #294358;
+  padding: 11px 0;
+}
+
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Charts, tables and activity */
+.chart,
+.table-wrap,
+.log,
+.upload {
+  border: 1px solid #2b485f;
+  border-radius: 13px;
+  background: #0d2031;
 }
 
 .chart-bar {
-  background: linear-gradient(
-    0deg,
-    #168d86,
-    #42d6ed
-  );
-  box-shadow: 0 0 14px #42d6ed20;
-  transition: height .4s ease;
+  border-radius: 6px 6px 2px 2px;
 }
 
-/* TABLE */
-
 table {
-  border-spacing: 0;
+  border-collapse: collapse;
 }
 
 th {
-  position: sticky;
-  top: 0;
-  background: #11243a;
+  color: #a9c3d5;
+  background: #183147;
 }
 
 td,
 th {
-  padding: 13px 10px;
+  border-bottom: 1px solid #294358;
+  padding: 11px 13px;
 }
 
 tr:hover td {
-  background: #142b40;
+  background: #17304766;
 }
 
-/* ACTIVITY LOG */
-
-.log {
-  background: #06111e;
-  border-color: #203b54;
-  border-radius: 10px;
+/* System and status elements */
+.system-strip {
+  border: 1px solid #2c4a60;
+  border-radius: 14px;
+  background: #102538;
 }
 
-/* SECTION SPACING */
-
-section {
-  scroll-margin-top: 20px;
+.system-chip {
+  border: 1px solid #34576b;
+  border-radius: 30px;
+  background: #173448;
 }
 
-.section-head {
-  margin-top: 27px;
+/* Footer */
+.footer {
+  border-top: 1px solid #29445a;
+  color: #829caf;
+  padding-top: 20px;
+  margin-top: 35px;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 1150px) {
+/* Responsive refinement */
+@media (max-width: 1200px) {
   .main {
-    padding: 20px;
+    padding-left: 23px;
+    padding-right: 23px;
   }
 
-  .premium-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .panel {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .main {
+    margin-left: 220px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 }
 
@@ -1240,56 +1316,72 @@ section {
     position: relative;
     width: 100%;
     height: auto;
+    max-height: none;
+    padding: 14px;
+  }
+
+  .brand {
+    padding-bottom: 12px;
+  }
+
+  .sidebar-bottom {
+    margin-top: 12px;
   }
 
   .main {
     margin-left: 0;
-    padding: 17px 13px 35px;
+    padding: 18px 14px 35px;
   }
 
   .topbar {
-    flex-direction: column;
     align-items: flex-start;
+    flex-direction: column;
   }
 
-  .hero {
-    min-height: 150px;
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .premium-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .command-grid,
-  .system-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 430px) {
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .metric {
-    padding: 12px;
-  }
-
-  .metric-value {
-    font-size: 20px;
-  }
-
-  .command-grid,
-  .system-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h2 {
-    font-size: 27px;
+  .hero {
+    padding: 22px;
   }
 }
 
+@media (max-width: 430px) {
+  .main {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
 
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* END GENEWEAVER PREMIUM VISUAL UPGRADE */
 </style>
 </head>
 
@@ -1312,6 +1404,7 @@ section {
     <a href="#fasta"><span class="nav-icon">▤</span>FASTA explorer</a>
     <a href="#alignment"><span class="nav-icon">⇄</span>Alignment engine</a>
     <a href="#crispr"><span class="nav-icon">⌖</span>CRISPR investigation</a>
+
     <div class="nav-label">COMPUTE & ANALYTICS</div>
     <a href="#benchmark"><span class="nav-icon">▥</span>Performance lab</a>
     <a href="#monitor"><span class="nav-icon">◉</span>System monitor</a>
@@ -1328,208 +1421,153 @@ section {
 
 <main class="main">
 
-  <!-- TOP BAR -->
-  <header class="topbar">
-    <div>
-      <div class="breadcrumb">GENEWEAVER / RESEARCH WORKSPACE / OVERVIEW</div>
-      <h1>Genomic Intelligence Dashboard</h1>
-    </div>
-    <div class="top-actions">
-      <div class="top-pill"><span class="live-dot"></span>SYSTEM ONLINE</div>
-      <div class="top-pill">LOCAL RESEARCH ENGINE</div>
-      <div class="top-pill clock" id="liveClock">--:--:--</div>
-    </div>
-  </header>
+<header class="topbar">
+  <div>
+    <div class="breadcrumb">GENEWEAVER / RESEARCH WORKSPACE / OVERVIEW</div>
+    <h1>Genomic Intelligence Dashboard</h1>
+  </div>
+  <div class="top-actions">
+    <div class="top-pill"><span class="live-dot"></span>SYSTEM STATUS</div>
+    <div class="top-pill">RESEARCH ENGINE</div>
+    <div class="top-pill clock" id="liveClock">--:--:--</div>
+  </div>
+</header>
 
-  <!-- HERO -->
-  <section class="hero" id="overview">
-    <div class="hero-copy">
-      <div class="eyebrow">GENOMIC COMPUTING · RESEARCH INTELLIGENCE</div>
-      <h2>Explore the language<br>of <em>life itself.</em></h2>
-      <p>
-        An integrated computational genomics workbench for DNA sequence
-        analysis, nucleotide composition, sequence alignment, CRISPR
-        target-site investigation and performance benchmarking.
-      </p>
-      <div class="hero-tags">
-        <span class="tag">DNA ANALYSIS</span>
-        <span class="tag">SEQUENCE ALIGNMENT</span>
-        <span class="tag">CRISPR / CAS9</span>
-        <span class="tag">PYTHON ENGINE</span>
-      </div>
+<section class="hero" id="overview">
+  <div class="hero-copy">
+    <div class="eyebrow">GENOMIC COMPUTING · RESEARCH INTELLIGENCE</div>
+    <h2>Explore the language<br>of <em>life itself.</em></h2>
+    <p>
+      An integrated computational genomics workbench for DNA sequence
+      analysis, nucleotide composition, sequence alignment, CRISPR
+      target-site investigation and performance benchmarking.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">DNA ANALYSIS</span>
+      <span class="tag">SEQUENCE ALIGNMENT</span>
+      <span class="tag">CRISPR / CAS9</span>
+      <span class="tag">PYTHON ENGINE</span>
     </div>
-    <div class="helix" aria-hidden="true">⌬</div>
-  </section>
+  </div>
+  <div class="helix" aria-hidden="true">⌬</div>
+</section>
 
-  <!-- RESEARCH METRICS -->
-  <div class="section-head">
-    <h2>Research Intelligence</h2>
-    <span>LIVE ANALYSIS METRICS</span>
+<div class="section-head">
+  <h2>Research Intelligence</h2>
+  <span>LIVE ANALYSIS METRICS</span>
+</div>
+
+<section class="metrics">
+  <div class="metric">
+    <div class="metric-top">
+      <span class="metric-label">SEQUENCE LENGTH</span>
+      <span class="metric-icon">⌬</span>
+    </div>
+    <div class="metric-value" id="metricLength">0 bp</div>
+    <div class="metric-foot">Total nucleotide count</div>
   </div>
 
-  <section class="metrics">
-    <div class="metric">
-      <div class="metric-top">
-        <span class="metric-label">SEQUENCE LENGTH</span>
-        <span class="metric-icon">⌬</span>
-      </div>
-      <div class="metric-value" id="metricLength">0 bp</div>
-      <div class="metric-foot">Total nucleotide count</div>
+  <div class="metric metric-blue">
+    <div class="metric-top">
+      <span class="metric-label">GC CONTENT</span>
+      <span class="metric-icon">◉</span>
     </div>
+    <div class="metric-value" id="metricGC">0%</div>
+    <div class="metric-foot">Guanine + Cytosine ratio</div>
+  </div>
 
-    <div class="metric metric-blue">
-      <div class="metric-top">
-        <span class="metric-label">GC CONTENT</span>
-        <span class="metric-icon">◉</span>
-      </div>
-      <div class="metric-value" id="metricGC">0%</div>
-      <div class="metric-foot">Guanine + Cytosine ratio</div>
+  <div class="metric metric-purple">
+    <div class="metric-top">
+      <span class="metric-label">NGG PAM SITES</span>
+      <span class="metric-icon">⌖</span>
     </div>
+    <div class="metric-value" id="metricPAM">0</div>
+    <div class="metric-foot">SpCas9 target motifs</div>
+  </div>
 
-    <div class="metric metric-purple">
-      <div class="metric-top">
-        <span class="metric-label">NGG PAM SITES</span>
-        <span class="metric-icon">⌖</span>
-      </div>
-      <div class="metric-value" id="metricPAM">0</div>
-      <div class="metric-foot">SpCas9 target motifs</div>
+  <div class="metric metric-amber">
+    <div class="metric-top">
+      <span class="metric-label">ANALYSIS ENGINE</span>
+      <span class="metric-icon">⚙</span>
     </div>
+    <div class="metric-value" id="metricEngine">IDLE</div>
+    <div class="metric-foot">Python computational engine</div>
+  </div>
+</section>
 
-    <div class="metric metric-amber">
-      <div class="metric-top">
-        <span class="metric-label">ANALYSIS ENGINE</span>
-        <span class="metric-icon">⚙</span>
-      </div>
-      <div class="metric-value" id="metricEngine">IDLE</div>
-      <div class="metric-foot">Python computational engine</div>
+<section class="command-center" id="advancedInsights">
+  <div class="command-heading">
+    <h2>⌬ Bioinformatics Command Center</h2>
+    <span>ADVANCED SEQUENCE INTELLIGENCE</span>
+  </div>
+
+  <div class="command-grid">
+    <div class="command-card">
+      <small>GC SKEW</small>
+      <div class="command-number" id="advancedGCSkew">--</div>
+      <div class="command-description">(G - C) / (G + C)</div>
     </div>
-  </section>
-
-  <!-- NEW BIOINFORMATICS COMMAND CENTER -->
-  <section class="command-center" id="advancedInsights">
-    <div class="command-heading">
-      <h2>⌬ Bioinformatics Command Center</h2>
-      <span>ADVANCED SEQUENCE INTELLIGENCE</span>
+    <div class="command-card">
+      <small>AT / GC RATIO</small>
+      <div class="command-number" id="advancedATGC">--</div>
+      <div class="command-description">Base composition ratio</div>
     </div>
-
-    <div class="command-grid">
-      <div class="command-card">
-        <small>GC SKEW</small>
-        <div class="command-number" id="advancedGCSkew">--</div>
-        <div class="command-description">(G - C) / (G + C)</div>
-      </div>
-
-      <div class="command-card">
-        <small>AT / GC RATIO</small>
-        <div class="command-number" id="advancedATGC">--</div>
-        <div class="command-description">Base composition ratio</div>
-      </div>
-
-      <div class="command-card">
-        <small>3-MER DIVERSITY</small>
-        <div class="command-number" id="advancedComplexity">--</div>
-        <div class="command-description">Observed distinct 3-base patterns</div>
-      </div>
-
-      <div class="command-card">
-        <small>LONGEST REPEAT</small>
-        <div class="command-number" id="advancedRepeat">--</div>
-        <div class="command-description">Longest consecutive identical bases</div>
-      </div>
+    <div class="command-card">
+      <small>3-MER DIVERSITY</small>
+      <div class="command-number" id="advancedComplexity">--</div>
+      <div class="command-description">Observed distinct 3-base patterns</div>
     </div>
-
-    <div class="command-actions">
-      <button class="btn btn-cyan" onclick="copyDNASequence()">COPY DNA SEQUENCE</button>
-      <button class="btn btn-violet" onclick="downloadFASTA()">DOWNLOAD FASTA</button>
-      <button class="btn btn-dark" onclick="resetAdvancedInsights()">RESET INSIGHTS</button>
-    </div>
-  </section>
-
-  <!-- SYSTEM STRIP -->
-  <div class="system-strip">
-    <div class="system-chip">
-      FRONTEND
-      <strong>ONLINE</strong>
-    </div>
-    <div class="system-chip">
-      DNA ANALYSIS
-      <strong id="advancedAnalysisStatus">WAITING</strong>
-    </div>
-    <div class="system-chip">
-      FLASK API
-      <strong id="advancedAPIStatus">CHECKING</strong>
-    </div>
-    <div class="system-chip">
-      GPU ENGINE
-      <strong id="advancedGPUStatus">CHECKING</strong>
+    <div class="command-card">
+      <small>LONGEST REPEAT</small>
+      <div class="command-number" id="advancedRepeat">--</div>
+      <div class="command-description">Longest consecutive identical bases</div>
     </div>
   </div>
 
-<!-- =========================================
-     PREMIUM GENOMIC INTELLIGENCE
-========================================= -->
+  <div class="command-actions">
+    <button class="btn btn-cyan" onclick="copyDNASequence()">COPY DNA SEQUENCE</button>
+    <button class="btn btn-violet" onclick="downloadFASTA()">DOWNLOAD FASTA</button>
+    <button class="btn btn-dark" onclick="resetAdvancedInsights()">RESET INSIGHTS</button>
+  </div>
+</section>
+
+<div class="system-strip">
+  <div class="system-chip">FRONTEND<strong>ONLINE</strong></div>
+  <div class="system-chip">DNA ANALYSIS<strong id="advancedAnalysisStatus">WAITING</strong></div>
+  <div class="system-chip">FLASK API<strong id="advancedAPIStatus">CHECKING</strong></div>
+  <div class="system-chip">GPU ENGINE<strong id="advancedGPUStatus">CHECKING</strong></div>
+</div>
 
 <section class="premium-intelligence" id="genomicIntelligence">
-
   <div class="section-head">
     <h2>Genomic Intelligence Analytics</h2>
     <span>LIVE SEQUENCE VISUALIZATION</span>
   </div>
 
   <div class="premium-grid">
-
-    <!-- NUCLEOTIDE DISTRIBUTION -->
     <div class="premium-card">
       <div class="premium-card-heading">
         <h3>Nucleotide Distribution</h3>
         <span>COMPOSITION</span>
       </div>
-
-      <p class="premium-muted">
-        Proportional distribution of DNA nucleotides.
-      </p>
+      <p class="premium-muted">Proportional distribution of DNA nucleotides.</p>
 
       <div class="composition-visual">
-
         <div class="composition-ring" id="premiumCompositionRing">
           <div class="ring-center">
             <strong id="premiumGC">0%</strong>
             <small>GC CONTENT</small>
           </div>
         </div>
-
         <div class="composition-legend">
-
-          <div class="legend-item">
-            <span class="legend-dot" style="background:#42e6b0"></span>
-            A
-            <strong id="premiumA">0%</strong>
-          </div>
-
-          <div class="legend-item">
-            <span class="legend-dot" style="background:#53aaff"></span>
-            T
-            <strong id="premiumT">0%</strong>
-          </div>
-
-          <div class="legend-item">
-            <span class="legend-dot" style="background:#a88aff"></span>
-            G
-            <strong id="premiumG">0%</strong>
-          </div>
-
-          <div class="legend-item">
-            <span class="legend-dot" style="background:#ffbd69"></span>
-            C
-            <strong id="premiumC">0%</strong>
-          </div>
-
+          <div class="legend-item"><span class="legend-dot" style="background:#48e0b0"></span>A<strong id="premiumA">0%</strong></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#52c9ec"></span>T<strong id="premiumT">0%</strong></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ad96ff"></span>G<strong id="premiumG">0%</strong></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#f5bd70"></span>C<strong id="premiumC">0%</strong></div>
         </div>
-
       </div>
     </div>
 
-    <!-- SEQUENCE QUALITY -->
     <div class="premium-card">
       <div class="premium-card-heading">
         <h3>Sequence Statistics</h3>
@@ -1537,454 +1575,317 @@ section {
       </div>
 
       <div class="premium-stat">
-        <div class="premium-stat-top">
-          <span>GC CONTENT</span>
-          <span id="premiumGCLabel">0%</span>
-        </div>
+        <div class="premium-stat-top"><span>GC CONTENT</span><span id="premiumGCLabel">0%</span></div>
         <div class="premium-stat-value" id="premiumGCValue">0%</div>
-        <div class="premium-progress">
-          <div class="premium-progress-fill" id="premiumGCBar"></div>
-        </div>
+        <div class="premium-progress"><div class="premium-progress-fill" id="premiumGCBar"></div></div>
       </div>
 
       <div class="premium-stat">
-        <div class="premium-stat-top">
-          <span>AT CONTENT</span>
-          <span id="premiumATLabel">0%</span>
-        </div>
+        <div class="premium-stat-top"><span>AT CONTENT</span><span id="premiumATLabel">0%</span></div>
         <div class="premium-stat-value" id="premiumATValue">0%</div>
-        <div class="premium-progress">
-          <div class="premium-progress-fill" id="premiumATBar"></div>
-        </div>
+        <div class="premium-progress"><div class="premium-progress-fill" id="premiumATBar"></div></div>
       </div>
 
       <div class="premium-stat">
-        <div class="premium-stat-top">
-          <span>SEQUENCE LENGTH</span>
-          <span>NUCLEOTIDES</span>
-        </div>
+        <div class="premium-stat-top"><span>SEQUENCE LENGTH</span><span>NUCLEOTIDES</span></div>
         <div class="premium-stat-value" id="premiumLength">0 bp</div>
       </div>
     </div>
 
-    <!-- SEQUENCE MAP -->
     <div class="premium-card">
       <div class="premium-card-heading">
         <h3>DNA Sequence Map</h3>
         <span>BASE TRACK</span>
       </div>
-
-      <p class="premium-muted">
-        First 100 nucleotide positions displayed as a color-coded sequence map.
-      </p>
-
+      <p class="premium-muted">First 100 nucleotide positions displayed as a color-coded sequence map.</p>
       <div class="sequence-map" id="premiumSequenceMap">
-        <div class="sequence-map-note">
-          Load and analyze a DNA sequence to generate the map.
-        </div>
+        <div class="sequence-map-note">Load and analyze a DNA sequence to generate the map.</div>
       </div>
-
-      <div class="sequence-map-note" id="premiumMapInfo">
-        Awaiting sequence data.
-      </div>
+      <div class="sequence-map-note" id="premiumMapInfo">Awaiting sequence data.</div>
     </div>
-
   </div>
 
   <div class="research-summary" id="premiumResearchSummary">
-    <strong>RESEARCH SUMMARY</strong>
-    <br>
-    No sequence has been analyzed yet. Submit a DNA sequence to generate
-    genomic intelligence statistics.
+    <strong>RESEARCH SUMMARY</strong><br>
+    No sequence has been analyzed yet. Submit a DNA sequence to generate genomic intelligence statistics.
   </div>
-
 </section>
 
+<!-- DNA ANALYZER -->
+<section id="analyzer">
+  <div class="section-head">
+    <h2>01 / DNA Sequence Analyzer</h2>
+    <span>NUCLEOTIDE COMPOSITION & VALIDATION</span>
+  </div>
 
-  <!-- DNA ANALYZER -->
-  <section id="analyzer">
-    <div class="section-head">
-      <h2>01 / DNA Sequence Analyzer</h2>
-      <span>NUCLEOTIDE COMPOSITION & VALIDATION</span>
-    </div>
-
-    <div class="columns">
-      <div class="panel">
-        <div class="panel-title">Sequence Input</div>
-        <div class="panel-sub">
-          Enter a DNA sequence using A, T, G and C, or load the sample sequence.
-        </div>
-
-        <label class="field-label" for="dnaSequence">DNA SEQUENCE</label>
-        <textarea id="dnaSequence" spellcheck="false"
-          placeholder="Enter DNA sequence here..."></textarea>
-
-        <div>
-          <button class="btn" id="analyzeBtn" onclick="analyzeDNA()">▶ ANALYZE SEQUENCE</button>
-          <button class="btn btn-cyan" id="loadSample" onclick="loadSample()">LOAD SAMPLE</button>
-          <button class="btn btn-dark" id="clearSequence" onclick="clearSequence()">CLEAR</button>
-          <button class="btn btn-violet" id="exportAnalysis" onclick="exportAnalysis()">EXPORT CSV</button>
-        </div>
-
-        <div class="result" id="analysisResult">
-          Waiting for DNA sequence input...
-        </div>
-
-        <div class="section-head">
-          <h2>Sequence Visualization</h2>
-          <span>BASE-COLORED PREVIEW</span>
-        </div>
-        <div class="sequence" id="sequencePreview">
-          Sequence preview will appear here after analysis.
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">Nucleotide Composition</div>
-        <div class="panel-sub">
-          Distribution of the four DNA nucleotide bases.
-        </div>
-
-        <div class="bars">
-          <div class="bar-row">
-            <strong class="base-A">A</strong>
-            <div class="track"><div class="fill fill-a" id="barA"></div></div>
-            <span id="countA">0%</span>
-          </div>
-          <div class="bar-row">
-            <strong class="base-T">T</strong>
-            <div class="track"><div class="fill fill-t" id="barT"></div></div>
-            <span id="countT">0%</span>
-          </div>
-          <div class="bar-row">
-            <strong class="base-G">G</strong>
-            <div class="track"><div class="fill fill-g" id="barG"></div></div>
-            <span id="countG">0%</span>
-          </div>
-          <div class="bar-row">
-            <strong class="base-C">C</strong>
-            <div class="track"><div class="fill fill-c" id="barC"></div></div>
-            <span id="countC">0%</span>
-          </div>
-        </div>
-
-        <div class="result" id="compositionInfo">
-          Base composition statistics will appear here.
-        </div>
-
-        <div class="stat-line">
-          <span>Validation status</span>
-          <span class="stat-value" id="validationStatus">Waiting</span>
-        </div>
-        <div class="stat-line">
-          <span>Sequence length</span>
-          <span class="stat-value" id="sequenceLengthDetail">0 bp</span>
-        </div>
-        <div class="stat-line">
-          <span>GC content</span>
-          <span class="stat-value" id="gcDetail">0%</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEQUENCE TOOLS -->
-  <section id="sequence-tools">
-    <div class="section-head">
-      <h2>02 / Sequence Utility Lab</h2>
-      <span>SEQUENCE TRANSFORMATIONS</span>
-    </div>
-
-    <div class="columns">
-      <div class="panel">
-        <div class="panel-title">Reverse Complement Generator</div>
-        <div class="panel-sub">
-          Generate the reverse complement of the currently entered DNA sequence.
-        </div>
-        <button class="btn btn-cyan" onclick="generateReverseComplement()">
-          GENERATE REVERSE COMPLEMENT
-        </button>
-        <div class="result" id="reverseComplementResult">
-          Reverse complement will appear here.
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">DNA Motif Search</div>
-        <div class="panel-sub">
-          Search for a specific nucleotide pattern inside the entered sequence.
-        </div>
-        <label class="field-label" for="motifInput">SEARCH MOTIF</label>
-        <input id="motifInput" type="text" placeholder="Example: ATG">
-        <button class="btn btn-violet" onclick="searchMotif()">SEARCH MOTIF</button>
-        <div class="result" id="motifResult">
-          Motif search results will appear here.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FASTA EXPLORER -->
-  <section id="fasta">
-    <div class="section-head">
-      <h2>03 / FASTA File Explorer</h2>
-      <span>FILE-BASED SEQUENCE PROCESSING</span>
-    </div>
-
+  <div class="columns">
     <div class="panel">
-      <div class="panel-title">Upload FASTA Dataset</div>
-      <div class="panel-sub">
-        Upload a FASTA file for backend processing and sequence inspection.
-      </div>
+      <div class="panel-title">Sequence Input</div>
+      <div class="panel-sub">Enter a DNA sequence using A, T, G and C, or load the sample sequence.</div>
 
-      <div class="upload">
-        <div class="upload-icon">⇧</div>
-        <strong>FASTA DATASET UPLOAD</strong>
-        <p style="margin-top:7px">Select a .fasta or .fa file from your computer.</p>
-        <input type="file" id="fastaFile" accept=".fasta,.fa,.fna,.txt">
-      </div>
+      <label class="field-label" for="dnaSequence">DNA SEQUENCE</label>
+      <textarea id="dnaSequence" spellcheck="false" placeholder="Enter DNA sequence here..."></textarea>
 
-      <button class="btn btn-cyan" onclick="processFASTA()">PROCESS FASTA FILE</button>
-      <div class="result" id="fastaResult">
-        FASTA processing results will appear here.
-      </div>
-    </div>
-  </section>
+      <button class="btn" id="analyzeBtn" onclick="analyzeDNA()">▶ ANALYZE SEQUENCE</button>
+      <button class="btn btn-cyan" id="loadSample" onclick="loadSample()">LOAD SAMPLE</button>
+      <button class="btn btn-dark" id="clearSequence" onclick="clearSequence()">CLEAR</button>
+      <button class="btn btn-violet" id="exportAnalysis" onclick="exportAnalysis()">EXPORT CSV</button>
 
-  <!-- ALIGNMENT -->
-  <section id="alignment">
-    <div class="section-head">
-      <h2>04 / Sequence Alignment Engine</h2>
-      <span>PAIRWISE SEQUENCE COMPARISON</span>
-    </div>
-
-    <div class="columns">
-      <div class="panel">
-        <div class="panel-title">Alignment Configuration</div>
-        <div class="panel-sub">
-          Compare two DNA sequences using the available backend alignment engines.
-        </div>
-
-        <label class="field-label" for="sequence1">SEQUENCE 1</label>
-        <textarea id="sequence1" spellcheck="false"
-          placeholder="Enter first DNA sequence..."></textarea>
-
-        <label class="field-label" for="sequence2">SEQUENCE 2</label>
-        <textarea id="sequence2" spellcheck="false"
-          placeholder="Enter second DNA sequence..."></textarea>
-
-        
-<label class="field-label" for="alignmentMethod">COMPUTE METHOD</label>
-<select id="alignmentMethod">
-  <option value="cpu" selected>CPU Alignment (Recommended)</option>
-  <option value="gpu">GPU Alignment (Local GPU Required)</option>
-</select>
-
-
-        <button class="btn" onclick="runAlignment()">RUN ALIGNMENT</button>
-        <div class="result" id="gpuAlignmentStatus">
-          Alignment engine waiting.
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">Alignment Results</div>
-        <div class="panel-sub">
-          Backend alignment output and sequence comparison information.
-        </div>
-        <div class="result" id="alignmentResult">
-          Alignment results will appear here after processing.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CRISPR -->
-  <section id="crispr">
-    <div class="section-head">
-      <h2>05 / CRISPR Target-Site Investigation</h2>
-      <span>SPCAS9 / NGG MOTIF DETECTION</span>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <div>
-          <div class="panel-title">SpCas9 Target-Site Explorer</div>
-          <div class="panel-sub">
-            Inspect NGG PAM motifs detected during DNA sequence analysis.
-          </div>
-        </div>
-        <span class="top-pill">SPCAS9 · NGG</span>
-      </div>
-
-      <div class="stat-line">
-        <span>PAM detection status</span>
-        <span class="stat-value" id="pamStatus">Waiting for analysis</span>
-      </div>
+      <div class="result" id="analysisResult">Waiting for DNA sequence input...</div>
 
       <div class="section-head">
-        <h2>Detected PAM Sites</h2>
-        <span>BACKEND ANALYSIS RESULTS</span>
+        <h2>Sequence Visualization</h2>
+        <span>BASE-COLORED PREVIEW</span>
       </div>
-
-      <div class="pam-list" id="pamResults">
-        <div class="result">
-          Run DNA analysis to inspect detected NGG PAM sites.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BENCHMARK -->
-  <section id="benchmark">
-    <div class="section-head">
-      <h2>06 / Computational Performance Lab</h2>
-      <span>ENGINE BENCHMARKING</span>
-    </div>
-
-    <div class="columns">
-      <div class="panel">
-        <div class="panel-title">Benchmark Execution</div>
-        <div class="panel-sub">
-          Run the backend benchmark and inspect the reported engine performance.
-        </div>
-
-        <button class="btn btn-cyan" onclick="runBenchmark()">RUN BENCHMARK</button>
-
-        <div class="stat-line">
-          <span>Throughput</span>
-          <span class="stat-value" id="benchThroughput">--</span>
-        </div>
-        <div class="stat-line">
-          <span>Latency</span>
-          <span class="stat-value" id="benchLatency">--</span>
-        </div>
-        <div class="stat-line">
-          <span>Execution duration</span>
-          <span class="stat-value" id="benchTime">--</span>
-        </div>
-        <div class="stat-line">
-          <span>Benchmark status</span>
-          <span class="stat-value" id="benchStatus">Not started</span>
-        </div>
-
-        <div class="result" id="benchmarkResult">
-          Benchmark results will appear here.
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">Performance History</div>
-        <div class="panel-sub">
-          Visual comparison of benchmark runs during this browser session.
-        </div>
-        <div class="chart" id="benchmarkChart">
-          <div class="chart-col">
-            <div class="chart-bar" style="height:3px"></div>
-            <small>RUNS</small>
-          </div>
-        </div>
-        <div class="chart-note">
-          Chart values are populated from benchmark responses.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SYSTEM MONITOR -->
-  <section id="monitor">
-    <div class="section-head">
-      <h2>07 / System Operations Monitor</h2>
-      <span>BACKEND & COMPUTE STATUS</span>
+      <div class="sequence" id="sequencePreview">Sequence preview will appear here after analysis.</div>
     </div>
 
     <div class="panel">
-      <div class="panel-title">Engine Health Monitor</div>
-      <div class="panel-sub">
-        Check the Flask backend and available GPU status.
+      <div class="panel-title">Nucleotide Composition</div>
+      <div class="panel-sub">Distribution of the four DNA nucleotide bases.</div>
+
+      <div class="bars">
+        <div class="bar-row"><strong class="base-A">A</strong><div class="track"><div class="fill fill-a" id="barA"></div></div><span id="countA">0%</span></div>
+        <div class="bar-row"><strong class="base-T">T</strong><div class="track"><div class="fill fill-t" id="barT"></div></div><span id="countT">0%</span></div>
+        <div class="bar-row"><strong class="base-G">G</strong><div class="track"><div class="fill fill-g" id="barG"></div></div><span id="countG">0%</span></div>
+        <div class="bar-row"><strong class="base-C">C</strong><div class="track"><div class="fill fill-c" id="barC"></div></div><span id="countC">0%</span></div>
       </div>
 
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-label">BACKEND</div>
-          <div class="metric-value" id="backendStatus">CHECKING</div>
-          <div class="metric-foot">Flask service health</div>
-        </div>
-
-        <div class="metric metric-blue">
-          <div class="metric-label">API CONNECTION</div>
-          <div class="metric-value" id="apiStatus">CHECKING</div>
-          <div class="metric-foot">API response status</div>
-        </div>
-
-        <div class="metric metric-purple">
-          <div class="metric-label">GPU ENGINE</div>
-          <div class="metric-value" id="gpuStatus">CHECKING</div>
-          <div class="metric-foot">Compute availability</div>
-        </div>
-
-        <div class="metric metric-amber">
-          <div class="metric-label">FRONTEND</div>
-          <div class="metric-value">ONLINE</div>
-          <div class="metric-foot">Dashboard interface</div>
-        </div>
-      </div>
-
-      <button class="btn btn-cyan" onclick="checkSystem()">CHECK SYSTEM STATUS</button>
-
-      <div class="section-head">
-        <h2>Activity Log</h2>
-        <span>SESSION EVENTS</span>
-      </div>
-      <div class="log" id="activityLog">
-        GeneWeaver workspace initialized.
-      </div>
+      <div class="result" id="compositionInfo">Base composition statistics will appear here.</div>
+      <div class="stat-line"><span>Validation status</span><span class="stat-value" id="validationStatus">Waiting</span></div>
+      <div class="stat-line"><span>Sequence length</span><span class="stat-value" id="sequenceLengthDetail">0 bp</span></div>
+      <div class="stat-line"><span>GC content</span><span class="stat-value" id="gcDetail">0%</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- RESEARCH REGISTRY -->
-  <section id="registry">
-    <div class="section-head">
-      <h2>08 / Research Sequence Registry</h2>
-      <span>SESSION ANALYSIS RECORDS</span>
+<!-- SEQUENCE TOOLS -->
+<section id="sequence-tools">
+  <div class="section-head">
+    <h2>02 / Sequence Utility Lab</h2>
+    <span>SEQUENCE TRANSFORMATIONS</span>
+  </div>
+
+  <div class="columns">
+    <div class="panel">
+      <div class="panel-title">Reverse Complement Generator</div>
+      <div class="panel-sub">Generate the reverse complement of the currently entered DNA sequence.</div>
+      <button class="btn btn-cyan" onclick="generateReverseComplement()">GENERATE REVERSE COMPLEMENT</button>
+      <div class="result" id="reverseComplementResult">Reverse complement will appear here.</div>
     </div>
 
     <div class="panel">
-      <div class="panel-title">Sequence Analysis History</div>
-      <div class="panel-sub">
-        Records of sequence analyses performed during the current browser session.
-      </div>
+      <div class="panel-title">DNA Motif Search</div>
+      <div class="panel-sub">Search for a specific nucleotide pattern inside the entered sequence.</div>
+      <label class="field-label" for="motifInput">SEARCH MOTIF</label>
+      <input id="motifInput" type="text" placeholder="Example: ATG">
+      <button class="btn btn-violet" onclick="searchMotif()">SEARCH MOTIF</button>
+      <div class="result" id="motifResult">Motif search results will appear here.</div>
+    </div>
+  </div>
+</section>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>RECORD</th>
-              <th>SEQUENCE LENGTH</th>
-              <th>GC CONTENT</th>
-              <th>PAM SITES</th>
-              <th>STATUS</th>
-              <th>TIME</th>
-            </tr>
-          </thead>
-          <tbody id="registryRows">
-            <tr>
-              <td colspan="6">No sequence analyses recorded yet.</td>
-            </tr>
-          </tbody>
-        </table>
+<!-- FASTA -->
+<section id="fasta">
+  <div class="section-head">
+    <h2>03 / FASTA File Explorer</h2>
+    <span>FILE-BASED SEQUENCE PROCESSING</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Upload FASTA Dataset</div>
+    <div class="panel-sub">Upload a FASTA file for backend processing and sequence inspection.</div>
+
+    <div class="upload">
+      <div class="upload-icon">⇧</div>
+      <strong>FASTA DATASET UPLOAD</strong>
+      <p style="margin-top:7px">Select a .fasta or .fa file from your computer.</p>
+      <input type="file" id="fastaFile" accept=".fasta,.fa,.fna,.txt">
+    </div>
+
+    <button class="btn btn-cyan" onclick="processFASTA()">PROCESS FASTA FILE</button>
+    <div class="result" id="fastaResult">FASTA processing results will appear here.</div>
+  </div>
+</section>
+
+<!-- ALIGNMENT -->
+<section id="alignment">
+  <div class="section-head">
+    <h2>04 / Sequence Alignment Engine</h2>
+    <span>PAIRWISE SEQUENCE COMPARISON</span>
+  </div>
+
+  <div class="columns">
+    <div class="panel">
+      <div class="panel-title">Alignment Configuration</div>
+      <div class="panel-sub">Compare two DNA sequences using the available backend alignment engine.</div>
+
+      <label class="field-label" for="sequence1">SEQUENCE 1</label>
+      <textarea id="sequence1" spellcheck="false" placeholder="Enter first DNA sequence..."></textarea>
+
+      <label class="field-label" for="sequence2">SEQUENCE 2</label>
+      <textarea id="sequence2" spellcheck="false" placeholder="Enter second DNA sequence..."></textarea>
+
+      <label class="field-label" for="alignmentMethod">COMPUTE METHOD</label>
+      <select id="alignmentMethod">
+        <option value="cpu" selected>CPU Alignment (Recommended)</option>
+        <option value="gpu">GPU Alignment (Local GPU Required)</option>
+      </select>
+
+      <button class="btn" onclick="runAlignment()">RUN ALIGNMENT</button>
+      <div class="result" id="gpuAlignmentStatus">Alignment engine waiting.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Alignment Results</div>
+      <div class="panel-sub">Backend alignment output and sequence comparison information.</div>
+      <div class="result" id="alignmentResult">Alignment results will appear here after processing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CRISPR -->
+<section id="crispr">
+  <div class="section-head">
+    <h2>05 / CRISPR Target-Site Investigation</h2>
+    <span>SPCAS9 / NGG MOTIF DETECTION</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <div class="panel-title">SpCas9 Target-Site Explorer</div>
+        <div class="panel-sub">Inspect NGG PAM motifs detected during DNA sequence analysis.</div>
+      </div>
+      <span class="top-pill">SPCAS9 · NGG</span>
+    </div>
+
+    <div class="stat-line"><span>PAM detection status</span><span class="stat-value" id="pamStatus">Waiting for analysis</span></div>
+
+    <div class="section-head">
+      <h2>Detected PAM Sites</h2>
+      <span>BACKEND ANALYSIS RESULTS</span>
+    </div>
+    <div class="pam-list" id="pamResults">
+      <div class="result">Run DNA analysis to inspect detected NGG PAM sites.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENCHMARK -->
+<section id="benchmark">
+  <div class="section-head">
+    <h2>06 / Computational Performance Lab</h2>
+    <span>ENGINE BENCHMARKING</span>
+  </div>
+
+  <div class="columns">
+    <div class="panel">
+      <div class="panel-title">Benchmark Execution</div>
+      <div class="panel-sub">Run the backend benchmark and inspect the reported engine performance.</div>
+
+      <button class="btn btn-cyan" onclick="runBenchmark()">RUN BENCHMARK</button>
+
+      <div class="stat-line"><span>Throughput</span><span class="stat-value" id="benchThroughput">--</span></div>
+      <div class="stat-line"><span>Latency</span><span class="stat-value" id="benchLatency">--</span></div>
+      <div class="stat-line"><span>Execution duration</span><span class="stat-value" id="benchTime">--</span></div>
+      <div class="stat-line"><span>Benchmark status</span><span class="stat-value" id="benchStatus">Not started</span></div>
+
+      <div class="result" id="benchmarkResult">Benchmark results will appear here.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Performance History</div>
+      <div class="panel-sub">Visual comparison of benchmark runs during this browser session.</div>
+      <div class="chart" id="benchmarkChart">
+        <div class="chart-col"><div class="chart-bar" style="height:3px"></div><small>RUNS</small></div>
+      </div>
+      <div class="chart-note">Chart values are populated from benchmark responses.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM MONITOR -->
+<section id="monitor">
+  <div class="section-head">
+    <h2>07 / System Operations Monitor</h2>
+    <span>BACKEND & COMPUTE STATUS</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Engine Health Monitor</div>
+    <div class="panel-sub">Check the Flask backend and available GPU status.</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">BACKEND</div>
+        <div class="metric-value" id="backendStatus">CHECKING</div>
+        <div class="metric-foot">Flask service health</div>
+      </div>
+      <div class="metric metric-blue">
+        <div class="metric-label">API CONNECTION</div>
+        <div class="metric-value" id="apiStatus">CHECKING</div>
+        <div class="metric-foot">API response status</div>
+      </div>
+      <div class="metric metric-purple">
+        <div class="metric-label">GPU ENGINE</div>
+        <div class="metric-value" id="gpuStatus">CHECKING</div>
+        <div class="metric-foot">Compute availability</div>
+      </div>
+      <div class="metric metric-amber">
+        <div class="metric-label">FRONTEND</div>
+        <div class="metric-value">ONLINE</div>
+        <div class="metric-foot">Dashboard interface</div>
       </div>
     </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    GENEWEAVER · GENOMIC RESEARCH WORKBENCH
-    <br>
-    DNA SEQUENCE ANALYSIS · ALIGNMENT · CRISPR INVESTIGATION
-    <br>
-    COMPUTATIONAL RESULTS ARE RESEARCH OUTPUTS AND REQUIRE SCIENTIFIC VALIDATION
-  </footer>
+    <button class="btn btn-cyan" onclick="checkSystem()">CHECK SYSTEM STATUS</button>
+
+    <div class="section-head">
+      <h2>Activity Log</h2>
+      <span>SESSION EVENTS</span>
+    </div>
+    <div class="log" id="activityLog">GeneWeaver workspace initialized.</div>
+  </div>
+</section>
+
+<!-- REGISTRY -->
+<section id="registry">
+  <div class="section-head">
+    <h2>08 / Research Sequence Registry</h2>
+    <span>SESSION ANALYSIS RECORDS</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Sequence Analysis History</div>
+    <div class="panel-sub">Records of sequence analyses performed during the current browser session.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>RECORD</th>
+            <th>SEQUENCE LENGTH</th>
+            <th>GC CONTENT</th>
+            <th>PAM SITES</th>
+            <th>STATUS</th>
+            <th>TIME</th>
+          </tr>
+        </thead>
+        <tbody id="registryRows">
+          <tr><td colspan="6">No sequence analyses recorded yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  GENEWEAVER · GENOMIC RESEARCH WORKBENCH<br>
+  DNA SEQUENCE ANALYSIS · ALIGNMENT · CRISPR INVESTIGATION<br>
+  COMPUTATIONAL RESULTS ARE RESEARCH OUTPUTS AND REQUIRE SCIENTIFIC VALIDATION
+</footer>
+
 </main>
 </div>
 
@@ -2003,18 +1904,16 @@ let benchmarkHistory = [];
 let analysisCounter = 0;
 
 
-/* =========================================
-   GENERAL UTILITIES
-========================================= */
+/* GENERAL UTILITIES */
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, function(character) {
     const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
     };
     return entities[character];
   });
@@ -2033,9 +1932,7 @@ function validateDNA(sequence) {
   }
 
   if (!/^[ATGC]+$/.test(sequence)) {
-    throw new Error(
-      "Invalid DNA sequence. Only A, T, G and C are allowed."
-    );
+    throw new Error("Invalid DNA sequence. Only A, T, G and C are allowed.");
   }
 
   return true;
@@ -2047,13 +1944,12 @@ async function apiRequest(endpoint, options = {}) {
     headers: {
       ...(options.body instanceof FormData
         ? {}
-        : { "Content-Type": "application/json" }),
+        : {"Content-Type":"application/json"}),
       ...(options.headers || {})
     }
   });
 
   const contentType = response.headers.get("content-type") || "";
-
   let data;
 
   if (contentType.includes("application/json")) {
@@ -2063,10 +1959,9 @@ async function apiRequest(endpoint, options = {}) {
   }
 
   if (!response.ok) {
-    const message =
-      typeof data === "object"
-        ? data.error || data.message || "Backend request failed."
-        : data || "Backend request failed.";
+    const message = typeof data === "object"
+      ? data.error || data.message || "Backend request failed."
+      : data || "Backend request failed.";
 
     throw new Error(message);
   }
@@ -2093,11 +1988,9 @@ function logActivity(message, type = "good") {
   const log = document.getElementById("activityLog");
   if (!log) return;
 
-  const time = new Date().toLocaleTimeString();
-
   const entry = document.createElement("div");
   entry.className = type === "bad" ? "bad" : "good";
-  entry.textContent = "[" + time + "] " + message;
+  entry.textContent = "[" + new Date().toLocaleTimeString() + "] " + message;
 
   log.prepend(entry);
 
@@ -2110,16 +2003,13 @@ function updateRegistry(length, gc, pam, status) {
   const table = document.getElementById("registryRows");
   if (!table) return;
 
-  if (analysisCounter === 0) {
-    table.innerHTML = "";
-  }
+  if (analysisCounter === 0) table.innerHTML = "";
 
   analysisCounter++;
 
   const row = document.createElement("tr");
-
   const values = [
-    "GW-" + String(analysisCounter).padStart(3, "0"),
+    "GW-" + String(analysisCounter).padStart(3,"0"),
     length + " bp",
     gc + "%",
     pam,
@@ -2137,25 +2027,18 @@ function updateRegistry(length, gc, pam, status) {
 }
 
 
-/* =========================================
-   LIVE CLOCK
-========================================= */
+/* LIVE CLOCK */
 
 function updateClock() {
   const clock = document.getElementById("liveClock");
-
-  if (clock) {
-    clock.textContent = new Date().toLocaleTimeString();
-  }
+  if (clock) clock.textContent = new Date().toLocaleTimeString();
 }
 
 updateClock();
 setInterval(updateClock, 1000);
 
 
-/* =========================================
-   SAMPLE DNA AND CLEAR
-========================================= */
+/* SAMPLE DNA AND CLEAR */
 
 function loadSample() {
   const sample =
@@ -2165,9 +2048,8 @@ function loadSample() {
   document.getElementById("dnaSequence").value = sample;
 
   logActivity("Sample DNA sequence loaded.");
-  showResult("analysisResult", "Sample sequence loaded. Click ANALYZE SEQUENCE.");
-
-  setText("metricEngine", "READY");
+  showResult("analysisResult","Sample sequence loaded. Click ANALYZE SEQUENCE.");
+  setText("metricEngine","READY");
 }
 
 function clearSequence() {
@@ -2176,44 +2058,37 @@ function clearSequence() {
   lastSequence = "";
   lastAnalysis = null;
 
-  setText("metricLength", "0 bp");
-  setText("metricGC", "0%");
-  setText("metricPAM", "0");
-  setText("metricEngine", "IDLE");
+  setText("metricLength","0 bp");
+  setText("metricGC","0%");
+  setText("metricPAM","0");
+  setText("metricEngine","IDLE");
 
-  setText("countA", "0%");
-  setText("countT", "0%");
-  setText("countG", "0%");
-  setText("countC", "0%");
-
-  ["barA", "barT", "barG", "barC"].forEach(function(id) {
-    const bar = document.getElementById(id);
+  ["A","T","G","C"].forEach(function(base) {
+    setText("count" + base,"0%");
+    const bar = document.getElementById("bar" + base);
     if (bar) bar.style.width = "0%";
   });
 
-  setText("validationStatus", "Waiting");
-  setText("sequenceLengthDetail", "0 bp");
-  setText("gcDetail", "0%");
+  setText("validationStatus","Waiting");
+  setText("sequenceLengthDetail","0 bp");
+  setText("gcDetail","0%");
 
-  showResult("analysisResult", "Waiting for DNA sequence input.");
-  showResult("compositionInfo", "Base composition statistics will appear here.");
-
-  setText("sequencePreview", "Sequence preview will appear here after analysis.");
-  showResult("reverseComplementResult", "Reverse complement will appear here.");
-  showResult("motifResult", "Motif search results will appear here.");
-  showResult("pamResults", "Run DNA analysis to inspect detected NGG PAM sites.");
-
-  setText("pamStatus", "Waiting for analysis");
+  showResult("analysisResult","Waiting for DNA sequence input.");
+  showResult("compositionInfo","Base composition statistics will appear here.");
+  setText("sequencePreview","Sequence preview will appear here after analysis.");
+  showResult("reverseComplementResult","Reverse complement will appear here.");
+  showResult("motifResult","Motif search results will appear here.");
+  showResult("pamResults","Run DNA analysis to inspect detected NGG PAM sites.");
+  setText("pamStatus","Waiting for analysis");
 
   resetAdvancedInsights();
+  resetPremiumDashboard();
 
   logActivity("DNA sequence workspace cleared.");
 }
 
 
-/* =========================================
-   DNA SEQUENCE VISUALIZATION
-========================================= */
+/* DNA SEQUENCE VISUALIZATION */
 
 function displaySequence(sequence) {
   const preview = document.getElementById("sequencePreview");
@@ -2240,48 +2115,31 @@ function displaySequence(sequence) {
 }
 
 
-/* =========================================
-   BASE COMPOSITION HELPERS
-========================================= */
+/* BASE COMPOSITION */
 
 function calculateComposition(sequence) {
-  const counts = {
-    A: 0,
-    T: 0,
-    G: 0,
-    C: 0
-  };
+  const counts = {A:0,T:0,G:0,C:0};
 
   for (const base of sequence) {
-    if (Object.prototype.hasOwnProperty.call(counts, base)) {
+    if (Object.prototype.hasOwnProperty.call(counts,base)) {
       counts[base]++;
     }
   }
 
   const length = sequence.length;
-
   const percentages = {};
 
   Object.keys(counts).forEach(function(base) {
-    percentages[base] = length
-      ? (counts[base] / length) * 100
-      : 0;
+    percentages[base] = length ? (counts[base] / length) * 100 : 0;
   });
 
-  const gc = length
-    ? ((counts.G + counts.C) / length) * 100
-    : 0;
+  const gc = length ? ((counts.G + counts.C) / length) * 100 : 0;
 
-  return {
-    counts,
-    percentages,
-    gc
-  };
+  return {counts,percentages,gc};
 }
 
 function updateComposition(sequence, backendComposition = null) {
   const local = calculateComposition(sequence);
-
   let counts = local.counts;
   let percentages = local.percentages;
 
@@ -2289,44 +2147,32 @@ function updateComposition(sequence, backendComposition = null) {
     const backendCounts = {};
     const backendPercentages = {};
 
-    ["A", "T", "G", "C"].forEach(function(base) {
-      const raw = backendComposition[base] ??
-        backendComposition[base.toLowerCase()];
-
+    ["A","T","G","C"].forEach(function(base) {
+      const raw = backendComposition[base] ?? backendComposition[base.toLowerCase()];
       if (raw !== undefined && Number.isFinite(Number(raw))) {
         backendCounts[base] = Number(raw);
       }
     });
 
-    if (["A", "T", "G", "C"].every(base =>
-      backendCounts[base] !== undefined
-    )) {
-      const values = Object.values(backendCounts);
-      const total = values.reduce((sum, value) => sum + value, 0);
+    if (["A","T","G","C"].every(base => backendCounts[base] !== undefined)) {
+      const total = Object.values(backendCounts).reduce((sum,value) => sum + value,0);
 
       if (total > 0) {
         counts = backendCounts;
-
-        ["A", "T", "G", "C"].forEach(function(base) {
-          backendPercentages[base] =
-            (backendCounts[base] / total) * 100;
+        ["A","T","G","C"].forEach(function(base) {
+          backendPercentages[base] = (backendCounts[base] / total) * 100;
         });
-
         percentages = backendPercentages;
       }
     }
   }
 
-  ["A", "T", "G", "C"].forEach(function(base) {
+  ["A","T","G","C"].forEach(function(base) {
     const percent = percentages[base] || 0;
-
-    setText("count" + base, percent.toFixed(1) + "%");
+    setText("count" + base,percent.toFixed(1) + "%");
 
     const bar = document.getElementById("bar" + base);
-
-    if (bar) {
-      bar.style.width = Math.max(0, Math.min(100, percent)) + "%";
-    }
+    if (bar) bar.style.width = Math.max(0,Math.min(100,percent)) + "%";
   });
 
   showResult(
@@ -2343,9 +2189,7 @@ function updateComposition(sequence, backendComposition = null) {
 }
 
 
-/* =========================================
-   ADVANCED BIOINFORMATICS INSIGHTS
-========================================= */
+/* ADVANCED BIOINFORMATICS INSIGHTS */
 
 function updateAdvancedInsights(sequence) {
   if (!sequence) return;
@@ -2358,26 +2202,18 @@ function updateAdvancedInsights(sequence) {
   const gcTotal = g + c;
   const atTotal = a + t;
 
-  const gcSkew = gcTotal
-    ? ((g - c) / gcTotal).toFixed(3)
-    : "N/A";
-
-  const atGcRatio = gcTotal
-    ? (atTotal / gcTotal).toFixed(3)
-    : "N/A";
+  const gcSkew = gcTotal ? ((g - c) / gcTotal).toFixed(3) : "N/A";
+  const atGcRatio = gcTotal ? (atTotal / gcTotal).toFixed(3) : "N/A";
 
   const kmers = new Set();
 
   for (let i = 0; i <= sequence.length - 3; i++) {
-    kmers.add(sequence.substring(i, i + 3));
+    kmers.add(sequence.substring(i,i + 3));
   }
 
-  const totalWindows = Math.max(0, sequence.length - 2);
-
+  const totalWindows = Math.max(0,sequence.length - 2);
   const diversity = totalWindows
-    ? (
-        (kmers.size / Math.min(64, totalWindows)) * 100
-      ).toFixed(1)
+    ? ((kmers.size / Math.min(64,totalWindows)) * 100).toFixed(1)
     : "0.0";
 
   let longest = 0;
@@ -2386,29 +2222,30 @@ function updateAdvancedInsights(sequence) {
 
   for (const base of sequence) {
     current = base === previous ? current + 1 : 1;
-    longest = Math.max(longest, current);
+    longest = Math.max(longest,current);
     previous = base;
   }
 
-  setText("advancedGCSkew", gcSkew);
-  setText("advancedATGC", atGcRatio);
-  setText("advancedComplexity", diversity + "%");
-  setText("advancedRepeat", longest + " bases");
-  setText("advancedAnalysisStatus", "COMPLETED");
+  setText("advancedGCSkew",gcSkew);
+  setText("advancedATGC",atGcRatio);
+  setText("advancedComplexity",diversity + "%");
+  setText("advancedRepeat",longest + " bases");
+  setText("advancedAnalysisStatus","COMPLETED");
 }
 
 function resetAdvancedInsights() {
-  setText("advancedGCSkew", "--");
-  setText("advancedATGC", "--");
-  setText("advancedComplexity", "--");
-  setText("advancedRepeat", "--");
-  setText("advancedAnalysisStatus", "WAITING");
+  setText("advancedGCSkew","--");
+  setText("advancedATGC","--");
+  setText("advancedComplexity","--");
+  setText("advancedRepeat","--");
+  setText("advancedAnalysisStatus","WAITING");
 }
 
+
+/* COPY DNA AND DOWNLOAD FASTA */
+
 async function copyDNASequence() {
-  const sequence = cleanDNA(
-    document.getElementById("dnaSequence").value
-  );
+  const sequence = cleanDNA(document.getElementById("dnaSequence").value);
 
   try {
     validateDNA(sequence);
@@ -2418,33 +2255,24 @@ async function copyDNASequence() {
     }
 
     await navigator.clipboard.writeText(sequence);
-
     logActivity("DNA sequence copied to clipboard.");
     alert("DNA sequence copied successfully.");
   } catch (error) {
-    logActivity("Unable to copy DNA sequence: " + error.message, "bad");
+    logActivity("Unable to copy DNA sequence: " + error.message,"bad");
     alert(error.message);
   }
 }
 
 function downloadFASTA() {
-  const sequence = cleanDNA(
-    document.getElementById("dnaSequence").value
-  );
+  const sequence = cleanDNA(document.getElementById("dnaSequence").value);
 
   try {
     validateDNA(sequence);
 
     const lines = sequence.match(/.{1,70}/g) || [];
+    const fasta = ">GeneWeaver_Genomic_Sequence\n" + lines.join("\n");
 
-    const fasta =
-      ">GeneWeaver_Genomic_Sequence\n" +
-      lines.join("\n");
-
-    const blob = new Blob([fasta], {
-      type: "text/plain;charset=utf-8"
-    });
-
+    const blob = new Blob([fasta],{type:"text/plain;charset=utf-8"});
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
 
@@ -2456,7 +2284,6 @@ function downloadFASTA() {
     link.remove();
 
     URL.revokeObjectURL(url);
-
     logActivity("FASTA sequence downloaded.");
   } catch (error) {
     alert(error.message);
@@ -2464,14 +2291,11 @@ function downloadFASTA() {
 }
 
 
-/* =========================================
-   MAIN DNA ANALYSIS
-========================================= */
+/* MAIN DNA ANALYSIS */
 
 async function analyzeDNA() {
   const input = document.getElementById("dnaSequence");
   const button = document.getElementById("analyzeBtn");
-
   const sequence = cleanDNA(input.value);
 
   try {
@@ -2480,48 +2304,42 @@ async function analyzeDNA() {
     button.disabled = true;
     button.textContent = "ANALYZING...";
 
-    setText("metricEngine", "RUNNING");
-    setText("validationStatus", "Validating...");
-
-    showResult("analysisResult", "Sending DNA sequence to the Python analysis engine...");
-
+    setText("metricEngine","RUNNING");
+    setText("validationStatus","Validating...");
+    showResult("analysisResult","Sending DNA sequence to the Python analysis engine...");
     logActivity("DNA analysis started.");
 
-    const data = await apiRequest("/api/analyze", {
-      method: "POST",
-      body: JSON.stringify({
-        sequence: sequence
-      })
+    const data = await apiRequest("/api/analyze",{
+      method:"POST",
+      body:JSON.stringify({sequence:sequence})
     });
 
     const length = Number(data.length ?? sequence.length);
     const composition = data.base_composition || null;
-
-    const local = updateComposition(sequence, composition);
+    const local = updateComposition(sequence,composition);
 
     const gcContent = Number.isFinite(Number(data.gc_content))
       ? Number(data.gc_content)
       : local.gc;
 
-    const sites = Array.isArray(data.pam_sites)
-      ? data.pam_sites
-      : [];
+    const sites = Array.isArray(data.pam_sites) ? data.pam_sites : [];
 
     lastSequence = sequence;
     lastAnalysis = data;
 
-    setText("metricLength", length + " bp");
-    setText("metricGC", gcContent.toFixed(2) + "%");
-    setText("metricPAM", sites.length);
-    setText("metricEngine", "ACTIVE");
+    setText("metricLength",length + " bp");
+    setText("metricGC",gcContent.toFixed(2) + "%");
+    setText("metricPAM",sites.length);
+    setText("metricEngine","ACTIVE");
 
-    setText("validationStatus", "VALID");
-    setText("sequenceLengthDetail", length + " bp");
-    setText("gcDetail", gcContent.toFixed(2) + "%");
+    setText("validationStatus","VALID");
+    setText("sequenceLengthDetail",length + " bp");
+    setText("gcDetail",gcContent.toFixed(2) + "%");
 
     displaySequence(sequence);
     updateAdvancedInsights(sequence);
     renderPAM(sites);
+    updatePremiumDashboard(sequence);
 
     showResult(
       "analysisResult",
@@ -2533,27 +2351,19 @@ async function analyzeDNA() {
       "good"
     );
 
-    updateRegistry(
-      length,
-      gcContent.toFixed(2),
-      sites.length,
-      "COMPLETED"
-    );
+    updateRegistry(length,gcContent.toFixed(2),sites.length,"COMPLETED");
 
     logActivity(
-      "DNA analysis completed. " +
-      length + " bp, GC " +
-      gcContent.toFixed(2) + "%, PAM sites " +
-      sites.length + "."
+      "DNA analysis completed. " + length +
+      " bp, GC " + gcContent.toFixed(2) +
+      "%, PAM sites " + sites.length + "."
     );
 
   } catch (error) {
-    setText("metricEngine", "ERROR");
-    setText("validationStatus", "FAILED");
-
-    showResult("analysisResult", error.message, "bad");
-
-    logActivity("DNA analysis failed: " + error.message, "bad");
+    setText("metricEngine","ERROR");
+    setText("validationStatus","FAILED");
+    showResult("analysisResult",error.message,"bad");
+    logActivity("DNA analysis failed: " + error.message,"bad");
 
   } finally {
     button.disabled = false;
@@ -2562,42 +2372,33 @@ async function analyzeDNA() {
 }
 
 
-/* =========================================
-   CRISPR PAM SITE DISPLAY
-========================================= */
+/* CRISPR PAM SITE DISPLAY */
 
 function renderPAM(sites) {
   const container = document.getElementById("pamResults");
+  if (!container) return;
 
-  setText("metricPAM", sites.length);
+  setText("metricPAM",sites.length);
 
   if (!sites.length) {
-    setText("pamStatus", "No NGG sites found");
-
-    container.innerHTML =
-      '<div class="result">' +
-      'No NGG PAM sites found in this sequence.' +
-      '</div>';
-
+    setText("pamStatus","No NGG sites found");
+    container.innerHTML = '<div class="result">No NGG PAM sites found in this sequence.</div>';
     return;
   }
 
-  setText("pamStatus", sites.length + " sites detected");
-
+  setText("pamStatus",sites.length + " sites detected");
   container.innerHTML = "";
 
-  sites.forEach(function(site, index) {
+  sites.forEach(function(site,index) {
     const item = document.createElement("div");
     item.className = "pam";
 
     const left = document.createElement("div");
     const heading = document.createElement("strong");
-
     heading.textContent = "PAM SITE " + (index + 1);
 
     const details = document.createElement("div");
-    details.textContent =
-      "Position: " + (site.position ?? "Not provided");
+    details.textContent = "Position: " + (site.position ?? "Not provided");
 
     left.appendChild(heading);
     left.appendChild(details);
@@ -2607,31 +2408,20 @@ function renderPAM(sites) {
 
     item.appendChild(left);
     item.appendChild(motif);
-
     container.appendChild(item);
   });
 }
 
 
-/* =========================================
-   REVERSE COMPLEMENT
-========================================= */
+/* REVERSE COMPLEMENT */
 
 function generateReverseComplement() {
-  const sequence = cleanDNA(
-    document.getElementById("dnaSequence").value
-  );
+  const sequence = cleanDNA(document.getElementById("dnaSequence").value);
 
   try {
     validateDNA(sequence);
 
-    const complement = {
-      A: "T",
-      T: "A",
-      G: "C",
-      C: "G"
-    };
-
+    const complement = {A:"T",T:"A",G:"C",C:"G"};
     const reverseComplement = sequence
       .split("")
       .reverse()
@@ -2640,31 +2430,22 @@ function generateReverseComplement() {
 
     showResult(
       "reverseComplementResult",
-      "REVERSE COMPLEMENT\n" +
-      reverseComplement,
+      "REVERSE COMPLEMENT\n" + reverseComplement,
       "good"
     );
 
     logActivity("Reverse complement generated.");
-
   } catch (error) {
-    showResult("reverseComplementResult", error.message, "bad");
+    showResult("reverseComplementResult",error.message,"bad");
   }
 }
 
 
-/* =========================================
-   MOTIF SEARCH
-========================================= */
+/* MOTIF SEARCH */
 
 function searchMotif() {
-  const sequence = cleanDNA(
-    document.getElementById("dnaSequence").value
-  );
-
-  const motif = cleanDNA(
-    document.getElementById("motifInput").value
-  );
+  const sequence = cleanDNA(document.getElementById("dnaSequence").value);
+  const motif = cleanDNA(document.getElementById("motifInput").value);
 
   try {
     validateDNA(sequence);
@@ -2674,8 +2455,7 @@ function searchMotif() {
     let start = 0;
 
     while (start <= sequence.length - motif.length) {
-      const position = sequence.indexOf(motif, start);
-
+      const position = sequence.indexOf(motif,start);
       if (position === -1) break;
 
       positions.push(position + 1);
@@ -2683,92 +2463,72 @@ function searchMotif() {
     }
 
     if (!positions.length) {
-      showResult(
-        "motifResult",
-        "Motif " + motif + " was not found in the DNA sequence."
-      );
+      showResult("motifResult","Motif " + motif + " was not found in the DNA sequence.");
     } else {
       showResult(
         "motifResult",
-        "MOTIF FOUND\n" +
-        "Motif: " + motif +
+        "MOTIF FOUND\nMotif: " + motif +
         "\nOccurrences: " + positions.length +
         "\nPositions (1-based): " + positions.join(", "),
         "good"
       );
     }
 
-    logActivity(
-      "Motif search completed for " + motif +
-      ". Occurrences: " + positions.length
-    );
-
+    logActivity("Motif search completed for " + motif + ". Occurrences: " + positions.length);
   } catch (error) {
-    showResult("motifResult", error.message, "bad");
+    showResult("motifResult",error.message,"bad");
   }
 }
 
 
-/* =========================================
-   FASTA FILE PROCESSING
-========================================= */
+/* FASTA FILE PROCESSING */
 
 async function processFASTA() {
   const fileInput = document.getElementById("fastaFile");
   const file = fileInput.files[0];
 
   if (!file) {
-    showResult("fastaResult", "Please select a FASTA file first.", "bad");
+    showResult("fastaResult","Please select a FASTA file first.","bad");
     return;
   }
 
   const allowedExtensions = /\.(fasta|fa|fna|txt)$/i;
 
   if (!allowedExtensions.test(file.name)) {
-    showResult(
-      "fastaResult",
-      "Unsupported file type. Select a FASTA file.",
-      "bad"
-    );
+    showResult("fastaResult","Unsupported file type. Select a FASTA file.","bad");
     return;
   }
 
   try {
-    showResult("fastaResult", "Uploading FASTA file to backend...");
+    showResult("fastaResult","Uploading FASTA file to backend...");
 
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file",file);
 
-    const data = await apiRequest("/api/fasta", {
-      method: "POST",
-      body: formData
+    const data = await apiRequest("/api/fasta",{
+      method:"POST",
+      body:formData
     });
 
     showResult(
       "fastaResult",
-      "FASTA PROCESSING COMPLETED\n" +
-      JSON.stringify(data, null, 2),
+      "FASTA PROCESSING COMPLETED\n" + JSON.stringify(data,null,2),
       "good"
     );
 
     logActivity("FASTA file processed: " + file.name);
-
   } catch (error) {
-    showResult("fastaResult", error.message, "bad");
-    logActivity("FASTA processing failed: " + error.message, "bad");
+    showResult("fastaResult",error.message,"bad");
+    logActivity("FASTA processing failed: " + error.message,"bad");
   }
 }
 
 
+/* SEQUENCE ALIGNMENT */
+
 async function runAlignment() {
-  const sequence1 = cleanDNA(
-    document.getElementById("sequence1").value
-  );
-
-  const sequence2 = cleanDNA(
-    document.getElementById("sequence2").value
-  );
-
+  const sequence1 = cleanDNA(document.getElementById("sequence1").value);
+  const sequence2 = cleanDNA(document.getElementById("sequence2").value);
   const methodSelect = document.getElementById("alignmentMethod");
   let method = methodSelect.value;
 
@@ -2776,60 +2536,46 @@ async function runAlignment() {
     validateDNA(sequence1);
     validateDNA(sequence2);
 
-    // Render server does not currently support OpenCL GPU.
     if (method === "gpu") {
       method = "cpu";
       methodSelect.value = "cpu";
 
-      setText(
-        "gpuAlignmentStatus",
-        "GPU unavailable on hosted server. Switched to CPU."
-      );
+      setText("gpuAlignmentStatus","GPU unavailable on hosted server. Switched to CPU.");
     } else {
-      setText("gpuAlignmentStatus", "CPU alignment running...");
+      setText("gpuAlignmentStatus","CPU alignment running...");
     }
 
-    showResult(
-      "alignmentResult",
-      "Submitting sequences to CPU alignment engine..."
-    );
-
+    showResult("alignmentResult","Submitting sequences to CPU alignment engine...");
     logActivity("CPU alignment started.");
 
-    const data = await apiRequest("/api/align", {
-      method: "POST",
-      body: JSON.stringify({
-        sequence1: sequence1,
-        sequence2: sequence2
+    const data = await apiRequest("/api/align",{
+      method:"POST",
+      body:JSON.stringify({
+        sequence1:sequence1,
+        sequence2:sequence2
       })
     });
 
     showResult(
       "alignmentResult",
-      "ALIGNMENT COMPLETED\n" +
-      JSON.stringify(data, null, 2),
+      "ALIGNMENT COMPLETED\n" + JSON.stringify(data,null,2),
       "good"
     );
 
-    setText("gpuAlignmentStatus", "CPU alignment completed.");
-
+    setText("gpuAlignmentStatus","CPU alignment completed.");
     logActivity("CPU alignment completed.");
 
   } catch (error) {
-    showResult("alignmentResult", error.message, "bad");
-
-    setText("gpuAlignmentStatus", "CPU alignment failed.");
-
-    logActivity("Alignment failed: " + error.message, "bad");
+    showResult("alignmentResult",error.message,"bad");
+    setText("gpuAlignmentStatus","CPU alignment failed.");
+    logActivity("Alignment failed: " + error.message,"bad");
   }
 }
 
 
-/* =========================================
-   BENCHMARK UTILITIES
-========================================= */
+/* BENCHMARK UTILITIES */
 
-function findNumber(data, keys, fallback = null) {
+function findNumber(data,keys,fallback = null) {
   for (const key of keys) {
     const value = data?.[key];
 
@@ -2843,13 +2589,10 @@ function findNumber(data, keys, fallback = null) {
 }
 
 
-/* =========================================
-   BENCHMARK CHART
-========================================= */
+/* BENCHMARK CHART */
 
 function renderBenchmarkChart() {
   const chart = document.getElementById("benchmarkChart");
-
   if (!chart) return;
 
   chart.innerHTML = "";
@@ -2858,9 +2601,7 @@ function renderBenchmarkChart() {
     chart.innerHTML =
       '<div class="chart-col">' +
       '<div class="chart-bar" style="height:3px"></div>' +
-      '<small>RUNS</small>' +
-      '</div>';
-
+      '<small>RUNS</small></div>';
     return;
   }
 
@@ -2869,7 +2610,7 @@ function renderBenchmarkChart() {
     1
   );
 
-  benchmarkHistory.forEach(function(item, index) {
+  benchmarkHistory.forEach(function(item,index) {
     const column = document.createElement("div");
     column.className = "chart-col";
 
@@ -2879,11 +2620,7 @@ function renderBenchmarkChart() {
     const bar = document.createElement("div");
     bar.className = "chart-bar";
 
-    const height = Math.max(
-      5,
-      (item.throughput / maxValue) * 135
-    );
-
+    const height = Math.max(5,(item.throughput / maxValue) * 135);
     bar.style.height = height + "px";
     bar.title = item.throughput + " orders/second";
 
@@ -2893,20 +2630,15 @@ function renderBenchmarkChart() {
     column.appendChild(value);
     column.appendChild(bar);
     column.appendChild(label);
-
     chart.appendChild(column);
   });
 }
 
 
-/* =========================================
-   RUN BACKEND BENCHMARK
-========================================= */
+/* RUN BACKEND BENCHMARK */
 
 async function runBenchmark() {
-  const button = document.querySelector(
-    '#benchmark button[onclick="runBenchmark()"]'
-  );
+  const button = document.querySelector('#benchmark button[onclick="runBenchmark()"]');
 
   try {
     if (button) {
@@ -2914,106 +2646,49 @@ async function runBenchmark() {
       button.textContent = "BENCHMARK RUNNING...";
     }
 
-    setText("benchStatus", "RUNNING");
-
-    showResult(
-      "benchmarkResult",
-      "Benchmark request submitted to Python engine..."
-    );
-
+    setText("benchStatus","RUNNING");
+    showResult("benchmarkResult","Benchmark request submitted to Python engine...");
     logActivity("Performance benchmark started.");
 
-    const data = await apiRequest("/api/benchmark", {
-      method: "GET"
-    });
+    const data = await apiRequest("/api/benchmark",{method:"GET"});
 
-    const throughput = findNumber(
-      data,
-      [
-        "throughput",
-        "throughput_ops",
-        "orders_per_second",
-        "orders_per_sec",
-        "ops_per_second"
-      ],
-      0
-    );
+    const throughput = findNumber(data,[
+      "throughput","throughput_ops","orders_per_second",
+      "orders_per_sec","ops_per_second"
+    ],0);
 
-    const latency = findNumber(
-      data,
-      [
-        "latency",
-        "mean_latency",
-        "average_latency",
-        "latency_ms",
-        "avg_latency_ms"
-      ],
-      0
-    );
+    const latency = findNumber(data,[
+      "latency","mean_latency","average_latency",
+      "latency_ms","avg_latency_ms"
+    ],0);
 
-    const duration = findNumber(
-      data,
-      [
-        "duration",
-        "duration_seconds",
-        "execution_time",
-        "time_seconds"
-      ],
-      0
-    );
+    const duration = findNumber(data,[
+      "duration","duration_seconds","execution_time","time_seconds"
+    ],0);
 
-    setText(
-      "benchThroughput",
-      throughput.toLocaleString() + " ops/s"
-    );
+    setText("benchThroughput",throughput.toLocaleString() + " ops/s");
+    setText("benchLatency",latency.toFixed(4) + " ms");
+    setText("benchTime",duration.toFixed(4) + " s");
+    setText("benchStatus","COMPLETED");
 
-    setText(
-      "benchLatency",
-      latency.toFixed(4) + " ms"
-    );
+    benchmarkHistory.push({throughput:throughput});
 
-    setText(
-      "benchTime",
-      duration.toFixed(4) + " s"
-    );
-
-    setText("benchStatus", "COMPLETED");
-
-    benchmarkHistory.push({
-      throughput: throughput
-    });
-
-    if (benchmarkHistory.length > 8) {
-      benchmarkHistory.shift();
-    }
+    if (benchmarkHistory.length > 8) benchmarkHistory.shift();
 
     renderBenchmarkChart();
 
     showResult(
       "benchmarkResult",
-      "BENCHMARK COMPLETED\n" +
-      JSON.stringify(data, null, 2),
+      "BENCHMARK COMPLETED\n" + JSON.stringify(data,null,2),
       "good"
     );
 
-    logActivity(
-      "Benchmark completed. Throughput: " +
-      throughput.toLocaleString() + " ops/s."
-    );
+    logActivity("Benchmark completed. Throughput: " + throughput.toLocaleString() + " ops/s.");
 
   } catch (error) {
-    setText("benchStatus", "FAILED");
-
-    showResult(
-      "benchmarkResult",
-      error.message,
-      "bad"
-    );
-
-    logActivity(
-      "Benchmark failed: " + error.message,
-      "bad"
-    );
+    setText("benchStatus","FAILED");
+    showResult("benchmarkResult",error.message,"bad");
+    logActivity("Benchmark failed: " + error.message,"bad");
 
   } finally {
     if (button) {
@@ -3024,87 +2699,248 @@ async function runBenchmark() {
 }
 
 
-/* =========================================
-   SYSTEM HEALTH MONITOR
-========================================= */
+/* SYSTEM HEALTH MONITOR */
 
 async function checkSystem() {
-  setText("backendStatus", "CHECKING");
-  setText("apiStatus", "CHECKING");
-  setText("gpuStatus", "CHECKING");
-
-  setText("advancedAPIStatus", "CHECKING");
-  setText("advancedGPUStatus", "CHECKING");
+  setText("backendStatus","CHECKING");
+  setText("apiStatus","CHECKING");
+  setText("gpuStatus","CHECKING");
+  setText("advancedAPIStatus","CHECKING");
+  setText("advancedGPUStatus","CHECKING");
 
   logActivity("System health check started.");
 
   let backendOnline = false;
 
-  /* BACKEND HEALTH */
-
   try {
-    const health = await apiRequest("/api/health");
+    await apiRequest("/api/health");
 
     backendOnline = true;
 
-    setText("backendStatus", "ONLINE");
-    setText("apiStatus", "CONNECTED");
-    setText("advancedAPIStatus", "CONNECTED");
+    setText("backendStatus","ONLINE");
+    setText("apiStatus","CONNECTED");
+    setText("advancedAPIStatus","CONNECTED");
 
     logActivity("Flask backend connection successful.");
-
   } catch (error) {
-    setText("backendStatus", "OFFLINE");
-    setText("apiStatus", "DISCONNECTED");
-    setText("advancedAPIStatus", "OFFLINE");
+    setText("backendStatus","OFFLINE");
+    setText("apiStatus","DISCONNECTED");
+    setText("advancedAPIStatus","OFFLINE");
 
-    logActivity(
-      "Backend connection failed: " + error.message,
-      "bad"
-    );
+    logActivity("Backend connection failed: " + error.message,"bad");
   }
-
-  /* GPU STATUS */
 
   try {
     const gpu = await apiRequest("/api/gpu-status");
 
     const gpuAvailable =
-    gpu.available ??
-    gpu.gpu_available ??
-    (gpu.status === "available" || gpu.status === "online");
+      gpu.available ??
+      gpu.gpu_available ??
+      (gpu.status === "available" || gpu.status === "online");
 
-    const status = gpuAvailable
-      ? "AVAILABLE"
-      : "CPU MODE";
+    const status = gpuAvailable ? "AVAILABLE" : "CPU MODE";
 
-    setText("gpuStatus", status);
-    setText("advancedGPUStatus", status);
+    setText("gpuStatus",status);
+    setText("advancedGPUStatus",status);
 
     logActivity("GPU status checked: " + status + ".");
-
   } catch (error) {
-    setText("gpuStatus", "UNAVAILABLE");
-    setText("advancedGPUStatus", "UNAVAILABLE");
+    setText("gpuStatus","UNAVAILABLE");
+    setText("advancedGPUStatus","UNAVAILABLE");
 
-    logActivity(
-      "GPU status check failed: " + error.message,
-      "bad"
+    logActivity("GPU status check failed: " + error.message,"bad");
+  }
+
+  if (!backendOnline) setText("metricEngine","OFFLINE");
+}
+
+
+/* PREMIUM GENOMIC INTELLIGENCE */
+
+function updatePremiumDashboard(sequence) {
+  if (!sequence) return;
+
+  const result = calculateComposition(sequence);
+  const counts = result.counts;
+  const percentages = result.percentages;
+
+  const gc = result.gc;
+  const at = 100 - gc;
+
+  const a = percentages.A;
+  const t = percentages.T;
+  const g = percentages.G;
+  const c = percentages.C;
+
+  setText("premiumA",a.toFixed(1) + "%");
+  setText("premiumT",t.toFixed(1) + "%");
+  setText("premiumG",g.toFixed(1) + "%");
+  setText("premiumC",c.toFixed(1) + "%");
+
+  setText("premiumGC",gc.toFixed(1) + "%");
+  setText("premiumGCLabel",gc.toFixed(1) + "%");
+  setText("premiumGCValue",gc.toFixed(1) + "%");
+  setText("premiumATLabel",at.toFixed(1) + "%");
+  setText("premiumATValue",at.toFixed(1) + "%");
+  setText("premiumLength",sequence.length.toLocaleString() + " bp");
+
+  const gcBar = document.getElementById("premiumGCBar");
+  const atBar = document.getElementById("premiumATBar");
+
+  if (gcBar) gcBar.style.width = gc + "%";
+  if (atBar) atBar.style.width = at + "%";
+
+  const ring = document.getElementById("premiumCompositionRing");
+
+  if (ring) {
+    const aEnd = a * 3.6;
+    const tEnd = (a + t) * 3.6;
+    const gEnd = (a + t + g) * 3.6;
+
+    ring.style.background =
+      "conic-gradient(" +
+      "#48e0b0 0deg " + aEnd + "deg," +
+      "#52c9ec " + aEnd + "deg " + tEnd + "deg," +
+      "#ad96ff " + tEnd + "deg " + gEnd + "deg," +
+      "#f5bd70 " + gEnd + "deg 360deg)";
+  }
+
+  const map = document.getElementById("premiumSequenceMap");
+
+  if (map) {
+    map.innerHTML = "";
+
+    const visibleSequence = sequence.substring(0,100);
+
+    for (let i = 0; i < visibleSequence.length; i++) {
+      const base = visibleSequence[i];
+      const cell = document.createElement("div");
+
+      cell.className = "sequence-map-cell map-" + base;
+      cell.textContent = base;
+      cell.title = "Position " + (i + 1) + ": " + base;
+
+      map.appendChild(cell);
+    }
+
+    setText(
+      "premiumMapInfo",
+      "Showing " + visibleSequence.length + " of " +
+      sequence.length + " nucleotide positions."
     );
   }
 
-  if (!backendOnline) {
-    setText("metricEngine", "OFFLINE");
+  const summary = document.getElementById("premiumResearchSummary");
+
+  if (summary) {
+    const gcCategory =
+      gc >= 60 ? "GC-rich" :
+      gc <= 40 ? "AT-rich" :
+      "balanced GC/AT composition";
+
+    summary.innerHTML =
+      "<strong>RESEARCH SUMMARY</strong><br>" +
+      "Analyzed sequence contains <strong>" +
+      sequence.length.toLocaleString() +
+      " nucleotides</strong>.<br>" +
+      "GC composition: <strong>" +
+      gc.toFixed(2) + "%</strong> (" + gcCategory + ").<br>" +
+      "AT composition: <strong>" +
+      at.toFixed(2) + "%</strong>.<br>" +
+      "Nucleotide counts: A = <strong>" + counts.A +
+      "</strong>, T = <strong>" + counts.T +
+      "</strong>, G = <strong>" + counts.G +
+      "</strong>, C = <strong>" + counts.C +
+      "</strong>.";
+  }
+}
+
+function resetPremiumDashboard() {
+  [
+    "premiumGC","premiumGCLabel","premiumGCValue",
+    "premiumATLabel","premiumATValue",
+    "premiumLength","premiumA","premiumT","premiumG","premiumC"
+  ].forEach(function(id) {
+    setText(id,id === "premiumLength" ? "0 bp" : "0%");
+  });
+
+  const ring = document.getElementById("premiumCompositionRing");
+  if (ring) ring.style.background = "conic-gradient(#20364b 0deg 360deg)";
+
+  ["premiumGCBar","premiumATBar"].forEach(function(id) {
+    const bar = document.getElementById(id);
+    if (bar) bar.style.width = "0%";
+  });
+
+  const map = document.getElementById("premiumSequenceMap");
+
+  if (map) {
+    map.innerHTML = "";
+    const note = document.createElement("div");
+    note.className = "sequence-map-note";
+    note.textContent = "Load and analyze a DNA sequence to generate the map.";
+    map.appendChild(note);
+  }
+
+  setText("premiumMapInfo","Awaiting sequence data.");
+
+  const summary = document.getElementById("premiumResearchSummary");
+
+  if (summary) {
+    summary.innerHTML =
+      "<strong>RESEARCH SUMMARY</strong><br>" +
+      "No sequence has been analyzed yet.";
   }
 }
 
 
-/* =========================================
-   SIDEBAR NAVIGATION
-========================================= */
+/* EXPORT ANALYSIS CSV */
+
+function exportAnalysis() {
+  if (!lastSequence || !lastAnalysis) {
+    alert("Please analyze a DNA sequence before exporting.");
+    return;
+  }
+
+  const composition = calculateComposition(lastSequence);
+
+  const rows = [
+    ["GeneWeaver Analysis Report"],
+    ["Sequence Length",lastSequence.length],
+    ["GC Content",composition.gc.toFixed(2) + "%"],
+    ["A Count",composition.counts.A],
+    ["T Count",composition.counts.T],
+    ["G Count",composition.counts.G],
+    ["C Count",composition.counts.C],
+    ["PAM Sites",Array.isArray(lastAnalysis.pam_sites) ? lastAnalysis.pam_sites.length : 0],
+    ["Sequence",lastSequence]
+  ];
+
+  const csv = rows.map(row =>
+    row.map(value => '"' + String(value).replace(/"/g,'""') + '"').join(",")
+  ).join("\n");
+
+  const blob = new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "GeneWeaver_Analysis.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+  logActivity("Analysis report exported as CSV.");
+}
+
+
+/* SIDEBAR NAVIGATION */
 
 document.querySelectorAll(".nav a").forEach(function(link) {
-  link.addEventListener("click", function() {
+  link.addEventListener("click",function() {
     document.querySelectorAll(".nav a").forEach(function(item) {
       item.classList.remove("active");
     });
@@ -3114,13 +2950,9 @@ document.querySelectorAll(".nav a").forEach(function(link) {
 });
 
 
-/* =========================================
-   ACTIVE SECTION NAVIGATION
-========================================= */
+/* ACTIVE SECTION TRACKING */
 
-const navigationSections = document.querySelectorAll(
-  "main section[id]"
-);
+const navigationSections = document.querySelectorAll("main section[id]");
 
 if ("IntersectionObserver" in window) {
   const sectionObserver = new IntersectionObserver(
@@ -3138,9 +2970,7 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    {
-      rootMargin: "-20% 0px -65% 0px"
-    }
+    {rootMargin:"-20% 0px -65% 0px"}
   );
 
   navigationSections.forEach(function(section) {
@@ -3149,11 +2979,9 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* =========================================
-   KEYBOARD SHORTCUTS
-========================================= */
+/* KEYBOARD SHORTCUT */
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown",function(event) {
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
     const analyzer = document.getElementById("dnaSequence");
 
@@ -3165,228 +2993,24 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-/* =========================================
-   APPLICATION INITIALIZATION
-========================================= */
+/* APPLICATION INITIALIZATION */
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded",function() {
   logActivity("GeneWeaver genomic workspace initialized.");
 
   renderBenchmarkChart();
-
   checkSystem();
 
   logActivity("Dashboard interface ready.");
 });
 
 
-/* =========================================
-   AUTOMATIC SYSTEM STATUS REFRESH
-========================================= */
+/* AUTOMATIC SYSTEM STATUS REFRESH */
 
 setInterval(function() {
   checkSystem();
-}, 60000);
+},60000);
 
 </script>
-
-<script>
-/* =========================================
-   PREMIUM GENOMIC INTELLIGENCE ENGINE
-   ADDITIONAL FEATURES - ORIGINAL CODE RETAINED
-========================================= */
-
-function updatePremiumDashboard(sequence){
-
-  if(!sequence) return;
-
-  const result = calculateComposition(sequence);
-
-  const counts = result.counts;
-  const percentages = result.percentages;
-
-  const gc = result.gc;
-  const at = 100 - gc;
-
-  const a = percentages.A;
-  const t = percentages.T;
-  const g = percentages.G;
-  const c = percentages.C;
-
-  // NUCLEOTIDE PERCENTAGES
-
-  setText("premiumA",a.toFixed(1)+"%");
-  setText("premiumT",t.toFixed(1)+"%");
-  setText("premiumG",g.toFixed(1)+"%");
-  setText("premiumC",c.toFixed(1)+"%");
-
-  // GC CONTENT
-
-  setText("premiumGC",gc.toFixed(1)+"%");
-  setText("premiumGCLabel",gc.toFixed(1)+"%");
-  setText("premiumGCValue",gc.toFixed(1)+"%");
-  setText("premiumATLabel",at.toFixed(1)+"%");
-  setText("premiumATValue",at.toFixed(1)+"%");
-
-  setText("premiumLength",sequence.length.toLocaleString()+" bp");
-
-  // PROGRESS BARS
-
-  const gcBar = document.getElementById("premiumGCBar");
-  const atBar = document.getElementById("premiumATBar");
-
-  if(gcBar) gcBar.style.width=gc+"%";
-  if(atBar) atBar.style.width=at+"%";
-
-  // DYNAMIC COMPOSITION RING
-
-  const ring = document.getElementById("premiumCompositionRing");
-
-  if(ring){
-
-    const aEnd = a*3.6;
-    const tEnd = (a+t)*3.6;
-    const gEnd = (a+t+g)*3.6;
-
-    ring.style.background =
-      "conic-gradient("+
-      "#42e6b0 0deg "+aEnd+"deg,"+
-      "#53aaff "+aEnd+"deg "+tEnd+"deg,"+
-      "#a88aff "+tEnd+"deg "+gEnd+"deg,"+
-      "#ffbd69 "+gEnd+"deg 360deg)";
-  }
-
-  // COLOR-CODED DNA MAP
-
-  const map = document.getElementById("premiumSequenceMap");
-
-  if(map){
-
-    map.innerHTML="";
-
-    const visibleSequence=sequence.substring(0,100);
-
-    for(let i=0;i<visibleSequence.length;i++){
-
-      const base=visibleSequence[i];
-
-      const cell=document.createElement("div");
-
-      cell.className="sequence-map-cell map-"+base;
-      cell.textContent=base;
-      cell.title="Position "+(i+1)+": "+base;
-
-      map.appendChild(cell);
-    }
-
-    setText(
-      "premiumMapInfo",
-      "Showing "+visibleSequence.length+
-      " of "+sequence.length+
-      " nucleotide positions."
-    );
-  }
-
-  // RESEARCH SUMMARY
-
-  const summary=document.getElementById("premiumResearchSummary");
-
-  if(summary){
-
-    const gcCategory =
-      gc >= 60 ? "GC-rich" :
-      gc <= 40 ? "AT-rich" :
-      "balanced GC/AT composition";
-
-    summary.innerHTML =
-      "<strong>RESEARCH SUMMARY</strong><br>"+
-      "Analyzed sequence contains <strong>"+
-      sequence.length.toLocaleString()+
-      " nucleotides</strong>.<br>"+
-      "GC composition: <strong>"+
-      gc.toFixed(2)+"%</strong> ("+gcCategory+").<br>"+
-      "AT composition: <strong>"+
-      at.toFixed(2)+"%</strong>.<br>"+
-      "Nucleotide counts: A = <strong>"+counts.A+
-      "</strong>, T = <strong>"+counts.T+
-      "</strong>, G = <strong>"+counts.G+
-      "</strong>, C = <strong>"+counts.C+
-      "</strong>.";
-  }
-}
-
-
-/* =========================================
-   CONNECT NEW FEATURES TO EXISTING ANALYSIS
-========================================= */
-
-// Preserve the original analysis function.
-const originalGeneWeaverAnalyzeDNA = analyzeDNA;
-
-analyzeDNA = async function(){
-
-  await originalGeneWeaverAnalyzeDNA();
-
-  if(lastSequence && lastAnalysis){
-
-    updatePremiumDashboard(lastSequence);
-  }
-};
-
-
-// Preserve the original clear function.
-const originalGeneWeaverClearSequence = clearSequence;
-
-clearSequence = function(){
-
-  originalGeneWeaverClearSequence();
-
-  updatePremiumDashboard("");
-  
-  setText("premiumGC","0%");
-setText("premiumGCLabel","0%");
-setText("premiumGCValue","0%");
-setText("premiumATLabel","0%");
-setText("premiumATValue","0%");
-setText("premiumLength","0 bp");
-setText("premiumA","0%");
-setText("premiumT","0%");
-setText("premiumG","0%");
-setText("premiumC","0%");
-  const ring=document.getElementById("premiumCompositionRing");
-
-  if(ring){
-    ring.style.background =
-      "conic-gradient(#20364b 0deg 360deg)";
-  }
-
-  ["premiumGCBar","premiumATBar"].forEach(function(id){
-
-    const bar=document.getElementById(id);
-
-    if(bar) bar.style.width="0%";
-  });
-
-  const map=document.getElementById("premiumSequenceMap");
-
-  if(map){
-    map.innerHTML="";
-    map.textContent="Load and analyze a DNA sequence to generate the map.";
-  }
-
-  setText("premiumMapInfo","Awaiting sequence data.");
-
-  const summary=document.getElementById("premiumResearchSummary");
-
-  if(summary){
-    summary.innerHTML =
-      "<strong>RESEARCH SUMMARY</strong><br>"+
-      "No sequence has been analyzed yet.";
-  }
-};
-
-</script>
-
-
 </body>
 </html>
