@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1404,6 +1404,7 @@ tr:hover td {
     <a href="#fasta"><span class="nav-icon">▤</span>FASTA explorer</a>
     <a href="#alignment"><span class="nav-icon">⇄</span>Alignment engine</a>
     <a href="#crispr"><span class="nav-icon">⌖</span>CRISPR investigation</a>
+    <a href="#distributed"><span class="nav-icon">⇶</span>Distributed genome analysis</a>
 
     <div class="nav-label">COMPUTE & ANALYTICS</div>
     <a href="#benchmark"><span class="nav-icon">▥</span>Performance lab</a>
@@ -1772,6 +1773,56 @@ tr:hover td {
   </div>
 </section>
 
+<!-- DISTRIBUTED GENOME ANALYSIS -->
+<section id="distributed">
+    <div class="section-header">
+        <div>
+            <span class="section-eyebrow">WEEK 3 • DISTRIBUTED COMPUTING</span>
+            <h2>Distributed Genome Analysis</h2>
+            <p>Parallel DNA processing, genome chunking, PAM detection, and proximity scoring.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Genome Processing Configuration</h3>
+        </div>
+
+        <div class="form-group">
+            <label for="distributedSequence">DNA Sequence</label>
+            <textarea id="distributedSequence" rows="5" placeholder="Enter DNA sequence using A, T, G, C, or N">ATGCGGATCCGGTTAGGATGCGGATCCGGTTAGG</textarea>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="distributedChunkSize">Chunk Size</label>
+                <input type="number" id="distributedChunkSize" value="10" min="3">
+            </div>
+
+            <div class="form-group">
+                <label for="distributedWorkers">Workers</label>
+                <input type="number" id="distributedWorkers" value="2" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="distributedTarget">Target Position</label>
+                <input type="number" id="distributedTarget" value="10" min="0">
+            </div>
+        </div>
+
+        <button class="btn btn-primary" id="distributedAnalyzeBtn" onclick="runDistributedAnalysis()">
+            Run Distributed Analysis
+        </button>
+
+        <div id="distributedStatus" class="result-box" style="margin-top:20px;">
+            Ready to process genome chunks.
+        </div>
+
+        <div id="distributedResults" style="margin-top:20px;"></div>
+    </div>
+</section>
+
+
 <!-- BENCHMARK -->
 <section id="benchmark">
   <div class="section-head">
@@ -1896,7 +1947,7 @@ tr:hover td {
    GENEWEAVER - CORE CONFIGURATION
 ========================================= */
 
-const API = "https://geneweaver.onrender.com";
+const API = "http://127.0.0.1:5000";
 
 let lastSequence = "";
 let lastAnalysis = null;
@@ -3010,6 +3061,112 @@ document.addEventListener("DOMContentLoaded",function() {
 setInterval(function() {
   checkSystem();
 },60000);
+
+async function runDistributedAnalysis() {
+    const sequence = document.getElementById("distributedSequence").value
+        .toUpperCase()
+        .replace(/\s+/g, "");
+
+    const chunkSize = Number(document.getElementById("distributedChunkSize").value);
+    const workers = Number(document.getElementById("distributedWorkers").value);
+    const targetPosition = Number(document.getElementById("distributedTarget").value);
+
+    const status = document.getElementById("distributedStatus");
+    const results = document.getElementById("distributedResults");
+    const button = document.getElementById("distributedAnalyzeBtn");
+
+    if (!/^[ATGCN]+$/.test(sequence)) {
+        status.textContent = "Error: DNA sequence can contain only A, T, G, C, or N.";
+        results.innerHTML = "";
+        return;
+    }
+
+    if (chunkSize < 3 || workers < 1 || targetPosition < 0 ||
+        targetPosition > sequence.length ||
+        !Number.isInteger(chunkSize) ||
+        !Number.isInteger(workers) ||
+        !Number.isInteger(targetPosition)) {
+        status.textContent = "Please enter valid chunk size, workers, and target position.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Processing genome chunks in parallel...";
+    results.innerHTML = "";
+
+    try {
+        const data = await apiRequest("/api/distributed-analysis", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                sequence: sequence,
+                chunk_size: chunkSize,
+                workers: workers,
+                target_position: targetPosition
+            })
+        });
+
+        status.textContent = "Distributed genome analysis completed successfully.";
+
+        const sites = data.scored_pam_sites || [];
+
+        results.innerHTML = `
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span>Sequence Length</span>
+                    <h3>${data.stats?.sequence_length ?? sequence.length}</h3>
+                </div>
+                <div class="metric-card">
+                    <span>Genome Chunks</span>
+                    <h3>${data.stats?.total_chunks ?? data.chunk_results?.length ?? 0}</h3>
+                </div>
+                <div class="metric-card">
+                    <span>PAM Sites</span>
+                    <h3>${data.pam_sites?.length ?? 0}</h3>
+                </div>
+                <div class="metric-card">
+                    <span>Workers</span>
+                    <h3>${workers}</h3>
+                </div>
+            </div>
+
+            <h3 style="margin-top:24px;">PAM Proximity Ranking</h3>
+            <p>Higher scores indicate sites closer to the selected target position.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Position</th>
+                            <th>PAM</th>
+                            <th>Distance</th>
+                            <th>Proximity Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${sites.map((site, index) => `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${site.position}</td>
+                                <td>${site.pam}</td>
+                                <td>${site.distance}</td>
+                                <td>${site.proximity_score}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    } catch (error) {
+        status.textContent = "Analysis failed: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+}
+
 
 </script>
 </body>
